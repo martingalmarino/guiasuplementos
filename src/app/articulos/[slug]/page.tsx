@@ -69,7 +69,7 @@ async function ArticleScreen({ params }: Props) {
           title="También"
           links={[
             ...(relatedGuide
-              ? [{ href: `/guias/${relatedGuide.slug}`, label: `Guía de ${relatedGuide.category}`, detail: String(relatedGuide.year) }]
+              ? [{ href: `/guias/${relatedGuide.slug}`, label: relatedGuide.title, detail: String(relatedGuide.year) }]
               : []),
             { href: `/suplementos/${article.categorySlug}`, label: article.category, detail: "Ficha del suplemento" },
             ...more.map((item) => ({ href: `/articulos/${item.slug}`, label: item.title })),

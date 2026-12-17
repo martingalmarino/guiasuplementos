@@ -58,12 +58,12 @@ async function BrandScreen({ params }: Props) {
           title="Guías donde entra"
           links={
             relatedGuides.length > 0
-              ? relatedGuides.map((guide) => ({
+                ? relatedGuides.map((guide) => ({
                   href: `/guias/${guide.slug}`,
-                  label: guide.category,
+                  label: guide.title,
                   detail: String(guide.year),
                 }))
-              : [{ href: "/guias", label: "Ver las guías", detail: "Edición 2027" }]
+              : [{ href: "/guias", label: "Guías de compra en Mercado Libre", detail: "Edición 2027" }]
           }
         />
       }

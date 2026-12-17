@@ -1,8 +1,11 @@
 import { JsonLd } from "@/components/json-ld";
 import { headingId } from "@/lib/format";
+import { parseInline } from "@/lib/inline-text";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
+
+const inlineLinkClass = "text-link underline underline-offset-[3px]";
 
 export function DocumentLayout({
   eyebrow,
@@ -75,15 +78,43 @@ export function Prose({
           >
             {section.heading}
           </h2>
-          {section.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-base leading-8 text-copy sm:text-[17px]">
-              {paragraph}
+          {section.paragraphs.map((paragraph, index) => (
+            <p key={`${section.heading}-${index}`} className="mt-4 text-base leading-8 text-copy sm:text-[17px]">
+              <InlineText text={paragraph} />
             </p>
           ))}
         </section>
       ))}
     </div>
   );
+}
+
+function InlineText({ text }: { text: string }) {
+  const parts = parseInline(text);
+  if (parts.length === 1 && parts[0]?.type === "text") return text;
+
+  return parts.map((part, index) => {
+    if (part.type === "text") return <span key={index}>{part.value}</span>;
+    if (part.type === "internal") {
+      return (
+        <Link key={`${part.href}-${index}`} href={part.href} className={inlineLinkClass}>
+          {part.label}
+        </Link>
+      );
+    }
+    return (
+      <a
+        key={`${part.href}-${index}`}
+        href={part.href}
+        className={inlineLinkClass}
+        target="_blank"
+        rel={part.rel}
+      >
+        {part.label}
+        <span className="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    );
+  });
 }
 
 export function CheckList({ id, title, items }: { id?: string; title: string; items: string[] }) {

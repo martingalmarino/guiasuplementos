@@ -18,6 +18,10 @@ export type BrandTone = "ink" | "forest" | "clay" | "olive";
 
 export type Section = {
   heading: string;
+  /**
+   * Texto plano. Un enlace inline se escribe `[texto](/ruta)` o `[texto](https://…)`.
+   * `Prose` resuelve los internos con next/link y los externos con el rel que corresponda.
+   */
   paragraphs: string[];
 };
 
