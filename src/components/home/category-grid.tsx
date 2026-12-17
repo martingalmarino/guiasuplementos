@@ -19,7 +19,7 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
               href={`/suplementos/${category.slug}`}
               className="group flex h-full min-h-40 flex-col justify-between rounded-tile border border-line bg-canvas p-4 shadow-[0_1px_2px_rgba(17,17,17,0.06)] hover:border-ink/15"
             >
-              <span className="block size-14">
+              <span className="mx-auto block size-14">
                 <CategoryIcon name={category.slug} className="h-full w-full" />
               </span>
               <span>
