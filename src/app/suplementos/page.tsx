@@ -26,8 +26,8 @@ export default function SuplementosPage() {
               href={`/suplementos/${category.slug}`}
               className="group flex h-full gap-4 rounded-3xl border border-line bg-card p-5 motion-safe:transition hover:border-forest/40"
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-moss text-forest group-hover:bg-forest group-hover:text-paper">
-                <CategoryIcon name={category.slug} />
+              <span className="block size-[4.5rem] shrink-0 origin-center motion-safe:transition group-hover:scale-105">
+                <CategoryIcon name={category.slug} className="h-full w-full" />
               </span>
               <span>
                 <span className="block font-medium text-ink">{category.name}</span>

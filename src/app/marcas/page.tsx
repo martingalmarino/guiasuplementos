@@ -16,7 +16,7 @@ export default function MarcasPage() {
       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Directorio</p>
       <h1 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Marcas de suplementos</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
-        Marcas locales e internacionales que se consiguen en Argentina. Cada ficha dice en qué categorías entra al análisis. El monograma no es el logo oficial.
+        Marcas locales e internacionales que se consiguen en Argentina. Cada ficha dice en qué categorías entra al análisis.
       </p>
       <div className="mt-10">
         <BrandCards brands={brands} />

@@ -1,7 +1,8 @@
 import { DocumentLayout, SideLinks } from "@/components/document";
+import { BrandMark } from "@/components/home/brand-grid";
 import { PageFallback } from "@/components/page-fallback";
 import { StructureNote } from "@/components/structure-note";
-import { brandToneClass, brands, getBrand } from "@/data/brands";
+import { brands, getBrand } from "@/data/brands";
 import { getCategory } from "@/data/categories";
 import { guides } from "@/data/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -68,9 +69,7 @@ async function BrandScreen({ params }: Props) {
       }
     >
       <div className="flex items-center gap-4">
-        <span className={`grid size-16 place-items-center rounded-2xl font-serif text-xl ${brandToneClass[brand.tone]}`}>
-          {brand.monogram}
-        </span>
+        <BrandMark brand={brand} framed />
         <p className="text-sm text-muted">{brand.focus}</p>
       </div>
       <div className="mt-8 space-y-4">

@@ -19,8 +19,8 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
               href={`/suplementos/${category.slug}`}
               className="group flex aspect-square flex-col justify-between rounded-3xl border border-line bg-card p-4 motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-forest/40 hover:shadow-[0_18px_40px_-28px_rgba(22,24,21,0.55)]"
             >
-              <span className="grid size-12 place-items-center rounded-2xl bg-moss text-forest motion-safe:transition group-hover:bg-forest group-hover:text-paper">
-                <CategoryIcon name={category.slug} />
+              <span className="block h-[4.5rem] w-[4.5rem] origin-left motion-safe:transition motion-safe:duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
+                <CategoryIcon name={category.slug} className="h-full w-full" />
               </span>
               <span>
                 <span className="block text-[15px] font-medium leading-tight tracking-tight text-ink">

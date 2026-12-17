@@ -1,6 +1,34 @@
 import { brandToneClass } from "@/data/brands";
 import type { Brand } from "@/data/types";
+import Image from "next/image";
 import Link from "next/link";
+
+export function BrandMark({ brand, framed = false }: { brand: Brand; framed?: boolean }) {
+  if (brand.logo) {
+    return (
+      <span
+        className={`relative block bg-white ${framed ? "h-28 w-44 shrink-0 rounded-2xl ring-1 ring-line" : "h-16 w-full rounded-2xl ring-1 ring-line/80 lg:h-28"}`}
+      >
+        <Image
+          src={brand.logo}
+          alt=""
+          fill
+          unoptimized
+          sizes={framed ? "176px" : "240px"}
+          className={framed ? "object-contain p-3.5" : "object-contain p-2 lg:p-3.5"}
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`grid place-items-center rounded-2xl font-serif tracking-tight ${brandToneClass[brand.tone]} ${framed ? "size-16 text-xl" : "size-12 text-sm"}`}
+    >
+      {brand.monogram}
+    </span>
+  );
+}
 
 export function BrandCards({ brands }: { brands: Brand[] }) {
   return (
@@ -11,12 +39,8 @@ export function BrandCards({ brands }: { brands: Brand[] }) {
             href={`/marcas/${brand.slug}`}
             className="group flex aspect-[5/4] flex-col justify-between rounded-3xl border border-line bg-card p-4 motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-forest/40 sm:aspect-square sm:p-5"
           >
-            <span
-              className={`grid size-12 place-items-center rounded-2xl font-serif text-sm tracking-tight motion-safe:transition group-hover:scale-105 ${brandToneClass[brand.tone]}`}
-            >
-              {brand.monogram}
-            </span>
-                <span>
+            <BrandMark brand={brand} />
+            <span>
                   <span className="block text-[15px] font-medium leading-tight text-ink">{brand.name}</span>
                   <span className="mt-1 line-clamp-2 text-xs leading-4 text-ink-soft">{brand.focus}</span>
                   <span className="mt-1 block text-[11px] uppercase tracking-[0.12em] text-muted">{brand.origin}</span>
@@ -37,7 +61,7 @@ export function BrandGrid({ brands }: { brands: Brand[] }) {
           Marcas de suplementos
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
-          Las que más se cruzan en Argentina. El monograma identifica la ficha: no es el logo oficial de la marca.
+          Las que más se cruzan en Argentina, con el logo de cada marca.
         </p>
         <div className="mt-8">
           <BrandCards brands={brands} />

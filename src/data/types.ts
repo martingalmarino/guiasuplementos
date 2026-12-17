@@ -35,6 +35,8 @@ export type Category = {
 export type Brand = {
   slug: string;
   name: string;
+  /** Official lockup in /public. Absent brands keep the monogram. */
+  logo?: string;
   monogram: string;
   origin: string;
   focus: string;

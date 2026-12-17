@@ -29,7 +29,7 @@ export default function DescargoPage() {
           Los suplementos no diagnostican, tratan, curan ni previenen enfermedades. Si estás embarazada, amamantando, tomás medicación o tenés una condición de salud, consultá antes de suplementarte. Lo mismo si sos menor de edad: la decisión corresponde a un adulto responsable y a un profesional.
         </p>
         <p>
-          Los nombres de marcas se usan para identificar productos que circulan en el mercado argentino. No implican patrocinio ni respaldo de esas empresas. Los monogramas del sitio no son los logos oficiales.
+          Los nombres y logos de marcas se usan para identificar productos que circulan en el mercado argentino. No implican patrocinio ni respaldo de esas empresas.
         </p>
         <p>
           Precios, stock y vendedores de Mercado Libre cambian. Una guía fechada describe el criterio y, cuando el corte esté publicado, el momento en que se tomó. Confirmá el anuncio antes de comprar.

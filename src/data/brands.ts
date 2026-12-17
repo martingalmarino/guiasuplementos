@@ -11,6 +11,7 @@ export const brands: Brand[] = [
   {
     slug: "star-nutrition",
     name: "Star Nutrition",
+    logo: "/images/brands/star-nutrition.png",
     monogram: "SN",
     origin: "Argentina",
     focus: "Creatina, proteína y pre-entreno",
@@ -27,6 +28,7 @@ export const brands: Brand[] = [
   {
     slug: "ena-sport",
     name: "ENA Sport",
+    logo: "/images/brands/ena.svg",
     monogram: "ENA",
     origin: "Argentina",
     focus: "Línea amplia de suplementación",
@@ -43,6 +45,7 @@ export const brands: Brand[] = [
   {
     slug: "gentech",
     name: "Gentech",
+    logo: "/images/brands/gentech.png",
     monogram: "GT",
     origin: "Argentina",
     focus: "Proteína y creatina de consumo masivo",
@@ -59,6 +62,7 @@ export const brands: Brand[] = [
   {
     slug: "pulver",
     name: "Pulver",
+    logo: "/images/brands/pulver.png",
     monogram: "PV",
     origin: "Argentina",
     focus: "Proteína y creatina",
@@ -75,6 +79,7 @@ export const brands: Brand[] = [
   {
     slug: "gold-nutrition",
     name: "Gold Nutrition",
+    logo: "/images/brands/gold-nutrition.png",
     monogram: "GN",
     origin: "Argentina",
     focus: "Whey, creatina y aminoácidos",
@@ -91,6 +96,7 @@ export const brands: Brand[] = [
   {
     slug: "optimum-nutrition",
     name: "Optimum Nutrition",
+    logo: "/images/brands/optimum-nutrition.svg",
     monogram: "ON",
     origin: "Internacional",
     focus: "Whey de referencia global",
@@ -107,6 +113,7 @@ export const brands: Brand[] = [
   {
     slug: "bsn",
     name: "BSN",
+    logo: "/images/brands/bsn.svg",
     monogram: "BSN",
     origin: "Internacional",
     focus: "Pre-entreno y proteína",
@@ -123,6 +130,7 @@ export const brands: Brand[] = [
   {
     slug: "nutremax",
     name: "Nutremax",
+    logo: "/images/brands/nutremax.svg",
     monogram: "NX",
     origin: "Argentina",
     focus: "Suplementación local de catálogo amplio",
