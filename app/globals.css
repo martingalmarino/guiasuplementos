@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf7;
+  --ink: #111614;
+  --muted: #3c4a43;
+  --soft: #5c6b64;
+  --primary: #0f5132;
+  --lime: #d6f25c;
+  --foam: #e7f6a8;
+  --line: #e4e1d6;
+  --paper: #ffffff;
+  --sand: #f3f1e8;
+  --header-h: calc(4rem + 0.25rem);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-primary: var(--primary);
+  --color-lime: var(--lime);
+  --color-foam: var(--foam);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--lime);
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+#contenido:focus,
+#contenido:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+::selection {
+  background: #d6f25c;
+  color: #111614;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
