@@ -1,0 +1,167 @@
+import type { Brand } from "@/data/types";
+
+export const pulver: Brand = {
+  slug: "pulver",
+  name: "Pulver",
+  logo: "/images/brands/pulver.png",
+  logoWidth: 309,
+  logoHeight: 54,
+  monogram: "PV",
+  origin: "Nacional · Argentina",
+  focus: "Proteínas de distintas fuentes, creatina y aminoácidos",
+  summary: "Marca argentina de suplementos nutricionales con tienda online oficial y tienda oficial en Mercado Libre. Tiene productos en las seis categorías del portal.",
+  body: [
+    "Pulver suele aparecer cuando la búsqueda deja atrás el anuncio más barato y empieza a mirar ficha. Igual hay que leer el servicio: el posicionamiento no reemplaza los gramos.",
+    "Entra al análisis de creatina y de whey de la edición 2027 con el mismo rasero que el resto.",
+  ],
+  sections: [
+    {
+      heading: "Pulver: origen y trayectoria en Argentina",
+      blocks: [
+        { type: "p", text: "En su página \"Sobre nosotros\", Pulver se define como \"una empresa alimenticia dedicada a la elaboración de suplementos nutricionales e insumos para heladería y gastronomía\" [2]. Cuenta que desde 1990 se especializa en esencias, estabilizantes y mousses para heladería y gastronomía, y que después incursionó en la elaboración de suplementos nutricionales, con \"más de 15 años de experiencia\" en ese rubro [2]. El sitio también muestra el mensaje \"Pulver celebra 35 años\" [1]." },
+        { type: "p", text: "La empresa dice que desarrolla sus productos junto a un equipo de médicos, nutricionistas e ingenieros alimenticios, y que decidió elaborar todos sus productos libres de gluten, con aprobaciones de la Dirección General de Higiene y Seguridad Alimentaria del Gobierno de la Ciudad de Buenos Aires [2]. En sus preguntas frecuentes agrega que cuenta con certificación Sin T.A.C.C. [3]. Su sitio informa una dirección en Av. Vélez Sársfield 299, Parque Patricios, CABA [2]." },
+        { type: "p", text: "Además del uso deportivo, la marca señala que sus suplementos están pensados también para la nutrición clínica [2][3]." },
+      ],
+    },
+    {
+      heading: "Productos de Pulver por categoría",
+      blocks: [
+        { type: "p", text: "La lista sale del catálogo de la tienda oficial al 17/12/2026 [4]. Los nombres pueden cambiar, así que conviene confirmarlos en el sitio." },
+        { type: "h3", text: "Creatinas" },
+        { type: "p", text: "En creatina figuran **Creatina**, en pote de 150 g, 300 g y 500 g, que la marca describe como \"Creatina 100% pura\"; **Hidrocreatina Mix**, un polvo para preparar jugo sabor naranja con creatina, vitaminas, magnesio, hidratos de carbono y aminoácidos; y **Blend y Creatina Doypack** [4]. Para entender qué mirar, leé [Creatinas: qué es, para qué sirve y cómo elegirla](/suplementos/creatinas) y [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta)." },
+        { type: "h3", text: "Proteínas" },
+        { type: "p", text: "Pulver ofrece proteínas de distintas fuentes [3][4]:" },
+        {
+          type: "ul",
+          items: [
+          "**Suero lácteo:** Prolac Whey Protein (unos 29 g de proteína por scoop, según la marca), Blend Whey Protein, Prolac Fibras y Recovery Whey.",
+          "**Clara de huevo:** Ovoalbumen.",
+          "**Soja:** Soy Protein.",
+          "**Arveja:** PEA Protein.",
+          "**Caseína:** Calcasein (caseinato de calcio).",
+          "**Combinadas:** Egg & Whey – Mix Protein y Promix Protein (suero, huevo y soja).",
+          ],
+        },
+        { type: "p", text: "También tiene alimentos proteicos como barras Power Pulver, Cream Soup y Protein Pancake. Si dudás entre tipos, mirá [Proteínas: tipos, cuánta necesitás y cómo elegir](/suplementos/proteinas) y [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend)." },
+        { type: "h3", text: "Ganador de peso" },
+        { type: "p", text: "El producto de esta categoría es **Gainer**, en potes de 1,5 kg, 3 kg y 5 kg, que la marca describe como un suplemento en polvo a base de carbohidratos, proteína láctea, albúmina de huevo y vitamina C [4]. Antes de decidir, leé [Ganador de peso](/suplementos/ganador-de-peso) y [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve)." },
+        { type: "h3", text: "Aminoácidos" },
+        { type: "p", text: "En aminoácidos aparecen **BCAA comprimidos**, **BCAA polvo**, **L-Glutamina**, **Amino 6000** (comprimidos a base de proteína de suero con taurina y glutamina), **Amino Total** y **L-Arginina** [4]. Para saber cuándo suman, mirá [Aminoácidos](/suplementos/aminoacidos) y la guía [Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)](/guias/aminoacidos-sin-comprar-de-mas)." },
+        { type: "h3", text: "Pre-entrenos" },
+        { type: "p", text: "El pre-entreno de la marca es **Taurus Pre-workout**, que según su ficha combina L-arginina, L-glutamina, maltodextrina, taurina, L-leucina y vitamina C [4]. La ficha oficial no menciona cafeína entre sus componentes. Más contexto en [Pre-entrenos](/suplementos/pre-entrenos) y [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real)." },
+        { type: "h3", text: "Vitaminas y minerales" },
+        { type: "p", text: "Figuran **Vitaminas y Minerales** (vitaminas, minerales y ginseng, en comprimidos), **Citrato de Magnesio**, **Citrato de Magnesio Comprimidos** y **Pulver Pack** (sobres con minerales, vitaminas, ginseng, garcinia cambogia y aminoácidos) [4]. Para decidir si lo necesitás, leé [Vitaminas y minerales](/suplementos/vitaminas) y [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena)." },
+      ],
+    },
+    {
+      heading: "¿Para quién es Pulver?",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Si recién empezás:** hay productos básicos como Creatina o Prolac Whey Protein, en varias presentaciones.",
+          "**Si no tomás lácteos o buscás otra fuente:** la marca tiene proteína de clara de huevo, de soja y de arveja, además de caseinato.",
+          "**Si buscás productos sin gluten:** la marca declara que todos sus productos son libres de gluten [3]. Igual, verificá el sello en el envase.",
+          "**Si ya tenés experiencia:** conviene comparar producto por producto, porque hay fórmulas simples y otras combinadas (Hidrocreatina Mix, Recovery Whey, Amino 6000).",
+          ],
+        },
+        { type: "p", text: "Esta ficha no ordena marcas: el ranking de [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+      ],
+    },
+    {
+      heading: "Cómo comprar Pulver original en Argentina",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+          "**Usá los canales oficiales o vendedores con historial.** Los canales propios son la tienda online pulver.com.ar y la tienda oficial de Pulver en Mercado Libre, enlazada desde su sitio [1][5]. Si comprás a otro vendedor, revisá su reputación y las opiniones sobre ese producto.",
+          "**Revisá el rótulo.** Buscá RNPA y RNE legibles y consultalos en la [búsqueda pública de productos alimenticios autorizados de la ANMAT](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) [6].",
+          "**Controlá lote, vencimiento y precinto.** Si el sello está roto o falta, no lo consumas y reclamá al vendedor.",
+          "**Compará la etiqueta con el anuncio:** nombre, sabor y gramaje. En Pulver hay productos con nombres parecidos (por ejemplo, Blend Whey Protein y Blend y Creatina Doypack), así que fijate bien cuál estás comprando.",
+          "**Si necesitás productos sin gluten,** confirmá el sello Sin T.A.C.C. en el envase.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Qué mirar en la etiqueta antes de comprar",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Creatina:** gramos de creatina por servicio. En Hidrocreatina Mix, que combina creatina con otros ingredientes, fijate cuánta creatina aporta cada porción.",
+          "**Proteína:** gramos de proteína por porción, tamaño de la porción y fuente (suero, huevo, soja, arveja o caseína).",
+          "**Ganador de peso:** calorías, proteínas, carbohidratos y azúcares por servicio.",
+          "**Pre-entreno:** ingredientes y dosis por porción; si tiene cafeína, cuántos miligramos.",
+          "**Aminoácidos:** gramos de cada aminoácido por porción y, en comprimidos, cuántos forman una porción.",
+          "**Vitaminas y minerales:** cantidad de cada nutriente por dosis diaria y otros ingredientes agregados (por ejemplo, ginseng).",
+          ],
+        },
+        { type: "p", text: "Para profundizar, mirá [Cómo analizamos los suplementos](/metodologia)." },
+      ],
+    },
+  ],
+  seoTitle: "Pulver: productos, origen y cómo comprar original",
+  seoDescription: "Qué es Pulver, qué productos tiene en creatina, proteína, ganador de peso, aminoácidos, pre-entreno y vitaminas, y cómo comprar original.",
+  h1: "Pulver: productos, origen y cómo comprar original",
+  answer: "Pulver es una marca argentina de suplementos nutricionales con tienda online oficial y tienda oficial en Mercado Libre. Su catálogo incluye creatina, proteínas de suero, huevo, soja y arveja, el ganador de peso Gainer, aminoácidos, el pre-entreno Taurus y vitaminas y minerales. La empresa dice que elabora suplementos libres de gluten y que también produce insumos para heladería y gastronomía.",
+  faqHeading: "Preguntas frecuentes sobre Pulver",
+  faq: [
+    {
+      question: "¿Pulver es una marca argentina?",
+      answer: "Sí. Su sitio oficial informa una dirección en Parque Patricios, en la Ciudad de Buenos Aires, y cuenta que la empresa trabaja desde 1990 en insumos para heladería y gastronomía antes de sumar suplementos nutricionales. El portal la clasifica como marca nacional.",
+    },
+    {
+      question: "¿Qué productos vende Pulver?",
+      answer: "Su tienda oficial tiene creatina, proteínas de suero, clara de huevo, soja, arveja y caseína, el ganador de peso Gainer, aminoácidos como BCAA y glutamina, el pre-entreno Taurus, vitaminas y minerales, y alimentos proteicos como barras y sopas.",
+    },
+    {
+      question: "¿Los productos Pulver son libres de gluten?",
+      answer: "La marca dice que todos sus productos son libres de gluten y que cuenta con certificación Sin T.A.C.C. Si tenés celiaquía, igual conviene confirmar el sello en el envase del producto que comprás.",
+    },
+    {
+      question: "¿Cómo sé si un producto Pulver es original y está registrado?",
+      answer: "Comprá en la tienda online oficial o en la tienda oficial de Pulver en Mercado Libre, o a un vendedor con buena reputación. Revisá que el envase tenga precinto, lote, vencimiento y RNPA legible, y consultá ese número en la búsqueda pública de productos alimenticios autorizados de la ANMAT.",
+    },
+  ],
+  sources: [
+    "Pulver — Inicio, sitio oficial. [https://pulver.com.ar/](https://pulver.com.ar/) (consultado el 17/12/2026)",
+    "Pulver — Sobre nosotros. [https://pulver.com.ar/sobre-nosotros/](https://pulver.com.ar/sobre-nosotros/) (consultado el 17/12/2026)",
+    "Pulver — Preguntas frecuentes. [https://pulver.com.ar/preguntas-frecuentes/](https://pulver.com.ar/preguntas-frecuentes/) (consultado el 17/12/2026)",
+    "Pulver — Catálogo de la tienda oficial (WooCommerce) y fichas de producto, p. ej. [https://www.pulver.com.ar/producto/creatina/](https://www.pulver.com.ar/producto/creatina/), [https://www.pulver.com.ar/producto/gainer/](https://www.pulver.com.ar/producto/gainer/), [https://www.pulver.com.ar/producto/taurus-pre-workout/](https://www.pulver.com.ar/producto/taurus-pre-workout/), [https://www.pulver.com.ar/producto/vitaminas-y-minerales/](https://www.pulver.com.ar/producto/vitaminas-y-minerales/) (consultado el 17/12/2026)",
+    "Mercado Libre — Pulver, Tienda Oficial. [https://www.mercadolibre.com.ar/tienda/pulver](https://www.mercadolibre.com.ar/tienda/pulver) (consultado el 17/12/2026)",
+    "ANMAT — Búsqueda pública de productos alimenticios autorizados (SIFeGA). [https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) (consultado el 17/12/2026)",
+  ],
+  related: [
+    { href: "/suplementos/creatinas", label: "Creatinas: qué es, para qué sirve y cómo elegirla" },
+    { href: "/suplementos/proteinas", label: "Proteínas: tipos, cuánta necesitás y cómo elegir" },
+    { href: "/suplementos/ganador-de-peso", label: "Ganador de peso" },
+    { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
+    { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
+    { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
+    { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
+    { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
+    { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
+    { href: "/articulos/creatina-pureza-etiqueta", label: "Creatina en Argentina: la pureza de la etiqueta no alcanza" },
+    { href: "/articulos/whey-isolate-o-blend", label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más" },
+    { href: "/articulos/ganador-de-peso-cuando-sirve", label: "Ganador de peso: cuándo suma y cuándo es un batido caro" },
+    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/metodologia", label: "Cómo analizamos los suplementos" },
+    { href: "/marcas", label: "Ver todas las marcas de suplementos" },
+    { label: "Mejores marcas de suplementos en Argentina" },
+    { label: "Guía de vitaminas y minerales para deportistas" },
+  ],
+  officialUrl: "https://pulver.com.ar/",
+  sameAs: [
+    "https://pulver.com.ar/",
+    "https://www.mercadolibre.com.ar/tienda/pulver",
+    "https://www.instagram.com/pulversuplementos/",
+    "https://www.facebook.com/pulversuplementos/",
+  ],
+  categories: ["creatinas", "proteinas", "ganador-de-peso", "aminoacidos", "pre-entrenos", "vitaminas"],
+  featured: true,
+  tone: "clay",
+};

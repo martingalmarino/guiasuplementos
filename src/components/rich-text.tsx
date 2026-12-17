@@ -39,7 +39,7 @@ export function RichText({ text }: { text: string }) {
 }
 
 function InlineLink({ href, children }: { href: string; children: ReactNode }) {
-  const className = "font-medium text-link underline underline-offset-2";
+  const className = "font-medium text-link underline underline-offset-2 [overflow-wrap:anywhere]";
   if (href.startsWith("http://") || href.startsWith("https://")) {
     return (
       <a href={href} className={className} target="_blank" rel="noopener noreferrer">
