@@ -1,6 +1,7 @@
 import { BrandGrid } from "@/components/home/brand-grid";
 import { CategoryGrid } from "@/components/home/category-grid";
 import { GuideList } from "@/components/home/guide-list";
+import { HomeHero } from "@/components/home/hero";
 import { NewsGrid } from "@/components/home/news-grid";
 import { site } from "@/config/site";
 import { articles } from "@/data/articles";
@@ -37,6 +38,7 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeHero />
       <CategoryGrid categories={categories} />
       <NewsGrid featured={featured} articles={secondary} />
       <BrandGrid brands={featuredBrands} />
