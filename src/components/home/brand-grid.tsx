@@ -58,19 +58,19 @@ export function BrandGrid({ brands }: { brands: Brand[] }) {
   return (
     <section className="border-t border-line" aria-labelledby="marcas-titulo">
       <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
-        <p className="text-label font-medium uppercase tracking-label text-link">Laboratorios</p>
+        <p className="text-label font-medium uppercase tracking-label text-link">Marcas en Argentina</p>
         <h2 id="marcas-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
-          Marcas de suplementos
+          Marcas de suplementos en Argentina
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-          Las que más se cruzan en Argentina, con el logo de cada marca.
+          Conocé qué ofrece cada marca, en qué categorías tiene productos y cómo se compara con otras. Estar en esta selección no es un puesto ni una recomendación: es un mapa para orientarte.
         </p>
         <div className="mt-8">
           <BrandCards brands={brands} />
         </div>
         <div className="mt-4 flex justify-end">
           <Link href="/marcas" className="inline-flex min-h-11 items-center text-sm font-medium text-link hover:underline">
-            Ver todas
+            Ver todas las marcas de suplementos
           </Link>
         </div>
       </div>

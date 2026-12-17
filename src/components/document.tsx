@@ -15,6 +15,7 @@ export function DocumentLayout({
   crumbs,
   children,
   aside,
+  breadcrumbSchema = true,
 }: {
   eyebrow: string;
   title: string;
@@ -23,10 +24,12 @@ export function DocumentLayout({
   crumbs: { name: string; path: string }[];
   children: ReactNode;
   aside?: ReactNode;
+  /** Las páginas pilar emiten un solo @graph con su BreadcrumbList. */
+  breadcrumbSchema?: boolean;
 }) {
   return (
     <article className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      {breadcrumbSchema ? <JsonLd data={breadcrumbJsonLd(crumbs)} /> : null}
       <nav aria-label="Migas de pan">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           {crumbs.map((crumb, index) => {

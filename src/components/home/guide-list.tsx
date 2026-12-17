@@ -1,6 +1,12 @@
 import { site } from "@/config/site";
 import type { Guide } from "@/data/types";
+import { formatDateNumeric } from "@/lib/format";
 import Link from "next/link";
+
+function mercadoLibreChip(surveyedAt?: string) {
+  if (!surveyedAt) return site.mercadoLibreLabel;
+  return `Relevado en Mercado Libre el ${formatDateNumeric(surveyedAt)}`;
+}
 
 export function GuideList({
   guides,
@@ -31,7 +37,7 @@ export function GuideList({
           <p className="mt-3 max-w-2xl text-base leading-7 text-copy">{guide.excerpt}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
             <span className="inline-flex items-center rounded-xs bg-ml px-2.5 py-1 text-label font-medium text-ml-ink">
-              {site.mercadoLibreLabel}
+              {mercadoLibreChip(guide.surveyedAt)}
             </span>
             <span className="inline-flex min-h-11 items-center font-medium text-link">
               Leer la guía <span aria-hidden>→</span>
@@ -49,12 +55,17 @@ export function GuideList({
       <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-label font-medium uppercase tracking-label text-link">Mercado Libre</p>
         <h2 id="guias-titulo" className="mt-3 max-w-3xl text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
-          Guías de compra Mercado Libre
+          Guías de compra en Mercado Libre Argentina
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-          Comparativas para comprar en Argentina con criterio. El ranking numerado entra cuando el corte de anuncios cierra.
+          Comparativas por categoría para comprar en Argentina: qué mirar en la dosis, cómo calcular el precio por gramo o por porción y qué revisar del vendedor. Los rankings numerados se publican cuando cierra el relevamiento de anuncios; hasta entonces, cada guía te deja el criterio para elegir.
         </p>
         <div className="mt-8">{list}</div>
+        <div className="mt-4 flex justify-end">
+          <Link href="/guias" className="inline-flex min-h-11 items-center text-sm font-medium text-link hover:underline">
+            Ver todas las guías de compra en Mercado Libre
+          </Link>
+        </div>
       </div>
     </section>
   );

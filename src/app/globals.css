@@ -31,3 +31,39 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Lockup Propuesta B. El alto reserva el lugar (sin salto) y el wordmark
+   escala con él: cápsula 64×64 a 1.12 y Roboto a 45.6px sobre 77.76px. */
+.logo-lockup {
+  --logo-h: 36px;
+  display: inline-flex;
+  align-items: center;
+  height: var(--logo-h);
+  gap: calc(var(--logo-h) * 0.07066375);
+  font-size: calc(var(--logo-h) * 0.586419753);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-rendering: geometricPrecision;
+}
+
+.logo-lockup svg {
+  display: block;
+  width: calc(var(--logo-h) * 0.9218107);
+  height: calc(var(--logo-h) * 0.9218107);
+  flex: none;
+}
+
+.logo-lockup-header {
+  --logo-h: clamp(28px, calc((100vw - 152px) / 5.9403), 36px);
+}
+
+.logo-lockup-footer {
+  --logo-h: 40px;
+}
+
+@media (min-width: 1024px) {
+  .logo-lockup-header {
+    --logo-h: 40px;
+  }
+}

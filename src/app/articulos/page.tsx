@@ -1,21 +1,32 @@
+import { site } from "@/config/site";
 import { articles } from "@/data/articles";
 import { formatDate } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Artículos",
-  description:
-    "Notas sobre creatina, proteína, ganadores de peso, pre-entrenos y vitaminas para entrenar en Argentina.",
-  path: "/articulos",
-});
+const title = "Artículos sobre suplementos deportivos en Argentina";
+const description =
+  "Guías prácticas sobre dosis, etiquetas, tipos y evidencia de suplementos deportivos en Argentina, explicados con criterio.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/articulos" },
+  openGraph: {
+    title,
+    description,
+    url: "/articulos",
+    locale: site.locale,
+    siteName: site.name,
+    type: "website",
+  },
+};
 
 export default function ArticulosPage() {
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
       <p className="text-label font-medium uppercase tracking-label text-link">Redacción</p>
-      <h1 className="mt-3 text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Artículos</h1>
+      <h1 className="mt-3 text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Artículos sobre suplementos deportivos</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-copy">
         Lecturas cortas para decidir mejor, tanto si ya suplementás como si estás ordenando los primeros meses de entrenamiento.
       </p>

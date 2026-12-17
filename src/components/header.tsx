@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoLockup } from "@/components/logo";
 import { mainNav, site } from "@/config/site";
 import type { SearchItem } from "@/data/search";
 import { fold } from "@/lib/format";
@@ -250,13 +251,8 @@ function HeaderChrome({
 
 function Logo() {
   return (
-    <Link href="/" className="flex min-h-11 items-center gap-2 rounded-sm">
-      <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-accent text-sm font-bold text-on-accent">
-        {site.mark}
-      </span>
-      <span className="text-[15px] font-bold leading-none tracking-tight text-ink sm:text-lg">
-        {site.name}
-      </span>
+    <Link href="/" aria-label={site.name} className="inline-flex min-h-11 shrink-0 items-center rounded-sm">
+      <LogoLockup tone="light" className="logo-lockup-header" />
     </Link>
   );
 }
