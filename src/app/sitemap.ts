@@ -3,28 +3,83 @@ import { articles } from "@/data/articles";
 import { brands } from "@/data/brands";
 import { categories } from "@/data/categories";
 import { guides } from "@/data/guides";
+import type { CategorySlug } from "@/data/types";
 import type { MetadataRoute } from "next";
 
+/**
+ * `lastModified` sale de la fecha editorial, no de una constante.
+ *
+ * - Guía: `guide.updated`.
+ * - Artículo: `article.date`.
+ * - `/guias` y `/articulos`: la más reciente de ese conjunto.
+ * - Pilar `/suplementos/[slug]`: la más reciente entre guías y artículos de esa categoría.
+ * - `/suplementos` y la home: la más reciente de todo ese contenido, porque esas páginas lo listan.
+ * - Ficha de marca: la más reciente entre guías y artículos de sus categorías.
+ * - `/marcas`: la más reciente de esas fichas.
+ * - `/metodologia` y `/descargo`: no tienen fecha de contenido, así que no llevan `lastModified`.
+ *
+ * `/buscar` no entra: es una página de resultados internos con `noindex`.
+ */
+function latest(dates: Array<string | undefined>): string | undefined {
+  let max: string | undefined;
+  for (const date of dates) {
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    if (!max || date > max) max = date;
+  }
+  return max;
+}
+
+function datesForCategory(slug: CategorySlug) {
+  return latest([
+    ...guides.filter((guide) => guide.categorySlug === slug).map((guide) => guide.updated),
+    ...articles.filter((article) => article.categorySlug === slug).map((article) => article.date),
+  ]);
+}
+
+const contentDates = latest([...guides.map((guide) => guide.updated), ...articles.map((article) => article.date)]);
+
+type Entry = {
+  path: string;
+  lastModified?: string;
+  changeFrequency: "weekly" | "monthly";
+  priority: number;
+};
+
+function entry(
+  path: string,
+  lastModified: string | undefined,
+  priority = 0.7,
+  changeFrequency: Entry["changeFrequency"] = "monthly",
+): Entry {
+  return { path, lastModified, changeFrequency, priority };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    "",
-    "/suplementos",
-    "/marcas",
-    "/guias",
-    "/articulos",
-    "/metodologia",
-    "/descargo",
-    "/buscar",
-    ...categories.map((item) => `/suplementos/${item.slug}`),
-    ...brands.map((item) => `/marcas/${item.slug}`),
-    ...guides.map((item) => `/guias/${item.slug}`),
-    ...articles.map((item) => `/articulos/${item.slug}`),
+  const brandDates = brands.map((brand) =>
+    latest(brand.categories.map((slug) => datesForCategory(slug))),
+  );
+
+  const entries: Entry[] = [
+    entry("", contentDates, 1, "weekly"),
+    entry("/suplementos", contentDates),
+    entry("/marcas", latest(brandDates)),
+    entry("/guias", latest(guides.map((guide) => guide.updated))),
+    entry("/articulos", latest(articles.map((article) => article.date))),
+    entry("/metodologia", undefined),
+    entry("/descargo", undefined),
+    ...categories.map((category) => entry(`/suplementos/${category.slug}`, datesForCategory(category.slug))),
+    ...brands.map((brand, index) => entry(`/marcas/${brand.slug}`, brandDates[index])),
+    ...guides.map((guide) => entry(`/guias/${guide.slug}`, guide.updated)),
+    ...articles.map((article) => entry(`/articulos/${article.slug}`, article.date)),
   ];
 
-  return paths.map((path) => ({
-    url: path === "" ? site.url : `${site.url}${path}`,
-    lastModified: "2026-12-11",
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.7,
-  }));
+  return entries.map((item) => {
+    const row: MetadataRoute.Sitemap[number] = {
+      url: item.path === "" ? site.url : `${site.url}${item.path}`,
+      changeFrequency: item.changeFrequency,
+      priority: item.priority,
+    };
+    if (item.lastModified) row.lastModified = item.lastModified;
+    return row;
+  });
 }

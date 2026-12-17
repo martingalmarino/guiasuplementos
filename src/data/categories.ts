@@ -31,7 +31,7 @@ export const categories: Category[] = [
       {
         heading: "Cómo la vamos a leer en Mercado Libre",
         paragraphs: [
-          "Cada ficha de la edición 2027 va a cruzar gramos reales, precio por gramo, formato y señales del vendedor. Hasta que ese cruce cierre, esta página ordena el criterio para que no compres solo por la frase de la etiqueta.",
+          "Cada ficha de la [guía de las mejores marcas de creatina en Argentina](/guias/mejores-creatinas-argentina) va a cruzar gramos reales, precio por gramo, formato y señales del vendedor. Hasta que ese cruce cierre, esta página ordena el criterio para que no compres solo por la frase de la etiqueta.",
         ],
       },
     ],
@@ -123,7 +123,7 @@ export const categories: Category[] = [
         heading: "El orden que conviene",
         paragraphs: [
           "Primero comida, después proteína completa si hace falta, y recién ahí un aminoácido con una razón concreta. La glutamina y los BCAA no arreglan un entrenamiento desordenado.",
-          "En la guía de Mercado Libre vamos a comparar dosis y precio contra lo que ya aporta un servicio de suero. Si el frasco no gana esa cuenta, no entra.",
+          "En la [guía de aminoácidos en Argentina](/guias/aminoacidos-sin-comprar-de-mas) vamos a comparar dosis y precio contra lo que ya aporta un servicio de suero. Si el frasco no gana esa cuenta, no entra.",
         ],
       },
     ],

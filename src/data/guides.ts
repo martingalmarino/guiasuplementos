@@ -28,7 +28,7 @@ export const guides: Guide[] = [
       {
         heading: "Por qué esta guía existe",
         paragraphs: [
-          "La creatina es una compra simple que el mercado argentino complica. Hay decenas de publicaciones, muchas con la misma frase de pureza y muy pocas con una ficha que se pueda comparar en un minuto.",
+          "La [creatina monohidrato](/suplementos/creatinas) es una compra simple que el mercado argentino complica. Hay decenas de publicaciones, muchas con la misma frase de pureza y muy pocas con una ficha que se pueda comparar en un minuto.",
           "La edición 2027 va a ordenar marcas que realmente se consiguen en Mercado Libre Argentina. Esta página deja armados el criterio, las alertas y el lugar del ranking.",
         ],
       },
@@ -67,7 +67,7 @@ export const guides: Guide[] = [
       {
         heading: "El problema de la búsqueda",
         paragraphs: [
-          "«Whey» en Mercado Libre devuelve concentrados correctos, isolates caros y blends que se apoyan en la palabra. El que recién empieza no tiene por qué saber la diferencia desde la miniatura.",
+          "La [proteína whey](/suplementos/proteinas) en Mercado Libre devuelve concentrados correctos, isolates caros y blends que se apoyan en la palabra. El que recién empieza no tiene por qué saber la diferencia desde la miniatura.",
           "La guía va a separar esas familias y va a mostrar el precio de la proteína que realmente tomás, no el del envase.",
         ],
       },
@@ -112,7 +112,7 @@ export const guides: Guide[] = [
       {
         heading: "El corte de la edición",
         paragraphs: [
-          "Vamos a mirar los pre-entrenos que más se cruzan en Mercado Libre Argentina y ordenarlos por transparencia de fórmula y costo por servicio. El que esconde la cafeína queda del lado de «evitar», aunque venda mucho.",
+          "Vamos a mirar los [pre-entrenos](/suplementos/pre-entrenos) que más se cruzan en Mercado Libre Argentina y ordenarlos por transparencia de fórmula y costo por servicio. El que esconde la cafeína queda del lado de «evitar», aunque venda mucho.",
         ],
       },
     ],
@@ -143,7 +143,7 @@ export const guides: Guide[] = [
       {
         heading: "No es un suplemento para todo el mundo",
         paragraphs: [
-          "El ganador de peso es una herramienta de excedente. Si te cuesta llegar a las calorías, puede ayudar. Si estás en definición, sobra. La guía va a decirlo en cada ficha para que el anuncio no lo tape.",
+          "El [ganador de peso](/suplementos/ganador-de-peso) es una herramienta de excedente. Si te cuesta llegar a las calorías, puede ayudar. Si estás en definición, sobra. La guía va a decirlo en cada ficha para que el anuncio no lo tape.",
         ],
       },
       {
@@ -179,7 +179,7 @@ export const guides: Guide[] = [
       {
         heading: "El orden de compra",
         paragraphs: [
-          "Comida primero, proteína completa si falta, aminoácido suelto solo con un motivo. La guía de Mercado Libre va a usar ese orden para no recomendar un frasco que un scoop de whey ya cubre.",
+          "Comida primero, proteína completa si falta, [aminoácido suelto](/suplementos/aminoacidos) solo con un motivo. La guía de Mercado Libre va a usar ese orden para no recomendar un frasco que un scoop de whey ya cubre.",
         ],
       },
       {

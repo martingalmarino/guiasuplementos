@@ -6,6 +6,11 @@ import { articles } from "@/data/articles";
 import { featuredBrands } from "@/data/brands";
 import { categories } from "@/data/categories";
 import { guides } from "@/data/guides";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const featured = articles.find((article) => article.featured);

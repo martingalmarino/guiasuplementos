@@ -31,7 +31,7 @@ export const articles: Article[] = [
         heading: "Cómo usarla sin complicarla",
         paragraphs: [
           "Con 3 a 5 gramos diarios alcanza para la mayoría de las personas que entrenan. No hace falta fase de carga para que funcione, y no reemplaza comer y dormir. El día que no entrenás también se toma: el depósito no entiende de rutina partida.",
-          "La guía de marcas 2027 va a ordenar esta cuenta con anuncios de Mercado Libre. Esta nota deja el criterio para que, mientras tanto, no compres solo la frase.",
+          "La [guía de las mejores marcas de creatina en Argentina](/guias/mejores-creatinas-argentina) va a ordenar esta cuenta con anuncios de Mercado Libre. Esta nota deja el criterio para que, mientras tanto, no compres solo la frase.",
         ],
       },
     ],

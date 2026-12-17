@@ -5,11 +5,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Buscar",
-  description: "Buscá suplementos, marcas, guías de Mercado Libre y notas de Guía Suplementos.",
-  path: "/buscar",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Buscar",
+    description: "Buscá suplementos, marcas, guías de Mercado Libre y notas de Guía Suplementos.",
+    path: "/buscar",
+  }),
+  robots: { index: false, follow: true },
+};
 
 type Props = {
   searchParams: Promise<{ q?: string | string[] }>;

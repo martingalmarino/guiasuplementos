@@ -60,7 +60,7 @@ async function CategoryScreen({ params }: Props) {
           links={[
             ...relatedGuides.map((guide) => ({
               href: `/guias/${guide.slug}`,
-              label: `Guía ${guide.year}`,
+              label: guide.title,
               detail: guide.category,
             })),
             ...relatedArticles.map((article) => ({

@@ -67,7 +67,7 @@ async function GuideScreen({ params }: Props) {
               .filter((item) => item.slug !== guide.slug)
               .map((item) => ({
                 href: `/guias/${item.slug}`,
-                label: item.category,
+                label: item.title,
                 detail: String(item.year),
               }))}
           />

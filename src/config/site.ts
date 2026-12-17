@@ -22,6 +22,6 @@ export const site = {
 export const mainNav = [
   { href: "/suplementos", label: "Suplementos" },
   { href: "/marcas", label: "Marcas" },
-  { href: "/articulos", label: "Noticias" },
+  { href: "/articulos", label: "Artículos" },
   { href: "/guias", label: "Guías" },
 ] as const;

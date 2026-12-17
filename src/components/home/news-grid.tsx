@@ -5,11 +5,11 @@ import Link from "next/link";
 
 export function NewsGrid({ featured, articles }: { featured: Article; articles: Article[] }) {
   return (
-    <section className="border-t border-line bg-surface" aria-labelledby="noticias-titulo">
+    <section className="border-t border-line bg-surface" aria-labelledby="articulos-titulo">
       <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-label font-medium uppercase tracking-label text-link">Redacción</p>
-        <h2 id="noticias-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
-          Noticias y reseñas
+        <h2 id="articulos-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
+          Artículos
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
           Notas para quien ya suplementa y para quien recién ordena el entrenamiento. Sin ranking inventado.
