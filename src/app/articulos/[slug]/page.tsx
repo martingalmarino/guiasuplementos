@@ -61,7 +61,7 @@ async function ArticleScreen({ params }: Props) {
       }
       crumbs={[
         { name: "Inicio", path: "/" },
-        { name: "Noticias", path: "/articulos" },
+        { name: "Artículos", path: "/articulos" },
         { name: article.category, path },
       ]}
       aside={

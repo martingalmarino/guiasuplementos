@@ -27,6 +27,11 @@ export function formatDateShort(isoDate: string) {
   return `${day} ${monthName} ${year}`;
 }
 
+export function formatDateNumeric(isoDate: string) {
+  const [year, month, day] = isoDate.split("-");
+  return `${day}/${month}/${year}`;
+}
+
 export function headingId(value: string) {
   const id = fold(value)
     .replace(/[^a-z0-9]+/g, "-")
