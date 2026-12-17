@@ -2,12 +2,19 @@ import { ContentBlock } from "@/components/category-article";
 import { BrandMark } from "@/components/home/brand-grid";
 import { RichText } from "@/components/rich-text";
 import { getCategory } from "@/data/categories";
+import { guides } from "@/data/guides";
 import type { Brand } from "@/data/types";
 import { headingId } from "@/lib/format";
 import Link from "next/link";
 
 const h2Class =
   "scroll-mt-28 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline";
+
+/** Tope uniforme de «Seguir leyendo» en todas las fichas de marca. */
+const RELATED_READING_LIMIT = 4;
+
+const relatedCardClass =
+  "flex h-full min-h-11 flex-col justify-center rounded-md border border-line bg-canvas px-4 py-3 shadow-[0_1px_2px_rgba(17,17,17,0.06)] transition-colors duration-150 ease-out hover:border-ink/15 hover:bg-surface motion-reduce:transition-none";
 
 export function BrandArticle({ brand }: { brand: Brand }) {
   const sectionIds = uniqueHeadingIds(brand.sections.map((section) => section.heading));
@@ -100,33 +107,89 @@ export function BrandArticle({ brand }: { brand: Brand }) {
         <h2 id={relatedId} className={h2Class}>
           Seguir leyendo
         </h2>
-        <ul className="mt-4">
-          {brand.related.map((item) => (
-            <li key={`${item.href ?? "texto"}-${item.label}`}>
-              {item.href ? (
-                <Link href={item.href} className="flex min-h-11 items-center text-base text-link hover:underline">
-                  {item.label}
-                </Link>
-              ) : (
-                <span className="flex min-h-11 items-center text-base text-copy">{item.label}</span>
-              )}
+        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {relatedReading(brand).map((item) => (
+            <li key={item.href} className="h-full">
+              <Link href={item.href} className={relatedCardClass}>
+                <span className="text-label font-medium uppercase tracking-label text-link">{item.kind}</span>
+                <span className="mt-1 text-base font-medium leading-6 text-ink">{item.label}</span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
       <section className="mt-12 border-t border-line pt-8">
-        <h2 id={sourcesId} className="scroll-mt-28 text-xl font-bold text-ink">
-          Fuentes
-        </h2>
-        <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 [overflow-wrap:anywhere] text-copy">
-          {brand.sources.map((source) => (
-            <li key={source} className="pl-1">
-              <RichText text={source} />
-            </li>
-          ))}
-        </ol>
+        <details className="group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-sm px-2 py-1 -mx-2 transition-colors duration-150 ease-out hover:bg-surface motion-reduce:transition-none [&::-webkit-details-marker]:hidden [&::marker]:content-none">
+            <h2 id={sourcesId} className="scroll-mt-28 text-xl font-bold leading-snug text-ink">
+              Fuentes consultadas ({brand.sources.length})
+            </h2>
+            <SourcesChevron />
+          </summary>
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 [overflow-wrap:anywhere] text-copy">
+            {brand.sources.map((source) => (
+              <li key={source} className="pl-1">
+                <RichText text={source} />
+              </li>
+            ))}
+          </ol>
+        </details>
       </section>
     </div>
+  );
+}
+
+type RelatedKind = "Guía" | "Categoría" | "Artículo";
+
+/**
+ * Hasta `RELATED_READING_LIMIT` enlaces, en el orden de `brand.related`.
+ * Adelante quedan el pilar y la guía de la categoría principal (el primer
+ * slug de `categories`), en el orden en que ya figuran. Después, el resto
+ * de guías, categorías y artículos. Los ítems sin href y las páginas de
+ * navegación no ocupan una tarjeta.
+ */
+function relatedReading(brand: Brand) {
+  const primary = brand.categories[0];
+  const pillarHref = primary ? `/suplementos/${primary}` : undefined;
+  const guide = primary ? guides.find((item) => item.categorySlug === primary) : undefined;
+  const guideHref = guide ? `/guias/${guide.slug}` : undefined;
+  const lead = new Set([pillarHref, guideHref].filter((href): href is string => Boolean(href)));
+
+  const cards = brand.related.flatMap((item) => {
+    if (!item.href) return [];
+    const kind = relatedKind(item.href);
+    if (!kind) return [];
+    return [{ href: item.href, label: item.label, kind }];
+  });
+
+  const first = cards.filter((item) => lead.has(item.href));
+  const rest = cards.filter((item) => !lead.has(item.href));
+  return [...first, ...rest].slice(0, RELATED_READING_LIMIT);
+}
+
+function relatedKind(href: string): RelatedKind | null {
+  if (href.startsWith("/guias/")) return "Guía";
+  if (href.startsWith("/suplementos/")) return "Categoría";
+  if (href.startsWith("/articulos/")) return "Artículo";
+  return null;
+}
+
+function SourcesChevron() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="size-5 shrink-0 text-muted transition-transform duration-150 ease-out group-open:rotate-180 motion-reduce:transition-none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 7.5 10 12.5 15 7.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
