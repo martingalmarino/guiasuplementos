@@ -15,7 +15,7 @@ export function Footer() {
             <LogoLockup tone="inverted" className="logo-lockup-footer" />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-footer-muted">
-            {site.description} Sirve si ya suplementás y también si recién empezás a entrenar.
+            Guías y artículos sobre suplementos deportivos en Argentina: qué sirve, para quién y qué mirar antes de comprar. Para quien recién empieza a entrenar y para quien ya suplementa.
           </p>
         </div>
         <FooterColumn title="Categorías">
@@ -28,7 +28,7 @@ export function Footer() {
         <FooterColumn title="Guías Mercado Libre">
           {guides.map((guide) => (
             <FooterLink key={guide.slug} href={`/guias/${guide.slug}`}>
-              {guide.category} {guide.year}
+              {guide.title}
             </FooterLink>
           ))}
         </FooterColumn>
@@ -71,7 +71,7 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="inline-flex min-h-11 items-center text-sm text-footer-muted hover:text-on-footer">
+    <Link href={href} className="flex min-h-11 w-full items-center py-2 text-sm leading-5 text-footer-muted hover:text-on-footer">
       {children}
     </Link>
   );

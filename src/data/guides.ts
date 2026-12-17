@@ -84,7 +84,7 @@ export const guides: Guide[] = [
     title: `Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (${site.editionYear})`,
     excerpt:
       "Un pre-entreno puede ser cafeína bien dosificada o un cóctel que no declara miligramos. Acá separamos lo que puede rendir en el entrenamiento de lo que solo pica en la boca.",
-    category: "Pre entrenos",
+    category: "Pre-entrenos",
     categorySlug: "pre-entrenos",
     year: site.editionYear,
     updated: "2026-11-28",

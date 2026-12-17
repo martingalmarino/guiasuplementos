@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 const isotipoSrc = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/icon-512.png")).toString("base64")}`;
 
-export const alt = "Guía Suplementos — guías de compra en Argentina";
+export const alt = "Guías de suplementos deportivos en Argentina";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 980, color: "#F4592F" }}>
-            Criterio para comprar suplementos en Argentina
+            Suplementos deportivos en Argentina, explicados con criterio
           </div>
           <div style={{ marginTop: 24, fontSize: 28, color: "#333333" }}>
             Guías de Mercado Libre · Creatina, proteína, pre-entreno

@@ -6,15 +6,15 @@
  */
 export const site = {
   name: "Guía Suplementos",
-  tagline: "Criterio para comprar suplementos en Argentina",
+  tagline: "Suplementos deportivos en Argentina, explicados con criterio",
   description:
-    "Portal de suplementación deportiva en Argentina. Guías de compra, reseñas y criterios claros para elegir creatina, proteína, pre-entreno y más, con lectura pensada para Mercado Libre.",
+    "Guías claras para elegir suplementos deportivos en Argentina: qué sirve, para quién y qué mirar en la etiqueta antes de comprar en Mercado Libre.",
   url: "https://guiasuplementos.com.ar",
   locale: "es_AR",
   language: "es-AR",
   editionYear: 2027,
   country: "Argentina",
-  mercadoLibreLabel: "Actualizado · Análisis Mercado Libre",
+  mercadoLibreLabel: "Criterios publicados · Ranking pendiente de relevamiento",
   affiliateNotice:
     "Algunos enlaces a Mercado Libre pueden ser de afiliado. Si comprás desde esos enlaces, el portal puede recibir una comisión sin costo extra para vos. Los precios, puntajes y puestos marcados como pendientes no son datos: se publican cuando cierra el corte de anuncios.",
 } as const;
@@ -30,6 +30,6 @@ export function siteWordmark(name: string): { lead: string; rest: string } {
 export const mainNav = [
   { href: "/suplementos", label: "Suplementos" },
   { href: "/marcas", label: "Marcas" },
-  { href: "/articulos", label: "Noticias" },
+  { href: "/articulos", label: "Artículos" },
   { href: "/guias", label: "Guías" },
 ] as const;

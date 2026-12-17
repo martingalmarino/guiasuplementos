@@ -96,7 +96,7 @@ export const articles: Article[] = [
     title: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar",
     excerpt:
       "Pica, tiñe el agua y promete un entrenamiento infinito. Sin miligramos de cafeína, no hay forma de saber si rinde o si solo grita.",
-    category: "Pre entrenos",
+    category: "Pre-entrenos",
     categorySlug: "pre-entrenos",
     date: "2026-11-28",
     readingMinutes: 6,
@@ -123,7 +123,7 @@ export const articles: Article[] = [
     title: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no",
     excerpt:
       "El gimnasio no exige un multivitamínico de entrada. Hay huecos reales, y hay frascos que se venden como si el entrenamiento vaciara el cuerpo.",
-    category: "Vitaminas",
+    category: "Vitaminas y minerales",
     categorySlug: "vitaminas",
     date: "2026-11-20",
     readingMinutes: 5,

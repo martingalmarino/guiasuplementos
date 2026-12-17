@@ -5,12 +5,23 @@ import Link from "next/link";
 export function CategoryGrid({ categories }: { categories: Category[] }) {
   return (
     <section className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16" aria-labelledby="categorias-titulo">
-      <p className="text-label font-medium uppercase tracking-label text-link">Catálogo</p>
-      <h1 id="categorias-titulo" className="mt-3 max-w-xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">
-        Explorar por tipos de suplementos
+      <p className="text-label font-medium uppercase tracking-label text-link">Suplementación deportiva en Argentina</p>
+      <h1 id="categorias-titulo" className="mt-3 max-w-3xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">
+        Suplementos deportivos en Argentina, explicados con criterio
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-        Seis familias para entrar por lo que estás por comprar. Cada ficha dice para quién sirve, qué mirar y qué dejar pasar.
+        Qué hace cada suplemento, para quién tiene sentido y qué mirar en la etiqueta antes de comprarlo en Mercado Libre. Empezá por el tipo que estás pensando tomar o andá directo a las guías de compra.
+      </p>
+      <div className="mt-6 flex flex-col items-start sm:flex-row sm:flex-wrap sm:gap-x-6">
+        <Link href="#guias" className="inline-flex min-h-11 items-center text-base font-medium text-link hover:underline">
+          Ver las guías de compra en Mercado Libre
+        </Link>
+        <Link href="/metodologia" className="inline-flex min-h-11 items-center text-base font-medium text-link hover:underline">
+          Cómo analizamos los suplementos
+        </Link>
+      </div>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+        Sin rankings inventados: los puestos y precios de Mercado Libre se publican cuando cierra el relevamiento. Información educativa, no reemplaza la consulta con un profesional de la salud.
       </p>
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         {categories.map((category) => (
@@ -34,6 +45,11 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
           </li>
         ))}
       </ul>
+      <div className="mt-4 flex justify-end">
+        <Link href="/suplementos" className="inline-flex min-h-11 items-center text-sm font-medium text-link hover:underline">
+          Ver todos los tipos de suplementos
+        </Link>
+      </div>
     </section>
   );
 }

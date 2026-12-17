@@ -5,14 +5,14 @@ import Link from "next/link";
 
 export function NewsGrid({ featured, articles }: { featured: Article; articles: Article[] }) {
   return (
-    <section className="border-t border-line bg-surface" aria-labelledby="noticias-titulo">
+    <section className="border-t border-line bg-surface" aria-labelledby="articulos-titulo">
       <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
-        <p className="text-label font-medium uppercase tracking-label text-link">Redacción</p>
-        <h2 id="noticias-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
-          Noticias y reseñas
+        <p className="text-label font-medium uppercase tracking-label text-link">Guías de uso y consejos</p>
+        <h2 id="articulos-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
+          Artículos para entender antes de comprar
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-          Notas para quien ya suplementa y para quien recién ordena el entrenamiento. Sin ranking inventado.
+          Cómo tomar cada suplemento, qué diferencias hay entre tipos y cuándo algo suma o sobra. Lecturas cortas, tanto si estás en tus primeros meses de entrenamiento como si ya suplementás hace tiempo.
         </p>
         <div className="mt-8 grid items-stretch gap-3 lg:grid-cols-2 lg:gap-4">
           <FeaturedCard article={featured} />
@@ -21,6 +21,11 @@ export function NewsGrid({ featured, articles }: { featured: Article; articles: 
               <SecondaryCard key={article.slug} article={article} />
             ))}
           </div>
+        </div>
+        <div className="mt-4 flex justify-end">
+          <Link href="/articulos" className="inline-flex min-h-11 items-center text-sm font-medium text-link hover:underline">
+            Ver todos los artículos
+          </Link>
         </div>
       </div>
     </section>
