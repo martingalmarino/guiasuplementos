@@ -1,4 +1,9 @@
+import { site } from "@/config/site";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+
+const isotipoSrc = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/icon-512.png")).toString("base64")}`;
 
 export const alt = "Guía Suplementos — guías de compra en Argentina";
 export const size = { width: 1200, height: 630 };
@@ -20,23 +25,9 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 16,
-              background: "#F4592F",
-              color: "#111111",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 24,
-              fontWeight: 700,
-            }}
-          >
-            GS
-          </div>
-          <div style={{ fontSize: 32 }}>Guía Suplementos</div>
+          {/* Satori no dibuja el trazo de la cápsula; el PNG es el isotipo aprobado. */}
+          <img src={isotipoSrc} width={64} height={64} alt="" />
+          <div style={{ fontSize: 32 }}>{site.name}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 68, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 980, color: "#F4592F" }}>

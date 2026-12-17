@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LogoLockup } from "@/components/logo";
 import { site } from "@/config/site";
 import { categories } from "@/data/categories";
 import { featuredBrands } from "@/data/brands";
@@ -10,12 +11,9 @@ export function Footer() {
     <footer className="mt-auto bg-footer text-on-footer">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-11 place-items-center rounded-sm bg-accent text-sm font-bold text-on-accent">
-              {site.mark}
-            </span>
-            <span className="text-xl font-bold tracking-tight">{site.name}</span>
-          </div>
+          <Link href="/" aria-label={site.name} className="inline-flex min-h-11 items-center rounded-sm">
+            <LogoLockup tone="inverted" className="logo-lockup-footer" />
+          </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-footer-muted">
             {site.description} Sirve si ya suplementás y también si recién empezás a entrenar.
           </p>

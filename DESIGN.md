@@ -106,12 +106,17 @@ components:
     typography: "{typography.title}"
     rounded: "{rounded.tile}"
     padding: 16px
-  mark-accent:
+  logo-mark:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    size: "{spacing.touch}"
+  logo-lockup:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    height: 40px
+  logo-lockup-inverted:
+    backgroundColor: "{colors.footer}"
+    textColor: "{colors.on-footer}"
+    height: 40px
   link-inline:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.link}"
@@ -171,11 +176,11 @@ El fondo es blanco puro. El gris de superficie separa franjas sin teñir la pág
 - **Canvas (#FFFFFF):** fondo de página, header y tarjetas.
 - **Surface (#F7F7F7):** franjas, filas alternas de tablas y el estado activo del buscador.
 - **Line (#E8E8E8):** bordes de tiles, tarjetas, inputs y separadores. No es texto.
-- **Ink (#111111):** texto principal de tarjetas, navegación y el isotipo cuando se apoya sobre el naranja.
+- **Ink (#111111):** texto principal de tarjetas, navegación, la primera palabra del lockup sobre blanco y la mitad oscura de la cápsula.
 - **Copy (#333333):** párrafos. En los tokens se llama `copy` para no chocar con la escala tipográfica `body`.
 - **Muted (#555555):** fechas, origen de marca, placeholders y texto de apoyo. No bajar de este gris sobre blanco.
-- **Accent (#F4592F):** titulares grandes (H1 de página y H2 de sección, desde 32px) y el fondo del isotipo. Sobre blanco da 3.32:1: alcanza AA de texto grande (≥24px, o ≥18.7px en negrita) y no alcanza el 4.5:1 del texto normal. No usarlo en links, badges, botones ni labels.
-- **On accent (#111111):** texto del isotipo sobre el naranja. Contraste 5.68:1.
+- **Accent (#F4592F):** titulares grandes (H1 de página y H2 de sección, desde 32px) y la mitad naranja de la cápsula. Sobre blanco da 3.32:1: alcanza AA de texto grande (≥24px, o ≥18.7px en negrita) y no alcanza el 4.5:1 del texto normal. No usarlo en links, badges, botones ni labels.
+- **On accent (#111111):** el mismo valor que ink. Texto de la selección sobre el naranja, contraste 5.68:1.
 - **Link (#C2410C):** links, el foco y las etiquetas chicas que necesitan color. Sobre blanco da 5.18:1 y sobre surface 4.83:1.
 - **Primary (#DD1350):** único fondo del botón que lleva a Mercado Libre. Texto blanco, contraste 4.90:1.
 - **Primary hover (#9F1239):** el mismo botón al pasar el puntero o al presionar. Sigue con texto blanco.
@@ -196,7 +201,7 @@ Una sola familia: Roboto. No hay serif, no hay segunda sans y no se importa otra
 | body | Párrafos y links | 16px | 400 |
 | label | Badges, eyebrows, meta | 12px | 500 |
 
-En mobile el H1 puede bajar a 36px y el H2 a 30px: los dos siguen en el rango de texto grande. El peso 500 es para navegación, badges y labels. El 400 es el cuerpo. El 700 es para titulares y el nombre del portal.
+En mobile el H1 puede bajar a 36px y el H2 a 30px: los dos siguen en el rango de texto grande. El peso 500 es para navegación, badges, labels y el resto del nombre en el lockup. El 400 es el cuerpo. El 700 es para titulares y la primera palabra del nombre.
 
 Cargá la fuente así, con `display: swap` y los tres pesos:
 
@@ -235,7 +240,7 @@ El tile y la tarjeta de marca llevan una sombra de 1px de desplazamiento vertica
 Los radios viven entre 4px y 12px. No hay píldoras enormes ni esquinas de 24px.
 
 - **4px** en badges, chips y el foco no cambia el radio del control.
-- **8px** en el botón de Mercado Libre, el isotipo y los inputs.
+- **8px** en el botón de Mercado Libre y los inputs. La cápsula del logo no usa este radio: es el trazo del isotipo.
 - **10px** en tiles de categoría, tarjetas de noticias y el aviso de afiliados.
 - **12px** en tarjetas de marca, el resumen de ranking y los paneles laterales.
 
@@ -253,7 +258,7 @@ El aviso de afiliados aparece en la nota y en la guía, antes de cualquier enlac
 
 ## Components
 
-- **Header** — blanco, borde inferior `line`, sticky. Logo: cuadrado naranja de 44px con «GS» en tinta, más el nombre en Roboto 700. Nav desktop con el ítem activo subrayado en naranja (la raya es decoración; el texto del ítem sigue en tinta).
+- **Header** — blanco, borde inferior `line`, sticky. Logo: lockup horizontal (cápsula + wordmark) sobre blanco, enlace a la home. Nav desktop con el ítem activo subrayado en naranja (la raya es decoración; el texto del ítem sigue en tinta).
 - **Búsqueda** — input de 44px de alto, borde `line`, radio 8px. En mobile es un botón de 44px que abre el campo. Las sugerencias usan superficie para la opción activa.
 - **Tile de categoría** (`tile-category`) — blanco, borde `line`, radio 10px, ícono propio del portal y el nombre completo.
 - **Tarjeta de noticia** (`card-news`) — ilustración a sangre, velo `linear-gradient` de transparente a `#0A0A0A`, texto blanco, badge verde. Título sin truncar.
@@ -265,13 +270,23 @@ El aviso de afiliados aparece en la nota y en la guía, antes de cualquier enlac
 - **Tabla resumen** — en mobile cada puesto es una tarjeta con todos los campos apilados. Desde `md`, tabla con `min-width` y scroll horizontal si no entra: ninguna columna se corta. Encabezados en tinta, celdas en body, placeholders en muted sobre superficie.
 - **Ficha de producto** — badge, nombre del puesto, placeholders marcados y el botón magenta.
 - **Tabla de contenidos** — lista de anclas a los H2. Cada ítem mide al menos 44px de alto. El link usa `link`.
-- **Footer** (`footer-bar`, `footer-link`) — `#0A0A0A`, texto blanco, links `#D6D6D6`, área táctil de 44px.
+- **Footer** (`footer-bar`, `footer-link`) — `#0A0A0A`, texto blanco, links `#D6D6D6`, área táctil de 44px. El lockup va en la versión invertida.
 
 El foco visible es un outline de 2px en `#C2410C` con 3px de separación, en todos los controles. Las imágenes de logo llevan `alt=""` cuando el nombre de la marca ya está en el enlace; el resto de las imágenes lleva alt descriptivo. `next/image` usa un contenedor con ancho y alto definidos.
 
+### Logo
+
+El lockup es la cápsula diagonal partida en dos (naranja `accent` y tinta) más el nombre del sitio. El nombre sale de `name` en `src/config/site.ts`: la primera palabra en Roboto 700 y el resto en Roboto 500. El isotipo no lleva iniciales, así que sigue igual si el nombre cambia.
+
+- **Clara** (`logo-lockup`), sobre canvas: cápsula naranja y tinta; primera palabra `ink`, resto `copy`. Header y fondos blancos.
+- **Invertida** (`logo-lockup-inverted`), solo sobre footer `#0A0A0A`: cápsula naranja y blanca; primera palabra blanco, resto `footer-muted`.
+- **Isotipo** (`logo-mark`): la cápsula sola. Favicon, ícono de Apple de 180px y manifest (192 y 512). Fondo blanco del tile. Mínimo 16px. No estirar, rotar ni rellenar el corte diagonal.
+- **Altos:** 40px en el header desde `lg` y en el footer. En mobile el header usa 36px y puede bajar hasta 28px para dejar lugar a la hamburguesa y a la búsqueda (44px). Por debajo de 28px el wordmark no se usa.
+- El enlace del logo mide al menos 44px de alto y su nombre accesible es el del sitio. El alto del gráfico está definido para que no haya salto de layout.
+
 ## Do's and Don'ts
 
-- Usá el naranja `#F4592F` solo en H1, H2 de sección y el isotipo. Para links y texto de 16px o menos, usá `#C2410C`.
+- Usá el naranja `#F4592F` solo en H1, H2 de sección y la mitad naranja de la cápsula. Para links y texto de 16px o menos, usá `#C2410C`.
 - Reservá el magenta `#DD1350` al botón que abre Mercado Libre. El resto de las acciones (inicio, buscar, ver todas) son texto `link` o un botón de tinta.
 - Poné texto `#1A1A1A` sobre el amarillo `#FFE600` y sobre `#FFFDE7`. No uses blanco ni gris sobre amarillo.
 - Mostrá precios y puntajes solo cuando existan. Si no existen, el placeholder dice «pendiente» y no un número de relleno.
