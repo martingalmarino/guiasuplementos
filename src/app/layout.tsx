@@ -8,20 +8,14 @@ import { guides } from "@/data/guides";
 import { searchItems } from "@/data/search";
 import { siteJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
-import { Newsreader, Outfit } from "next/font/google";
+import { Roboto } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 
-const outfit = Outfit({
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
   display: "swap",
 });
 
@@ -61,12 +55,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.language} className={`${outfit.variable} ${newsreader.variable} h-full antialiased`}>
+    <html lang={site.language} className={`${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd()} />
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-sm focus:bg-ink focus:px-4 focus:text-sm focus:font-medium focus:text-on-footer"
         >
           Saltar al contenido
         </a>

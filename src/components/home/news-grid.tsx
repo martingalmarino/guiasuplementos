@@ -5,18 +5,18 @@ import Link from "next/link";
 
 export function NewsGrid({ featured, articles }: { featured: Article; articles: Article[] }) {
   return (
-    <section className="border-t border-line" aria-labelledby="noticias-titulo">
-      <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-20">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Redacción</p>
-        <h2 id="noticias-titulo" className="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+    <section className="border-t border-line bg-surface" aria-labelledby="noticias-titulo">
+      <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-8 sm:py-16">
+        <p className="text-label font-medium uppercase tracking-label text-link">Redacción</p>
+        <h2 id="noticias-titulo" className="mt-3 text-3xl font-bold leading-headline tracking-headline text-accent sm:text-headline">
           Noticias y reseñas
         </h2>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
+        <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
           Notas para quien ya suplementa y para quien recién ordena el entrenamiento. Sin ranking inventado.
         </p>
-        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-2">
+        <div className="mt-8 grid items-stretch gap-3 lg:grid-cols-2 lg:gap-4">
           <FeaturedCard article={featured} />
-          <div className="grid h-full grid-cols-2 gap-3 sm:gap-4 lg:grid-rows-2">
+          <div className="grid h-full grid-cols-2 gap-3 lg:grid-rows-2 lg:gap-4">
             {articles.map((article) => (
               <SecondaryCard key={article.slug} article={article} />
             ))}
@@ -32,17 +32,25 @@ function FeaturedCard({ article }: { article: Article }) {
     <article className="h-full">
       <Link
         href={`/articulos/${article.slug}`}
-        className="group flex h-full min-h-[520px] flex-col overflow-hidden rounded-3xl border border-line bg-card motion-safe:transition hover:border-forest/30"
+        className="group relative flex h-full min-h-[32rem] flex-col overflow-hidden rounded-tile"
       >
-        <div className="relative min-h-64 flex-1">
+        <div className="absolute inset-0">
           <EditorialArt variant={article.art} />
         </div>
-        <div className="p-6 sm:p-8">
-          <Meta article={article} />
-          <h3 className="mt-4 font-serif text-3xl leading-[1.12] tracking-tight text-ink group-hover:text-forest sm:text-4xl">
-            {article.title}
-          </h3>
-          <p className="mt-3 max-w-xl text-base leading-7 text-ink-soft">{article.excerpt}</p>
+        <div className="relative mt-auto">
+          <div className="h-16 bg-gradient-to-t from-footer to-transparent" aria-hidden />
+          <div className="bg-footer px-5 pb-6 sm:px-6">
+            <Badge>{article.category}</Badge>
+            <h3 className="mt-3 text-2xl font-bold leading-snug text-on-footer sm:text-3xl">
+              {article.title}
+            </h3>
+            <p className="mt-3 text-base leading-7 text-footer-muted">{article.excerpt}</p>
+            <p className="mt-3 text-sm text-footer-muted">
+              <time dateTime={article.date}>{formatDate(article.date)}</time>
+              {" · "}
+              {article.readingMinutes} min de lectura
+            </p>
+          </div>
         </div>
       </Link>
     </article>
@@ -54,33 +62,34 @@ function SecondaryCard({ article }: { article: Article }) {
     <article className="h-full">
       <Link
         href={`/articulos/${article.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card motion-safe:transition hover:border-forest/30"
+        className="relative flex h-full min-h-72 flex-col overflow-hidden rounded-tile"
       >
-        <div className="relative h-28 sm:h-36">
+        <div className="absolute inset-0">
           <EditorialArt variant={article.art} />
         </div>
-        <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">{article.category}</p>
-          <h3 className="mt-2 font-serif text-base leading-snug tracking-tight text-ink group-hover:text-forest sm:text-lg">
-            {article.title}
-          </h3>
-          <p className="mt-auto pt-3 text-[11px] leading-4 text-muted">
-            {formatDateShort(article.date)} · {article.readingMinutes} min
-          </p>
+        <div className="relative mt-auto">
+          <div className="h-12 bg-gradient-to-t from-footer to-transparent" aria-hidden />
+          <div className="bg-footer px-3.5 pb-4 sm:px-4">
+            <Badge>{article.category}</Badge>
+            <h3 className="mt-2 text-base font-bold leading-snug text-on-footer sm:text-lg">
+              {article.title}
+            </h3>
+            <p className="mt-2 text-xs leading-4 text-footer-muted">
+              <time dateTime={article.date}>{formatDateShort(article.date)}</time>
+              {" · "}
+              {article.readingMinutes} min
+            </p>
+          </div>
         </div>
       </Link>
     </article>
   );
 }
 
-function Meta({ article }: { article: Article }) {
+function Badge({ children }: { children: string }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-      <span className="font-semibold uppercase tracking-[0.14em] text-forest">{article.category}</span>
-      <span aria-hidden>·</span>
-      <time dateTime={article.date}>{formatDate(article.date)}</time>
-      <span aria-hidden>·</span>
-      <span>{article.readingMinutes} min de lectura</span>
-    </p>
+    <span className="inline-flex items-center rounded-xs bg-badge px-2 py-1 text-label font-medium uppercase tracking-label text-on-badge">
+      {children}
+    </span>
   );
 }

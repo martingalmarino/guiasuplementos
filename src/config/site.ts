@@ -15,6 +15,8 @@ export const site = {
   editionYear: 2027,
   country: "Argentina",
   mercadoLibreLabel: "Actualizado · Análisis Mercado Libre",
+  affiliateNotice:
+    "Algunos enlaces a Mercado Libre pueden ser de afiliado. Si comprás desde esos enlaces, el portal puede recibir una comisión sin costo extra para vos. Los precios, puntajes y puestos marcados como pendientes no son datos: se publican cuando cierra el corte de anuncios.",
 } as const;
 
 export const mainNav = [

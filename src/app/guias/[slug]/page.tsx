@@ -1,8 +1,7 @@
 import { CheckList, DocumentLayout, Pill, Prose, SideLinks } from "@/components/document";
 import { JsonLd } from "@/components/json-ld";
 import { PageFallback } from "@/components/page-fallback";
-import { StructureNote } from "@/components/structure-note";
-import { site } from "@/config/site";
+import { AffiliateNotice, Ranking, sectionToc, TableOfContents } from "@/components/story";
 import { getGuide, guides } from "@/data/guides";
 import { formatDate } from "@/lib/format";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
@@ -49,8 +48,8 @@ async function GuideScreen({ params }: Props) {
       meta={
         <>
           <Pill>{guide.category}</Pill>
-          <Pill tone="clay">{guide.year}</Pill>
-          <span className="text-sm text-muted">
+          <Pill tone="neutral">{guide.year}</Pill>
+          <span className="text-sm text-copy">
             {formatDate(guide.updated)} · {guide.readingMinutes} min
           </span>
         </>
@@ -87,13 +86,21 @@ async function GuideScreen({ params }: Props) {
           date: guide.updated,
         })}
       />
-      <p className="text-sm font-medium text-forest">{site.mercadoLibreLabel}</p>
-      <div className="mt-6">
-        <StructureNote />
+      <AffiliateNotice />
+      <TableOfContents
+        items={[
+          ...sectionToc(guide.sections),
+          { id: "ranking", label: "Ranking" },
+          { id: "criterios", label: "Criterios del corte" },
+          { id: "alertas", label: "Alertas" },
+        ]}
+      />
+      <div className="mt-10">
+        <Prose sections={guide.sections} />
       </div>
-      <Prose sections={guide.sections} />
-      <CheckList title="Criterios del corte" items={guide.criteria} />
-      <CheckList title="Alertas" items={guide.watchouts} />
+      <Ranking category={guide.category} categorySlug={guide.categorySlug} />
+      <CheckList id="criterios" title="Criterios del corte" items={guide.criteria} />
+      <CheckList id="alertas" title="Alertas" items={guide.watchouts} />
     </DocumentLayout>
   );
 }

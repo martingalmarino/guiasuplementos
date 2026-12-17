@@ -1,14 +1,14 @@
 import type { CategorySlug } from "@/data/types";
 
 const palette = {
-  forest: "#1b4f3a",
-  deep: "#123528",
-  mid: "#246349",
-  cream: "#f6f1e6",
-  sand: "#e7dcc8",
-  moss: "#d5eadc",
-  clay: "#c4623a",
-  paper: "#fbf8f2",
+  forest: "#111111",
+  deep: "#333333",
+  mid: "#555555",
+  cream: "#FFFFFF",
+  sand: "#F7F7F7",
+  moss: "#E8E8E8",
+  clay: "#F4592F",
+  paper: "#FFFFFF",
 };
 
 export function CategoryIcon({ name, className = "h-20 w-20" }: { name: CategorySlug; className?: string }) {
