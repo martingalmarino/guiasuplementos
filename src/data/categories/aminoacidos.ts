@@ -28,7 +28,7 @@ export const aminoacidos: Category = {
     },
     {
       href: "/articulos/whey-isolate-o-blend",
-      label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más",
+      label: "Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más",
       detail: "Artículo",
     },
     {
@@ -167,7 +167,7 @@ export const aminoacidos: Category = {
         },
         {
           type: "p",
-          text: "Para elegir bien tu proteína, leé [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend).",
+          text: "Para elegir bien tu proteína, leé [Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más](/articulos/whey-isolate-o-blend).",
         },
         { type: "p", text: "**Cuándo un aminoácido puede tener sentido:**" },
         {

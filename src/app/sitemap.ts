@@ -10,7 +10,7 @@ import type { MetadataRoute } from "next";
  * `lastModified` sale de la fecha editorial, no de una constante.
  *
  * - Guía: `guide.updated`.
- * - Artículo: `article.date`.
+ * - Artículo: `article.updated` (la reescritura editorial; si no hay, `article.date`).
  * - `/guias` y `/articulos`: la más reciente de ese conjunto.
  * - Pilar `/suplementos/[slug]`: la más reciente entre guías y artículos de esa categoría.
  * - `/suplementos` y la home: la más reciente de todo ese contenido, porque esas páginas lo listan.
@@ -29,14 +29,21 @@ function latest(dates: Array<string | undefined>): string | undefined {
   return max;
 }
 
+function articleModified(article: { date: string; updated?: string }) {
+  return article.updated ?? article.date;
+}
+
 function datesForCategory(slug: CategorySlug) {
   return latest([
     ...guides.filter((guide) => guide.categorySlug === slug).map((guide) => guide.updated),
-    ...articles.filter((article) => article.categorySlug === slug).map((article) => article.date),
+    ...articles.filter((article) => article.categorySlug === slug).map((article) => articleModified(article)),
   ]);
 }
 
-const contentDates = latest([...guides.map((guide) => guide.updated), ...articles.map((article) => article.date)]);
+const contentDates = latest([
+  ...guides.map((guide) => guide.updated),
+  ...articles.map((article) => articleModified(article)),
+]);
 
 type Entry = {
   path: string;
@@ -64,13 +71,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/suplementos", contentDates),
     entry("/marcas", latest(brandDates)),
     entry("/guias", latest(guides.map((guide) => guide.updated))),
-    entry("/articulos", latest(articles.map((article) => article.date))),
+    entry("/articulos", latest(articles.map((article) => articleModified(article)))),
     entry("/metodologia", undefined),
     entry("/descargo", undefined),
     ...categories.map((category) => entry(`/suplementos/${category.slug}`, datesForCategory(category.slug))),
     ...brands.map((brand, index) => entry(`/marcas/${brand.slug}`, brandDates[index])),
     ...guides.map((guide) => entry(`/guias/${guide.slug}`, guide.updated)),
-    ...articles.map((article) => entry(`/articulos/${article.slug}`, article.date)),
+    ...articles.map((article) => entry(`/articulos/${article.slug}`, articleModified(article))),
   ];
 
   return entries.map((item) => {

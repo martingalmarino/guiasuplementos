@@ -23,7 +23,7 @@ export const vitaminas: Category = {
   aside: [
     {
       href: "/articulos/vitaminas-para-quien-entrena",
-      label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no",
+      label: "Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento",
       detail: "Artículo",
     },
     {
@@ -253,7 +253,7 @@ export const vitaminas: Category = {
           type: "guideBox",
           lead: "¿Ya sabés qué buscar? Mirá qué cubre la comida y qué no en el artículo:",
           href: "/articulos/vitaminas-para-quien-entrena",
-          label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no",
+          label: "Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento",
         },
       ],
     },

@@ -136,17 +136,42 @@ export type Brand = {
   tone: BrandTone;
 };
 
+export type ArticleImage = {
+  /** Ruta en /public, por ejemplo `/images/articulos/{slug}.jpg`. */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: RichString;
+  /** Texto visible: "Foto: {autor} en Unsplash". */
+  credit: string;
+  creditUrl: string;
+  license: string;
+  licenseUrl: string;
+};
+
 export type Article = {
   slug: string;
   title: string;
   excerpt: string;
+  /** Título absoluto para `<title>` y redes. No lleva el sufijo del sitio. */
+  seoTitle: string;
+  seoDescription: string;
   category: string;
   categorySlug: CategorySlug;
+  /** datePublished, sin cambiar al reescribir. */
   date: string;
+  /** dateModified editorial (YYYY-MM-DD). */
+  updated: string;
   readingMinutes: number;
   art: ArtVariant;
   featured: boolean;
-  sections: Section[];
+  /** Respuesta directa, arriba del cuerpo. */
+  answer: RichString;
+  image?: ArticleImage;
+  sections: CategorySection[];
+  faq: CategoryFaq[];
+  sources: string[];
 };
 
 export type Guide = {

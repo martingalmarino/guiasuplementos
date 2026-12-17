@@ -37,7 +37,7 @@ export const eudaplen: Brand = {
           "**Combinados:** Hair, Skin & Nails, formulado con biotina, vitaminas y zinc según su ficha [11].",
           ],
         },
-        { type: "p", text: "Qué nutrientes conviene revisar según tu alimentación está en [vitaminas y minerales para quien entrena](/suplementos/vitaminas) y en [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena). Todavía no hay una guía de compra de vitaminas publicada en el portal: guía de vitaminas y minerales para deportistas." },
+        { type: "p", text: "Qué nutrientes conviene revisar según tu alimentación está en [vitaminas y minerales para quien entrena](/suplementos/vitaminas) y en [Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento](/articulos/vitaminas-para-quien-entrena). Todavía no hay una guía de compra de vitaminas publicada en el portal: guía de vitaminas y minerales para deportistas." },
         { type: "h3", text: "Colágeno hidrolizado (fuera de las categorías del portal)" },
         { type: "p", text: "La marca vende tres colágenos hidrolizados: **Colágeno Hidrolizado – 100% Puro**, **Colágeno Hidrolizado – Beauty** y **Colágeno Hidrolizado – Flex**, además de packs de dos o tres frascos (\"Tratamiento prolongado\") [5][12]. El colágeno es una proteína, pero no es una proteína deportiva como la whey: su perfil de aminoácidos es distinto y no se usa con el mismo objetivo. Por eso no lo asignamos a Proteínas. Si buscás proteína para acompañar el entrenamiento, mirá [proteínas: tipos y cómo elegirlas](/suplementos/proteinas)." },
         { type: "h3", text: "Otros suplementos del catálogo" },
@@ -136,7 +136,7 @@ export const eudaplen: Brand = {
   ],
   related: [
     { href: "/suplementos/vitaminas", label: "Vitaminas y minerales para quien entrena" },
-    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento" },
     { href: "/suplementos/proteinas", label: "Proteínas: tipos y cómo elegirlas" },
     { href: "/marcas", label: "Ver todas las marcas de suplementos" },
     { href: "/metodologia", label: "Cómo analizamos los suplementos" },

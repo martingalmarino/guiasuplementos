@@ -113,10 +113,10 @@ export const universalNutrition: Brand = {
         {
           type: "ul",
           items: [
-          "**Proteínas:** gramos de proteína por servicio, tamaño del servicio, servicios por envase y tipo de proteína. Leé [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend).",
-          "**Creatina:** si es creatina monohidrato sola o una mezcla de formas de creatina, y cuántos gramos aporta cada servicio. Leé [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta).",
-          "**Pre-entrenos:** miligramos de cafeína por servicio, y si el producto se declara sin estimulantes. Leé [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real).",
-          "**Multivitamínicos y packs:** qué vitaminas y minerales trae y en qué cantidad por sobre o comprimido, y si ya tomás otros productos con los mismos nutrientes. Leé [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena).",
+          "**Proteínas:** gramos de proteína por servicio, tamaño del servicio, servicios por envase y tipo de proteína. Leé [Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más](/articulos/whey-isolate-o-blend).",
+          "**Creatina:** si es creatina monohidrato sola o una mezcla de formas de creatina, y cuántos gramos aporta cada servicio. Leé [Creatina «99% pura»: qué te dice la etiqueta y qué te oculta](/articulos/creatina-pureza-etiqueta).",
+          "**Pre-entrenos:** miligramos de cafeína por servicio, y si el producto se declara sin estimulantes. Leé [Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene](/articulos/pre-entreno-cafeina-real).",
+          "**Multivitamínicos y packs:** qué vitaminas y minerales trae y en qué cantidad por sobre o comprimido, y si ya tomás otros productos con los mismos nutrientes. Leé [Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento](/articulos/vitaminas-para-quien-entrena).",
           "**Aminoácidos:** qué aminoácidos trae y cuánto por servicio.",
           "**En todos los casos:** RNPA, RNE, importador, lote y vencimiento legibles.",
           ],
@@ -168,7 +168,7 @@ export const universalNutrition: Brand = {
     { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
     { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
-    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: qué cubre la comida y cuándo hace falta un suplemento" },
     { href: "/metodologia", label: "Cómo analizamos los suplementos" },
     { href: "/marcas", label: "Ver todas las marcas de suplementos" },
     { label: "Mejores marcas de suplementos en Argentina" },
