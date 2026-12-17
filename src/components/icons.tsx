@@ -1,19 +1,16 @@
 import type { CategorySlug } from "@/data/types";
 
-const palette = {
-  forest: "#111111",
-  deep: "#333333",
-  mid: "#555555",
-  cream: "#FFFFFF",
-  sand: "#F7F7F7",
-  moss: "#E8E8E8",
-  clay: "#F4592F",
-  paper: "#FFFFFF",
-};
-
 export function CategoryIcon({ name, className = "h-20 w-20" }: { name: CategorySlug; className?: string }) {
   return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={64}
+      height={64}
+      viewBox="0 0 64 64"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
       {name === "creatinas" ? <Creatina /> : null}
       {name === "proteinas" ? <Proteina /> : null}
       {name === "ganador-de-peso" ? <Ganador /> : null}
@@ -27,27 +24,18 @@ export function CategoryIcon({ name, className = "h-20 w-20" }: { name: Category
 function Creatina() {
   return (
     <>
-      <g transform="translate(70 2) rotate(16 24 24)">
-        <rect x="28" y="2" width="8" height="28" rx="4" fill={palette.sand} />
-        <rect x="30.2" y="6" width="3.6" height="20" rx="1.8" fill={palette.forest} />
-        <ellipse cx="22" cy="32" rx="18" ry="9" fill={palette.deep} />
-        <ellipse cx="22" cy="29.5" rx="18" ry="9" fill={palette.cream} />
-        <ellipse cx="22" cy="29.5" rx="11" ry="5" fill={palette.sand} />
-        <path d="M16 27.5 19 20l3 7.5-3 3Z" fill={palette.paper} />
-        <path d="M24 24.5 28 15l4 9.5-4 4Z" fill={palette.moss} />
-        <path d="M31 28.5 33.5 22l2.5 6.5-2.5 2.5Z" fill={palette.clay} />
+      <path d="M8 24.5h33V48a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V24.5Z" fill="#FFE6DC" />
+      <rect x="12.5" y="31" width="24" height="14" rx="2.5" fill="#FFFFFF" />
+      <rect x="5.5" y="16.5" width="38" height="8" rx="2.6" fill="#FFFFFF" />
+      <path d="M44.5 39.5h12.5v3.2c0 4.2-2.6 7.3-6.25 7.3s-6.25-3.1-6.25-7.3v-3.2Z" fill="#FFFFFF" />
+      <g stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 24.5h33V48a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V24.5Z" />
+        <rect x="5.5" y="16.5" width="38" height="8" rx="2.6" />
+        <rect x="12.5" y="31" width="24" height="14" rx="2.5" />
+        <path d="M44.5 39.5h12.5v3.2c0 4.2-2.6 7.3-6.25 7.3s-6.25-3.1-6.25-7.3v-3.2Z" />
+        <path d="m57 41.2 5.5-4.6" />
       </g>
-      <path d="M16 62c0-7 10-12 26-12h28c16 0 26 5 26 12v34c0 9-12 16-26 16H42c-14 0-26-7-26-16V62Z" fill={palette.forest} />
-      <path d="M22 66c1 22 4 34 8 40 8 3 18 4 28 2 2-14 1-30-1-42-10 3-24 3-35 0Z" fill={palette.mid} />
-      <ellipse cx="56" cy="62" rx="40" ry="13" fill={palette.deep} />
-      <ellipse cx="56" cy="57" rx="40" ry="13" fill={palette.cream} />
-      <ellipse cx="56" cy="57" rx="26" ry="7.5" fill={palette.sand} />
-      <path d="M44 53.5 48 44l4 9.5-4 4Z" fill={palette.paper} />
-      <path d="M56 50 61 39l4.5 11-4.5 5Z" fill={palette.forest} />
-      <path d="M67 54.5 70 47l3 7.5-3 3.5Z" fill={palette.clay} />
-      <rect x="34" y="76" width="44" height="18" rx="5" fill={palette.cream} />
-      <rect x="40" y="81" width="16" height="3" rx="1.5" fill={palette.forest} />
-      <rect x="40" y="87" width="28" height="2.4" rx="1.2" fill={palette.clay} />
+      <path d="M18 38h13" stroke="#F4592F" strokeWidth="2.6" strokeLinecap="round" />
     </>
   );
 }
@@ -55,18 +43,16 @@ function Creatina() {
 function Proteina() {
   return (
     <>
-      <ellipse cx="60" cy="110" rx="24" ry="5" fill={palette.sand} />
-      <path d="M38 32h44c3 0 5 2.2 5 5l-5 64c-1 7-7 11-16 11H46c-9 0-15-4-16-11L33 37c0-2.8 2-5 5-5Z" fill={palette.forest} />
-      <path d="M40 38c-1 10-2 42-1 60 10 3 20 3 30 0 1-18.5.4-46-2-60-8 2-18 2-27 0Z" fill={palette.mid} />
-      <rect x="36" y="20" width="48" height="14" rx="4" fill={palette.deep} />
-      <rect x="50" y="11" width="20" height="11" rx="3.5" fill={palette.cream} />
-      <rect x="56" y="8" width="8" height="6" rx="2" fill={palette.clay} />
-      <rect x="48" y="46" width="28" height="42" rx="7" fill={palette.deep} />
-      <path d="M48 68c7 5 14-4 20-1 5 2 8 2 8 2v16c0 4-3 7-8 7H56c-5 0-8-3-8-7V68Z" fill={palette.moss} />
-      <path d="M50 72c6 3 11-3 18 0v5c-7 2-12-3-18 0v-5Z" fill={palette.paper} opacity="0.85" />
-      <rect x="40" y="50" width="7" height="2.4" rx="1.2" fill={palette.cream} />
-      <rect x="40" y="58" width="7" height="2.4" rx="1.2" fill={palette.cream} />
-      <rect x="40" y="66" width="7" height="2.4" rx="1.2" fill={palette.sand} />
+      <path d="M19.5 23h25l-1.5 30a5.5 5.5 0 0 1-5.5 5.2h-11A5.5 5.5 0 0 1 21 53L19.5 23Z" fill="#FFE6DC" />
+      <path d="M17.5 16.5h29V23h-29z" fill="#FFFFFF" />
+      <g stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M19.5 23h25l-1.5 30a5.5 5.5 0 0 1-5.5 5.2h-11A5.5 5.5 0 0 1 21 53L19.5 23Z" />
+        <path d="M17.5 16.5h29V23h-29z" />
+        <path d="M26.5 16.5v-5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v5" />
+        <path d="M20.2 36h5M43.8 36h-5" />
+        <path d="M20.7 44h3.5M43.3 44h-3.5" />
+      </g>
+      <path d="M27 33h10v9H27z" fill="#FFFFFF" stroke="#F4592F" strokeWidth="2.2" strokeLinejoin="round" />
     </>
   );
 }
@@ -74,19 +60,19 @@ function Proteina() {
 function Ganador() {
   return (
     <>
-      <path d="M24 44 32 30h56l8 14 7 54c0 9-9 16-20 16H37c-11 0-20-7-20-16l7-54Z" fill={palette.forest} />
-      <path d="M30 48c2 28 4 46 10 56 10 4 24 5 36 1 3-18 2-40-1-57-14 4-30 4-45 0Z" fill={palette.mid} />
-      <rect x="30" y="26" width="60" height="12" rx="3" fill={palette.cream} />
-      <rect x="36" y="31" width="48" height="2.2" rx="1" fill={palette.forest} opacity="0.35" />
-      <rect x="36" y="56" width="48" height="40" rx="8" fill={palette.deep} />
-      <rect x="44" y="76" width="9" height="14" rx="2.5" fill={palette.moss} />
-      <rect x="56" y="66" width="9" height="24" rx="2.5" fill={palette.cream} />
-      <rect x="68" y="56" width="9" height="34" rx="2.5" fill={palette.clay} />
-      <ellipse cx="92" cy="50" rx="16" ry="8" fill={palette.deep} />
-      <ellipse cx="92" cy="47" rx="16" ry="8" fill={palette.cream} />
-      <ellipse cx="92" cy="47" rx="10" ry="4.5" fill={palette.sand} />
-      <path d="M88 45.5 90.5 39l2.5 6.5-2.5 2.5Z" fill={palette.paper} />
-      <path d="M95 44.5 98 37l3 7.5-3 3Z" fill={palette.clay} />
+      <path d="M14 15h36l-1.6 38.2a5 5 0 0 1-5 4.8H20.6a5 5 0 0 1-5-4.8L14 15Z" fill="#FFE6DC" />
+      <path d="M13 8.5h38V15H13z" fill="#FFFFFF" />
+      <g stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 15h36l-1.6 38.2a5 5 0 0 1-5 4.8H20.6a5 5 0 0 1-5-4.8L14 15Z" />
+        <path d="M13 8.5h38V15H13z" />
+        <path d="M17.5 11.75h29" strokeDasharray="0.1 4.2" />
+        <path d="M20.5 47.5h23" />
+      </g>
+      <g fill="#111111">
+        <rect x="22" y="37" width="5" height="7" rx="1.2" />
+        <rect x="29.5" y="32" width="5" height="12" rx="1.2" />
+      </g>
+      <rect x="37" y="26" width="5" height="18" rx="1.2" fill="#F4592F" />
     </>
   );
 }
@@ -94,24 +80,19 @@ function Ganador() {
 function Aminos() {
   return (
     <>
-      <path d="M42 70 56 48" stroke={palette.clay} strokeWidth="7" strokeLinecap="round" />
-      <path d="M80 46 94 64" stroke={palette.clay} strokeWidth="7" strokeLinecap="round" />
-      <circle cx="30" cy="80" r="16" fill={palette.forest} />
-      <circle cx="30" cy="80" r="7" fill={palette.cream} />
-      <circle cx="68" cy="38" r="18" fill={palette.forest} />
-      <circle cx="68" cy="38" r="8" fill={palette.cream} />
-      <circle cx="68" cy="38" r="3.4" fill={palette.clay} />
-      <circle cx="102" cy="72" r="14" fill={palette.deep} />
-      <circle cx="102" cy="72" r="6" fill={palette.moss} />
-      <g transform="translate(14 98)">
-        <rect width="34" height="13" rx="6.5" fill={palette.forest} />
-        <path d="M17 0h10.5a6.5 6.5 0 0 1 0 13H17V0Z" fill={palette.cream} />
-        <ellipse cx="10" cy="4.2" rx="5" ry="2" fill={palette.moss} opacity="0.9" />
+      <g stroke="#111111" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M32 17 46.72 25.5 46.72 42.5 32 51 17.28 42.5 17.28 25.5Z" strokeLinejoin="round" />
+        <path d="M32 17V9.5M32 51v7.5" />
+        <circle cx="32" cy="17" r="4.6" fill="#FFE6DC" />
+        <circle cx="46.72" cy="25.5" r="4.6" fill="#FFE6DC" />
+        <circle cx="46.72" cy="42.5" r="4.6" fill="#FFE6DC" />
+        <circle cx="32" cy="51" r="4.6" fill="#FFE6DC" />
+        <circle cx="17.28" cy="42.5" r="4.6" fill="#FFE6DC" />
+        <circle cx="17.28" cy="25.5" r="4.6" fill="#FFE6DC" />
+        <circle cx="32" cy="9.5" r="3" fill="#FFFFFF" />
+        <circle cx="32" cy="58.5" r="3" fill="#FFFFFF" />
       </g>
-      <g transform="translate(52 102)">
-        <rect width="30" height="12" rx="6" fill={palette.cream} />
-        <path d="M0 0h12a6 6 0 0 0 0 12H0V0Z" fill={palette.clay} />
-      </g>
+      <circle cx="32" cy="34" r="4.2" fill="#F4592F" />
     </>
   );
 }
@@ -119,35 +100,33 @@ function Aminos() {
 function Pre() {
   return (
     <>
-      <ellipse cx="42" cy="110" rx="18" ry="4.5" fill={palette.sand} />
-      <path d="M24 38h34c2.4 0 4 2 4 4.4L57 96c-.8 6-5.4 10-12 10H35c-6.4 0-11-4-12-10L20 42.4c0-2.4 1.8-4.4 4-4.4Z" fill={palette.forest} />
-      <path d="M26 44c-.6 12-.4 36.5.6 50 7 2.4 15 2.4 22 0 .6-14 .2-36-1.2-50-7 1.6-15 1.6-21.4 0Z" fill={palette.mid} />
-      <rect x="22" y="27" width="38" height="13" rx="3.5" fill={palette.deep} />
-      <rect x="32" y="17" width="18" height="12" rx="3.5" fill={palette.cream} />
-      <rect x="38" y="14" width="6" height="5" rx="2" fill={palette.clay} />
-      <rect x="32" y="52" width="18" height="30" rx="5" fill={palette.deep} />
-      <path d="M32 66c5 3.5 9-2.5 14-.4 3 1.4 4 1.6 4 1.6v12.2c0 2.6-2 4.6-5 4.6h-8c-3 0-5-2-5-4.6V66Z" fill={palette.moss} />
-      <path d="M70 12 46 56h18L56 92l34-46H74l10-34H70Z" fill={palette.clay} />
-      <path d="M72 26 58 52h12l-5 16 18-24H73l8-18H72Z" fill={palette.cream} />
+      <path d="M13 24h22l-1.4 29a5 5 0 0 1-5 4.7H19.4a5 5 0 0 1-5-4.7L13 24Z" fill="#FFE6DC" />
+      <path d="M11 17.5h26V24H11z" fill="#FFFFFF" />
+      <g stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M13 24h22l-1.4 29a5 5 0 0 1-5 4.7H19.4a5 5 0 0 1-5-4.7L13 24Z" />
+        <path d="M11 17.5h26V24H11z" />
+        <path d="M19.5 17.5v-4.5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v4.5" />
+        <path d="M17.5 36h6" />
+      </g>
+      <path
+        d="M50.5 6.5 38.5 31.5h8.2l-3.2 24 15.5-27.5h-8.4l4.6-21.5Z"
+        fill="#F4592F"
+        stroke="#111111"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
     </>
   );
 }
 
 function Vitamina() {
   return (
-    <>
-      <g transform="translate(8 34) rotate(-28 42 16)">
-        <rect width="86" height="32" rx="16" fill={palette.forest} />
-        <path d="M43 0h27a16 16 0 0 1 0 32H43V0Z" fill={palette.cream} />
-        <ellipse cx="24" cy="11" rx="12" ry="5" fill={palette.moss} />
-        <ellipse cx="62" cy="10" rx="10" ry="3.5" fill={palette.paper} opacity="0.8" />
-      </g>
-      <g transform="translate(22 58) rotate(16 40 15)">
-        <rect width="82" height="30" rx="15" fill={palette.cream} />
-        <path d="M0 0h30a15 15 0 0 0 0 30H0V0Z" fill={palette.clay} />
-        <ellipse cx="16" cy="10" rx="8" ry="3.2" fill={palette.paper} opacity="0.45" />
-        <ellipse cx="56" cy="10" rx="12" ry="4" fill={palette.sand} />
-      </g>
-    </>
+    <g transform="rotate(-40 32 32)">
+      <path d="M22 32V21a10 10 0 0 1 20 0v11Z" fill="#F4592F" />
+      <path d="M22 32v11a10 10 0 0 0 20 0V32Z" fill="#FFFFFF" />
+      <rect x="22" y="11" width="20" height="42" rx="10" stroke="#111111" strokeWidth="2.2" />
+      <path d="M22 32h20" stroke="#111111" strokeWidth="2.2" />
+      <path d="M27.5 23.5a5 5 0 0 1 3-4.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+    </g>
   );
 }
