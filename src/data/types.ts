@@ -96,16 +96,41 @@ export type Category = {
   mercadoLibreCut?: MercadoLibreCut;
 };
 
+export type BrandRelatedLink = {
+  label: string;
+  /** Sin href, la guía todavía no está publicada y se muestra como texto. */
+  href?: string;
+};
+
 export type Brand = {
   slug: string;
   name: string;
-  /** Official lockup in /public. Absent brands keep the monogram. */
-  logo?: string;
+  /** Lockup en /public. El tamaño intrínseco reserva el alto y evita salto de layout. */
+  logo: string;
+  logoWidth: number;
+  logoHeight: number;
   monogram: string;
+  /** Eyebrow: "Nacional · Argentina" o "Importada · Estados Unidos". */
   origin: string;
   focus: string;
   summary: string;
+  /**
+   * Párrafos cortos anteriores. No se renderizan cuando la ficha tiene `sections`.
+   */
   body: string[];
+  sections: CategorySection[];
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  answer: string;
+  faqHeading: string;
+  faq: CategoryFaq[];
+  sources: string[];
+  related: BrandRelatedLink[];
+  officialUrl: string;
+  sameAs: string[];
+  /** Importador o distribuidor que la marca lista para Argentina. */
+  importer?: RichString;
   categories: CategorySlug[];
   featured: boolean;
   tone: BrandTone;

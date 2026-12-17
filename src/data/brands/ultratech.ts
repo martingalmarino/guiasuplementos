@@ -1,0 +1,155 @@
+import type { Brand } from "@/data/types";
+
+export const ultratech: Brand = {
+  slug: "ultratech",
+  name: "Ultra Tech",
+  logo: "/images/brands/ultratech.webp",
+  logoWidth: 250,
+  logoHeight: 160,
+  monogram: "UT",
+  origin: "Nacional · Argentina",
+  focus: "Catálogo amplio: creatina, proteínas, ganadores y salud",
+  summary: "Marca argentina de suplementos deportivos producida por Laboratorio Web Supplements SRL, con planta en Córdoba y catálogo en las seis categorías del portal.",
+  body: [
+    "UltraTech aparece cuando la búsqueda ordena por menor precio. Esa franja es la que más hay que leer: el ahorro sirve si el servicio trae lo que dice.",
+    "Entra al mismo cruce de precio por gramo que las marcas más conocidas. Un precio bajo no es, por sí solo, una alerta ni una virtud.",
+  ],
+  sections: [
+    {
+      heading: "Ultra Tech: origen y trayectoria en Argentina",
+      blocks: [
+        { type: "p", text: "Según la página \"Quiénes somos\" de su sitio oficial, \"Ultra Tech es una marca de suplementos dietarios deportivos producida por Laboratorio Web Supplements SRL\" [2]. La misma página cuenta que la empresa se fundó en junio de 1991 y empezó importando suplementos deportivos desde Estados Unidos bajo la marca Ultra Tech; que en 2002 abrió su planta de producción en Córdoba y empezó a fabricar localmente con materia prima importada; y que en 2026 declara más de 250 productos y presencia en todas las provincias [2]. Son datos publicados por la propia empresa." },
+        { type: "p", text: "Una nota de Página/12 del 23 de octubre de 2026 coincide en lo central: dice que Web Supplements SRL fue fundada en Córdoba en junio de 1991, que durante sus primeros once años comercializó productos importados bajo la marca Ultra Tech y que en 2002 instaló su planta de producción en Córdoba [6]. La empresa también declara que su planta tiene registro de establecimiento ante la FDA de Estados Unidos [2]; no lo verificamos en un registro externo." },
+        { type: "p", text: "La empresa tiene otras dos marcas: VitaTech, de bienestar y salud, y Protein Factory, de alimentos funcionales proteicos [2]. El portal clasifica a Ultra Tech como marca nacional." },
+      ],
+    },
+    {
+      heading: "Productos de Ultra Tech por categoría",
+      blocks: [
+        { type: "p", text: "Lo que sigue sale del catálogo oficial al 17/12/2026 [1][3]. Los nombres y presentaciones pueden cambiar, así que conviene confirmarlos en el sitio." },
+        { type: "h3", text: "Creatinas" },
+        { type: "p", text: "La línea de creatina incluye **Creatine**, **Creatina en Comprimidos**, versiones saborizadas (**Creatina 300 g Sabor Limón**, **Creatine Saborizada Frutos Rojos con Limón**) y combinaciones como **Creatine + Electrolytes**, **Creatina + Magnesio 240 g**, **Creatine+ NAD+**, **Creatine + Nitric Oxide Pump** y **Creatine + Whey Protein** [1]. También está **Brutal Creatine**, de la línea Brutal [1]. En las combinaciones, fijate cuántos gramos de creatina aporta cada servicio. Para saber cómo leer la pureza declarada, mirá [Creatinas](/suplementos/creatinas) y [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta)." },
+        { type: "h3", text: "Proteínas" },
+        { type: "p", text: "En proteínas figuran **Whey Protein** (mezcla de concentrado y aislado de suero, según la marca), **Whey Protein Sin Sabor x 2 lb**, **Whey Isolate**, **Whey Protein Woman**, **Whey Protein Burner**, **Egg Protein**, **Isolated Soy Protein**, **Protein Recovery** y, en la Professional Line, **Whey Nitro NO2** e **Isolated Nitro NO2** [1][3]. También hay barras proteicas, como Protein Bar y Creatine Protein Bar [1]. Si estás eligiendo entre tipos de proteína, mirá [Proteínas](/suplementos/proteinas) y [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend)." },
+        { type: "h3", text: "Ganador de peso" },
+        { type: "p", text: "La marca tiene **Ultra Weight Gainer**, **Massive Tech** (Professional Line), que describe como \"un aumentador de peso\" con carbohidratos y proteínas, y **Brutal Mass Gainer** [1][3]. Antes de comprar uno, leé [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve) y la categoría [Ganador de peso](/suplementos/ganador-de-peso)." },
+        { type: "h3", text: "Aminoácidos" },
+        { type: "p", text: "En aminoácidos aparecen **BCAA 2000**, **BCAA 2.1.1**, **BCAA 2.1.1 + Glutamine**, **Amino 2500**, **EAA's Essential Amino Acids**, **Glutamine**, **Brutal Glutamine** y **Beta Alanine** [1]. Para saber cuándo estos productos suman y cuándo repiten lo que ya aporta una proteína completa, mirá [Aminoácidos](/suplementos/aminoacidos)." },
+        { type: "h3", text: "Pre-entrenos" },
+        { type: "p", text: "La marca tiene **Pre N.O. Explosive Energy XP** y **Pre N.O. Explosive Ripped**, además de **Brutal Pre Workout** [1]. También vende productos de óxido nítrico (**Nitric Oxide**, **Nitric Oxide Powder**, **N.O. Generator**) y **Caffeine Plus** [1]. Más contexto en [Pre-entrenos](/suplementos/pre-entrenos) y en [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real)." },
+        { type: "h3", text: "Vitaminas y minerales" },
+        { type: "p", text: "En vitaminas y minerales figuran **Multi Vitaminas y Minerales con Ginseng**, que la marca presenta como \"el multivitamínico perfecto para gente activa\"; varias formas de magnesio (**Magnesio Citrato**, **Magnesio Bisglicinato**, **Magnesio Triple**, en polvo y cápsulas); y **ZMA** [1][3]. Para decidir si necesitás un suplemento de este tipo, leé [Vitaminas y minerales](/suplementos/vitaminas) y [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena)." },
+        { type: "h3", text: "Otros productos fuera de las categorías del portal" },
+        { type: "p", text: "El catálogo incluye además geles energéticos, electrolitos, bebidas isotónicas (Rehydra Tech Isotonic), quemadores, L-carnitina, colágeno y la línea Brutal [1]." },
+      ],
+    },
+    {
+      heading: "¿Para quién es Ultra Tech?",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Si recién empezás:** el catálogo tiene los básicos por separado, como Creatine y Whey Protein, así que podés arrancar con un solo producto y leer su etiqueta.",
+          "**Si ya tenés experiencia:** hay líneas diferenciadas (Classic Line, Professional Line, Brutal) y muchas combinaciones, donde conviene comparar las dosis declaradas producto por producto.",
+          "**Si buscás formatos prácticos:** hay creatina en comprimidos, creatinas saborizadas y barras proteicas.",
+          ],
+        },
+        { type: "p", text: "El texto actual del repo asocia a Ultra Tech con una franja de menor costo. No encontramos en fuentes oficiales un posicionamiento de ese tipo, así que no lo repetimos. Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+      ],
+    },
+    {
+      heading: "Cómo comprar Ultra Tech original en Argentina",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+          "**Usá los canales oficiales o vendedores con historial.** La marca vende en su tienda online oficial y tiene tienda oficial en Mercado Libre, enlazada desde su página \"Dónde comprar\" [1][4]. Según la empresa, sus productos también están en farmacias, dietéticas, tiendas especializadas, supermercados y gimnasios [2]. Si comprás a otro vendedor, revisá su reputación y las opiniones sobre ese producto puntual.",
+          "**Revisá el rótulo.** El envase tiene que mostrar RNPA y RNE legibles, además de lote y fecha de vencimiento. Podés buscar el RNPA en la [búsqueda pública de productos alimenticios autorizados de la ANMAT](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) [5].",
+          "**Controlá el precinto y el envase.** Si el sello de seguridad está roto, falta o el envase llegó abierto, no lo consumas y reclamá al vendedor.",
+          "**Compará la etiqueta con el anuncio.** Nombre, sabor y gramaje tienen que coincidir con lo que recibís y con la tienda oficial. Con tantas variantes de creatina, fijate que sea la versión que buscabas.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Qué mirar en la etiqueta antes de comprar",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Creatina:** gramos de creatina monohidrato por servicio. En comprimidos, cuántos comprimidos equivalen a una dosis; en combinaciones, qué parte es creatina.",
+          "**Proteína:** gramos de proteína por porción y tamaño de la porción, tipo de proteína (suero, huevo, soja) y lista de ingredientes.",
+          "**Ganador de peso:** calorías, proteínas, carbohidratos y azúcares por servicio, y cuántas medidas forman un servicio.",
+          "**Pre-entreno:** miligramos de cafeína por porción y dosis de cada ingrediente.",
+          "**Aminoácidos:** gramos de cada aminoácido por porción y proporción entre ellos.",
+          "**Vitaminas y minerales:** cantidad de cada nutriente por dosis diaria.",
+          ],
+        },
+        { type: "p", text: "Para profundizar, mirá [Cómo analizamos los suplementos](/metodologia)." },
+      ],
+    },
+  ],
+  seoTitle: "Ultra Tech: productos, origen y cómo comprar original",
+  seoDescription: "Qué es Ultra Tech, marca argentina de Laboratorio Web Supplements, qué productos tiene en creatina, proteína, ganadores y más, y cómo comprar el original.",
+  h1: "Ultra Tech: productos, origen y cómo comprar original",
+  answer: "Ultra Tech es una marca argentina de suplementos dietarios deportivos producida por Laboratorio Web Supplements SRL, que según su sitio tiene planta propia en Córdoba. Su catálogo oficial abarca las seis categorías del portal: creatinas, proteínas, ganadores de peso, aminoácidos, pre-entrenos y vitaminas y minerales, además de barras proteicas y geles energéticos.",
+  faqHeading: "Preguntas frecuentes sobre Ultra Tech",
+  faq: [
+    {
+      question: "¿Ultra Tech es una marca argentina?",
+      answer: "Sí. Según su sitio oficial, Ultra Tech es una marca de suplementos dietarios deportivos producida por Laboratorio Web Supplements SRL, que declara tener su planta de producción en Córdoba desde 2002.",
+    },
+    {
+      question: "¿Qué productos vende Ultra Tech?",
+      answer: "Su catálogo oficial incluye varias creatinas, proteínas de suero, huevo y soja, los ganadores Ultra Weight Gainer, Massive Tech y Brutal Mass Gainer, aminoácidos, pre-entrenos como Pre N.O. Explosive Energy XP, multivitamínico y magnesios, además de barras proteicas y geles.",
+    },
+    {
+      question: "¿Dónde comprar Ultra Tech original?",
+      answer: "En su tienda online oficial o en su tienda oficial en Mercado Libre. Si comprás en otro lado, revisá la reputación del vendedor y que el envase tenga precinto, RNPA, RNE, lote y vencimiento legibles.",
+    },
+    {
+      question: "¿Se escribe Ultra Tech o UltraTech?",
+      answer: "El logo oficial y el nombre del sitio usan \"Ultra Tech\", en dos palabras. También vas a ver \"UltraTech\" o \"Ultratech\" en redes y anuncios; se trata de la misma marca.",
+    },
+  ],
+  sources: [
+    "Ultra Tech Nutrition — Inicio y menú de productos, sitio oficial. [https://ultratechnutrition.com/](https://ultratechnutrition.com/) (consultado el 17/12/2026)",
+    "Ultra Tech Nutrition — Quiénes somos. [https://ultratechnutrition.com/quienes-somos-web-supplements/](https://ultratechnutrition.com/quienes-somos-web-supplements/) (consultado el 17/12/2026)",
+    "Ultra Tech Nutrition — Fichas de producto: [https://ultratechnutrition.com/producto/creatine/](https://ultratechnutrition.com/producto/creatine/) · [https://ultratechnutrition.com/producto/whey-protein/](https://ultratechnutrition.com/producto/whey-protein/) · [https://ultratechnutrition.com/producto/ultra-weight-gainer/](https://ultratechnutrition.com/producto/ultra-weight-gainer/) · [https://ultratechnutrition.com/producto/professional-line-massive-tech/](https://ultratechnutrition.com/producto/professional-line-massive-tech/) · [https://ultratechnutrition.com/producto/brutal-mass-gainer/](https://ultratechnutrition.com/producto/brutal-mass-gainer/) · [https://ultratechnutrition.com/producto/pre-no-explosive-energy-xp/](https://ultratechnutrition.com/producto/pre-no-explosive-energy-xp/) · [https://ultratechnutrition.com/producto/multi-vitaminas-y-minerales-con-ginseng/](https://ultratechnutrition.com/producto/multi-vitaminas-y-minerales-con-ginseng/) (consultado el 17/12/2026)",
+    "Ultra Tech Nutrition — Donde comprar. [https://ultratechnutrition.com/donde-comprar/](https://ultratechnutrition.com/donde-comprar/) · Mercado Libre — Ultra Tech, Tienda Oficial. [https://www.mercadolibre.com.ar/tienda/ultra-tech](https://www.mercadolibre.com.ar/tienda/ultra-tech) (consultado el 17/12/2026)",
+    "ANMAT — Búsqueda pública de productos alimenticios autorizados (SIFeGA). [https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) (consultado el 17/12/2026)",
+    "Página/12 — \"De pioneros a fabricantes de más de 250 productos: la historia de un laboratorio argentino con 35 años de trayectoria\" (23/10/2026). [https://www.pagina12.com.ar/2026/10/23/de-pioneros-a-fabricantes-de-mas-de-250-productos-la-historia-de-un-laboratorio-argentino-con-35-anos-de-trayectoria/](https://www.pagina12.com.ar/2026/10/23/de-pioneros-a-fabricantes-de-mas-de-250-productos-la-historia-de-un-laboratorio-argentino-con-35-anos-de-trayectoria/) (consultado el 17/12/2026; copia en marcas/_research/pv-pagina12.md)",
+  ],
+  related: [
+    { href: "/suplementos/creatinas", label: "Creatinas" },
+    { href: "/suplementos/proteinas", label: "Proteínas" },
+    { href: "/suplementos/ganador-de-peso", label: "Ganador de peso" },
+    { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
+    { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
+    { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
+    { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
+    { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
+    { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
+    { href: "/articulos/creatina-pureza-etiqueta", label: "Creatina en Argentina: la pureza de la etiqueta no alcanza" },
+    { href: "/articulos/whey-isolate-o-blend", label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más" },
+    { href: "/articulos/ganador-de-peso-cuando-sirve", label: "Ganador de peso: cuándo suma y cuándo es un batido caro" },
+    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/metodologia", label: "Cómo analizamos los suplementos" },
+    { href: "/marcas", label: "Ver todas las marcas de suplementos" },
+    { label: "Mejores marcas de suplementos en Argentina" },
+    { label: "Guía de vitaminas y minerales para deportistas" },
+  ],
+  officialUrl: "https://ultratechnutrition.com/",
+  sameAs: [
+    "https://ultratechnutrition.com/",
+    "https://www.mercadolibre.com.ar/tienda/ultra-tech",
+    "https://www.instagram.com/ultratech.nutrition/",
+    "https://www.facebook.com/UltraTechSitioOficial/",
+  ],
+  categories: ["creatinas", "proteinas", "ganador-de-peso", "aminoacidos", "pre-entrenos", "vitaminas"],
+  featured: false,
+  tone: "forest",
+};

@@ -1,0 +1,157 @@
+import type { Brand } from "@/data/types";
+
+export const starNutrition: Brand = {
+  slug: "star-nutrition",
+  name: "Star Nutrition",
+  logo: "/images/brands/star-nutrition.png",
+  logoWidth: 1118,
+  logoHeight: 307,
+  monogram: "SN",
+  origin: "Nacional · Argentina",
+  focus: "Creatina, proteína, pre-entreno y línea de salud",
+  summary: "Marca con tienda oficial en Argentina y catálogo que va de la creatina y la proteína a los pre-entrenos, los aminoácidos, los ganadores de peso y las vitaminas.",
+  body: [
+    "Star Nutrition ocupa mucho lugar en la góndola argentina. Eso no la vuelve automáticamente la mejor compra: la vuelve imposible de ignorar cuando se compara precio, formato y vendedor.",
+    "En esta ficha no hay un puesto. Está el mapa de categorías donde entra al análisis y el criterio con el que vamos a leer sus anuncios.",
+  ],
+  sections: [
+    {
+      heading: "Star Nutrition: origen y trayectoria en Argentina",
+      blocks: [
+        { type: "p", text: "Star Nutrition vende en Argentina desde su sitio y tienda oficial, starnutrition.com.ar, y tiene además una tienda oficial en Mercado Libre [1][6]. En su página \"Nosotros\", la marca se presenta como \"una empresa joven\" cuyo objetivo es ofrecer productos de primera calidad, y aclara que todos sus productos \"son realizados con materias primas importadas de los principales productores del mundo\" [2]." },
+        { type: "p", text: "La misma página habla de \"nuestro laboratorio\", con equipamiento e instalaciones para tratar las materias primas durante la producción. Agrega que la calidad de sus productos está garantizada \"a nivel Nacional\" por la ANMAT y \"a nivel internacional\" por el cumplimiento de las normas GMP (buenas prácticas de manufactura) [2]. Son declaraciones de la propia marca: no encontramos en su sitio un año de fundación, una ubicación de la planta ni un detalle de esas certificaciones." },
+        { type: "p", text: "El sitio oficial no publica una trayectoria con fechas, así que en esta ficha no atribuimos años de antigüedad ni un lugar de fabricación más preciso." },
+      ],
+    },
+    {
+      heading: "Productos de Star Nutrition por categoría",
+      blocks: [
+        { type: "p", text: "Lo que sigue sale del catálogo de la tienda oficial al 17/12/2026 [3]. Los nombres pueden cambiar, así que conviene confirmarlos en el sitio." },
+        { type: "h3", text: "Creatinas" },
+        { type: "p", text: "La línea de creatinas incluye la **Creatina Monohidrato** en pote de 150 g, 300 g y 500 g, la de 1 kg, y la **Creatina Monohidrato 300 g Doypack**, sin sabor o saborizada (limón, grape y frutos rojos, según la tienda) [3]. La marca describe su creatina de 500 g como \"100% creatina monohidrato micronizada\" [3]. Para saber cómo leer la pureza declarada, mirá [Creatinas: qué es, para qué sirve y cómo elegirla](/suplementos/creatinas) y el artículo [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta)." },
+        { type: "h3", text: "Proteínas" },
+        { type: "p", text: "En proteínas figuran **Platinum Whey Protein** (2 lb y 3 kg), **Platinum Whey Isolate** (2 lb, que la marca describe como aislada y sin lactosa), **Whey Protein Doypack** (2 lb), **Just Whey Sin Sabor**, **Just Plant** (proteína 100% vegetal), **Collagen Whey Protein**, **Nitro Whey** (whey con creatina, BCAA y enzimas digestivas) y **Creatine & Whey Protein** [3][4]. Si estás eligiendo entre tipos de proteína, mirá [Proteínas: tipos, cuánta necesitás y cómo elegir](/suplementos/proteinas) y [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend)." },
+        { type: "h3", text: "Ganador de peso" },
+        { type: "p", text: "La tienda oficial tiene **Mutant Mass** en 1,5 kg y 5 kg, dentro de su categoría \"Aumentadores de masa\", y lo describe como un ganador de peso para quienes buscan aumentar el aporte de calorías, proteínas y carbohidratos [3]. Antes de comprar uno, leé [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve) y la categoría [Ganador de peso](/suplementos/ganador-de-peso)." },
+        { type: "h3", text: "Aminoácidos" },
+        { type: "p", text: "En aminoácidos aparecen **Mtor BCAA** (270 g), **EAA's Essential Aminos** (360 g), **BCAA 2000** (120 cápsulas), **L-Glutamine** (150 g y 300 g) y **L-Arginina GH** (150 g) [3]. Ojo con Mtor BCAA: según los ingredientes publicados en su ficha, además de L-leucina incluye L-glutamina y L-citrulina malato [3]. Para saber cuándo estos productos suman y cuándo repiten lo que ya aporta una proteína completa, mirá [Aminoácidos](/suplementos/aminoacidos)." },
+        { type: "h3", text: "Pre-entrenos" },
+        { type: "p", text: "La categoría \"Pre entrenos\" de la tienda incluye **Pump V8** (285 g), **Pump 3D Ripped** (315 g), **TNT-Dynamite** (240 g), **Caffeine 200** (60 cápsulas, 200 mg de cafeína por cápsula según la marca), **Beta Alanina** (300 g) y **L-Citrulline Malate** (300 g) [3][4]. Pump V8 combina, según la marca, beta alanina, L-citrulina malato, arginina, betaína, taurina, cafeína y extractos vegetales [3]. Más contexto en [Pre-entrenos](/suplementos/pre-entrenos) y en [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real)." },
+        { type: "h3", text: "Vitaminas y minerales" },
+        { type: "p", text: "En su línea \"Health\" y de multivitamínicos, la marca ofrece **All in One Multivitamin** (60 cápsulas), **Iron Pack Multivitamin Powder** (383 g), **ZMA** (zinc, magnesio y vitamina B6), **Citrato de Magnesio** (cápsulas y polvo), **Vitamina C**, **Vitaminas K2+D3** y Omega 3 Fish Oil, entre otros [3]. Para decidir si necesitás un multivitamínico, leé [Vitaminas y minerales](/suplementos/vitaminas) y [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena)." },
+      ],
+    },
+    {
+      heading: "¿Para quién es Star Nutrition?",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Si recién empezás:** el catálogo tiene los básicos por separado (creatina monohidrato sin sabor, whey), así que podés arrancar con un solo producto y leer su etiqueta sin mezclar fórmulas.",
+          "**Si ya tenés experiencia:** hay opciones más específicas, como la whey isolate, la proteína vegetal, los EAA o los pre-entrenos con varios ingredientes, donde conviene comparar dosis declaradas producto por producto.",
+          "**Si buscás practicidad:** hay formatos combinados (Nitro Whey, Creatine & Whey Protein). Fijate cuánto aporta cada ingrediente por servicio antes de compararlos con productos puros.",
+          ],
+        },
+        { type: "p", text: "La marca dice que busca ofrecer una calidad comparable a la de las grandes marcas internacionales \"contemplando el poder de compra\" de quienes consumen suplementos en Argentina [2]. Es un posicionamiento declarado por la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+      ],
+    },
+    {
+      heading: "Cómo comprar Star Nutrition original en Argentina",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+          "**Comprá en canales oficiales o a vendedores con historial.** Los canales propios son la tienda online starnutrition.com.ar y la tienda oficial de Star Nutrition en Mercado Libre [1][6]. Si comprás a otro vendedor, revisá su reputación, la cantidad de ventas y las opiniones sobre ese producto puntual.",
+          "**Revisá el rótulo.** El envase tiene que mostrar RNPA y RNE legibles, además de lote y fecha de vencimiento. Podés buscar el RNPA en la [búsqueda pública de productos alimenticios autorizados de la ANMAT](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) [7].",
+          "**Controlá el precinto y el envase.** Si el sello de seguridad está roto, falta o el envase llegó abierto, no lo consumas y reclamá al vendedor.",
+          "**Compará la etiqueta con el anuncio.** Nombre, sabor y gramaje tienen que coincidir con lo que recibís y con la tienda oficial.",
+          "**Desconfiá de ofertas fuera de lo común** y de sitios que usan el nombre de la marca sin ser canales oficiales.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Qué mirar en la etiqueta antes de comprar",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Creatina:** que declare los gramos de creatina monohidrato por servicio y los ingredientes. Si es saborizada, mirá si suma maltodextrina u otros agregados.",
+          "**Proteína:** gramos de proteína por porción y tamaño de la porción, tipo de proteína (concentrada, aislada o vegetal) y lista de ingredientes para ver si hay rellenos.",
+          "**Ganador de peso:** calorías, proteínas y azúcares por servicio, y cuántas medidas forman un servicio.",
+          "**Pre-entreno:** miligramos de cafeína por porción y dosis de cada ingrediente (beta alanina, citrulina). Si entrenás de noche, tenelo en cuenta.",
+          "**Aminoácidos:** gramos de cada aminoácido por porción y si la fórmula suma otros ingredientes.",
+          "**Vitaminas y minerales:** cantidad de cada nutriente por dosis diaria y comparación con lo que ya cubrís con la comida.",
+          ],
+        },
+        { type: "p", text: "Para profundizar, mirá [Cómo analizamos los suplementos](/metodologia)." },
+      ],
+    },
+  ],
+  seoTitle: "Star Nutrition: creatina, whey y cómo comprar original",
+  seoDescription: "Qué es Star Nutrition, qué productos tiene en creatina, proteína, pre-entreno y más, y cómo verificar que comprás un producto original en Argentina.",
+  h1: "Star Nutrition: productos, origen y cómo comprar original",
+  answer: "Star Nutrition es una marca de suplementos deportivos que vende en Argentina a través de su tienda online oficial y de su tienda oficial en Mercado Libre. Su catálogo abarca creatina monohidrato, proteínas whey y vegetales, ganadores de peso, aminoácidos, pre-entrenos y vitaminas y minerales. La marca se describe como una empresa con laboratorio propio.",
+  faqHeading: "Preguntas frecuentes sobre Star Nutrition",
+  faq: [
+    {
+      question: "¿Star Nutrition es una marca argentina?",
+      answer: "El portal la clasifica como marca nacional y vende en Argentina desde su tienda oficial starnutrition.com.ar. En su página \"Nosotros\" se describe como una empresa con laboratorio propio que elabora sus productos con materias primas importadas, y dice que su calidad está garantizada a nivel nacional por la ANMAT.",
+    },
+    {
+      question: "¿Qué productos vende Star Nutrition?",
+      answer: "Su tienda oficial tiene creatina monohidrato, proteínas whey, isolate y vegetales, el ganador de peso Mutant Mass, aminoácidos como BCAA y EAA, pre-entrenos como Pump V8 y TNT-Dynamite, y vitaminas y minerales como multivitamínicos, ZMA y magnesio.",
+    },
+    {
+      question: "¿Dónde comprar Star Nutrition original?",
+      answer: "En su tienda online oficial o en su tienda oficial en Mercado Libre. Si comprás en otro lado, revisá la reputación del vendedor y que el envase tenga precinto, RNPA, RNE, lote y vencimiento legibles.",
+    },
+    {
+      question: "¿Cómo sé si un producto Star Nutrition está registrado?",
+      answer: "Buscá el número de RNPA en el rótulo y consultalo en la búsqueda pública de productos alimenticios autorizados de la ANMAT. Si no aparece o no coincide con el producto, consultá al vendedor antes de consumirlo.",
+    },
+  ],
+  sources: [
+    "Star Nutrition — Inicio, sitio oficial. [https://starnutrition.com.ar/](https://starnutrition.com.ar/) (consultado el 17/12/2026)",
+    "Star Nutrition — Nosotros. [https://starnutrition.com.ar/pages/nosotros](https://starnutrition.com.ar/pages/nosotros) (consultado el 17/12/2026)",
+    "Star Nutrition — Catálogo de la tienda oficial (productos y categorías). [https://starnutrition.com.ar/products.json](https://starnutrition.com.ar/products.json) y fichas de producto, p. ej. [https://starnutrition.com.ar/products/pump-v8-285-gr](https://starnutrition.com.ar/products/pump-v8-285-gr), [https://starnutrition.com.ar/products/mutant-mass-1-5kg](https://starnutrition.com.ar/products/mutant-mass-1-5kg), [https://starnutrition.com.ar/products/mtor-bcaa-270g](https://starnutrition.com.ar/products/mtor-bcaa-270g) (consultado el 17/12/2026)",
+    "Star Nutrition — Preguntas frecuentes. [https://starnutrition.com.ar/pages/preguntas-frecuentes](https://starnutrition.com.ar/pages/preguntas-frecuentes) (consultado el 17/12/2026)",
+    "Star Nutrition — Caffeine 200. [https://starnutrition.com.ar/products/caffeine-200-60-capsulas](https://starnutrition.com.ar/products/caffeine-200-60-capsulas) (consultado el 17/12/2026)",
+    "Mercado Libre — Star Nutrition, Tienda Oficial. [https://www.mercadolibre.com.ar/tienda/star-nutrition](https://www.mercadolibre.com.ar/tienda/star-nutrition) (consultado el 17/12/2026)",
+    "ANMAT — Búsqueda pública de productos alimenticios autorizados (SIFeGA). [https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) (consultado el 17/12/2026)",
+  ],
+  related: [
+    { href: "/suplementos/creatinas", label: "Creatinas: qué es, para qué sirve y cómo elegirla" },
+    { href: "/suplementos/proteinas", label: "Proteínas: tipos, cuánta necesitás y cómo elegir" },
+    { href: "/suplementos/ganador-de-peso", label: "Ganador de peso" },
+    { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
+    { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
+    { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
+    { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
+    { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
+    { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
+    { href: "/articulos/creatina-pureza-etiqueta", label: "Creatina en Argentina: la pureza de la etiqueta no alcanza" },
+    { href: "/articulos/whey-isolate-o-blend", label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más" },
+    { href: "/articulos/ganador-de-peso-cuando-sirve", label: "Ganador de peso: cuándo suma y cuándo es un batido caro" },
+    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/metodologia", label: "Cómo analizamos los suplementos" },
+    { href: "/marcas", label: "Ver todas las marcas de suplementos" },
+    { label: "creatina ENA Sport vs Star Nutrition" },
+    { label: "proteína ENA Sport vs Star Nutrition" },
+    { label: "Mejores marcas de suplementos en Argentina" },
+    { label: "Guía de vitaminas y minerales para deportistas" },
+  ],
+  officialUrl: "https://starnutrition.com.ar/",
+  sameAs: [
+    "https://starnutrition.com.ar/",
+    "https://www.mercadolibre.com.ar/tienda/star-nutrition",
+    "https://www.instagram.com/starnutrition.oficial/",
+    "https://www.facebook.com/StarNutrition.Oficial/",
+  ],
+  categories: ["creatinas", "proteinas", "ganador-de-peso", "aminoacidos", "pre-entrenos", "vitaminas"],
+  featured: true,
+  tone: "forest",
+};

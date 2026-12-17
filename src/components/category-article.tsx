@@ -50,7 +50,7 @@ export function CategoryArticle({
           </h2>
           <div className="mt-4 space-y-4">
             {section.blocks.map((block, blockIndex) => (
-              <Block
+              <ContentBlock
                 key={`${section.heading}-${blockIndex}`}
                 block={block}
                 cut={category.mercadoLibreCut}
@@ -118,7 +118,7 @@ export function CategoryArticle({
   );
 }
 
-function Block({ block, cut }: { block: InlineBlock; cut?: MercadoLibreCut }) {
+export function ContentBlock({ block, cut }: { block: InlineBlock; cut?: MercadoLibreCut }) {
   if (block.type === "p") {
     return (
       <p className="text-base leading-relaxed text-copy">

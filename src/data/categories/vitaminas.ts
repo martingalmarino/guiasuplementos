@@ -19,7 +19,7 @@ export const vitaminas: Category = {
   faqHeading: "Preguntas frecuentes sobre vitaminas y minerales",
   brandsHeading: "Marcas en esta categoría",
   brandsIntro:
-    "Por ahora, la marca del portal con vitaminas y minerales en su catálogo es [Nutremax](/marcas/nutremax). Su ficha cuenta qué ofrece y con qué criterio vamos a leer sus publicaciones. **No es una recomendación ni un ranking**: vamos a sumar marcas a medida que las analicemos.",
+    "[ENA Sport](/marcas/ena-sport), [Eudaplen](/marcas/eudaplen), [Gentech](/marcas/gentech), [Gold Nutrition](/marcas/gold-nutrition), [HochSport](/marcas/hochsport), [Mervick Lab](/marcas/mervick-lab), [Optimum Nutrition](/marcas/optimum-nutrition), [Pulver](/marcas/pulver), [Star Nutrition](/marcas/star-nutrition), [Ultra Tech](/marcas/ultratech) y [Universal Nutrition](/marcas/universal-nutrition) tienen vitaminas y minerales en su catálogo oficial: multivitamínicos, vitaminas o minerales sueltos como magnesio, zinc o vitamina D3. Cada ficha cuenta qué ofrece la marca y qué mirar en la etiqueta. **El orden es alfabético y no es una recomendación ni un ranking.**",
   aside: [
     {
       href: "/articulos/vitaminas-para-quien-entrena",

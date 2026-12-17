@@ -1,0 +1,155 @@
+import type { Brand } from "@/data/types";
+
+export const mervickLab: Brand = {
+  slug: "mervick-lab",
+  name: "Mervick Lab",
+  logo: "/images/brands/mervick-lab.png",
+  logoWidth: 271,
+  logoHeight: 26,
+  monogram: "ML",
+  origin: "Nacional · Argentina",
+  focus: "Proteínas, creatinas y línea para running y ciclismo",
+  summary: "Marca de suplementos de Buenos Aires con tienda online propia y tienda oficial en Mercado Libre, con proteínas, creatinas, ganador de peso, aminoácidos, pre-entreno y multivitamínico.",
+  body: [
+    "Mervick se ve en anuncios que prometen combinaciones —creatina con otros nutrientes, proteínas con claim de pureza—. Justo por eso hay que separar el producto base del extra que encarece el frasco.",
+    "Queda en observación para las guías de creatina y proteína.",
+  ],
+  sections: [
+    {
+      heading: "Mervick Lab: origen y trayectoria en Argentina",
+      blocks: [
+        { type: "p", text: "El sitio oficial de Mervick Lab cierra con \"Mervick-Lab, Buenos Aires, Argentina\", y la marca tiene tienda online propia (tiendamervick.com.ar) y tienda oficial en Mercado Libre [1][3][4]. Por eso el portal la clasifica como marca nacional. El logo oficial dice \"MERVICK LAB\", mientras que el sitio usa también las formas \"MervickLab\" y \"Mervick-Lab\" [1][3]." },
+        { type: "p", text: "La marca organiza su catálogo en tres grandes líneas: \"Running y ciclismo\" (geles, bebidas, barras), \"Fitness\" (proteínas, creatinas, aminoácidos) y \"Wellness\" (multivitamínico, quemadores) [1][3]. En su tienda online habla de suplementos \"diseñados específicamente para los desafíos del running, trail running y ciclismo\" [3]." },
+        { type: "p", text: "Ni el sitio ni la tienda publican un año de fundación, datos de planta o una historia de la empresa, así que en esta ficha no atribuimos antigüedad ni lugar de elaboración más preciso que Buenos Aires." },
+      ],
+    },
+    {
+      heading: "Productos de Mervick Lab por categoría",
+      blocks: [
+        { type: "p", text: "Lo que sigue sale del sitio oficial, la tienda online oficial y la tienda oficial en Mercado Libre al 17/12/2026 [1][2][3][4]. Los nombres y presentaciones pueden cambiar, así que conviene confirmarlos." },
+        { type: "h3", text: "Creatinas" },
+        { type: "p", text: "La marca tiene dos creatinas: **Creatina**, que describe como un suplemento de monohidrato de creatina, sin sabor, con dosis diaria recomendada de 5 g; y **Creatina Premium**, sabor naranja-durazno, que describe como una \"creatina de tercera generación\" que combina monohidrato de creatina, taurina y glutamina [2]. En la tienda oficial de Mercado Libre, la Creatina Premium figura en pote de 1 kg [4]. Si elegís la Premium, fijate cuánta creatina aporta cada servicio, porque suma otros ingredientes. Para saber cómo leer la pureza declarada, mirá [Creatinas](/suplementos/creatinas) y [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta)." },
+        { type: "h3", text: "Proteínas" },
+        { type: "p", text: "En proteínas figuran **Whey Protein** (suero con glutamina agregada, en 2 lb y 3 kg), **Whey Protein Blend** (combinación de proteínas de suero con suero hidrolizado) y **Whey Pro Performance** (proteína de suero con maltodextrina e inulina) [2][4]. También hay barras: **Whey Protein Bar** y **Whey Low Carb** [1][2]. Si estás eligiendo entre tipos de proteína, mirá [Proteínas](/suplementos/proteinas) y [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend)." },
+        { type: "h3", text: "Ganador de peso" },
+        { type: "p", text: "La marca vende **Gainer Complex**, presentado en su tienda como ganador de peso, en 1,5 kg y 4,5 kg [2][3][4]. Según su ficha, está hecho de carbohidratos y proteínas, usa dextrosa, no contiene azúcar de mesa ni edulcorantes y está fortificado con 10 vitaminas y 4 minerales [2]. Antes de comprar uno, leé [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve) y la categoría [Ganador de peso](/suplementos/ganador-de-peso)." },
+        { type: "h3", text: "Aminoácidos" },
+        { type: "p", text: "En aminoácidos aparecen **BCAA** (cápsulas con leucina, isoleucina y valina, más vitaminas B2, B6 y C, 120 cápsulas) y **Glutamina** (150 g, sabor neutro) [2]. La tienda online los agrupa en su categoría \"Aminoácidos\" [3]. Para saber cuándo estos productos suman y cuándo repiten lo que ya aporta una proteína completa, mirá [Aminoácidos](/suplementos/aminoacidos)." },
+        { type: "h3", text: "Pre-entrenos" },
+        { type: "p", text: "La marca tiene **Pre Workout**, de 1 lb, que describe como una combinación con vitaminas y minerales \"con efecto energizante\" para tomar antes del ejercicio [2]. También vende **Óxido Nítrico**, de 150 g sabor naranja, que presenta como generador de óxido nítrico [2]. En la tienda oficial de Mercado Libre, el pre-entreno figura como \"Pre Work-out Energy\" de 900 g con cafeína y beta-alanina [4]. Más contexto en [Pre-entrenos](/suplementos/pre-entrenos) y en [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real)." },
+        { type: "h3", text: "Vitaminas y minerales" },
+        { type: "p", text: "En la línea Wellness está el **Multivitamínico**, de 120 comprimidos, que la marca describe como un suplemento que \"cubre el 100% de las recomendaciones de vitaminas\" y aporta minerales [2]. Para decidir si necesitás un multivitamínico, leé [Vitaminas y minerales](/suplementos/vitaminas) y [Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no](/articulos/vitaminas-para-quien-entrena)." },
+        { type: "h3", text: "Otros productos fuera de las categorías del portal" },
+        { type: "p", text: "La línea de running y ciclismo incluye geles (Gel Energy, Gel Race), Carbo Complex y Sport Drink [1][4]. También hay L-Carnitina, Fat Burner y Colágeno Sport [1]." },
+      ],
+    },
+    {
+      heading: "¿Para quién es Mervick Lab?",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Si corrés o andás en bici:** la marca tiene una línea específica de resistencia con geles, bebida isotónica y barras.",
+          "**Si entrenás fuerza y recién empezás:** podés arrancar con la creatina monohidrato sin sabor o la Whey Protein, y leer la etiqueta sin mezclar fórmulas.",
+          "**Si ya tenés experiencia:** hay fórmulas combinadas, como la Creatina Premium con taurina y glutamina o la Whey Pro Performance con carbohidratos, donde conviene revisar cuánto aporta cada ingrediente por servicio.",
+          ],
+        },
+        { type: "p", text: "Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+      ],
+    },
+    {
+      heading: "Cómo comprar Mervick Lab original en Argentina",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+          "**Usá los canales oficiales o vendedores con historial.** Los canales propios son la tienda online tiendamervick.com.ar, enlazada desde el sitio oficial, y la tienda oficial de Mervick Lab en Mercado Libre [1][3][4]. Si comprás a otro vendedor, revisá su reputación, la cantidad de ventas y las opiniones sobre ese producto puntual.",
+          "**Revisá el rótulo.** El envase tiene que mostrar RNPA y RNE legibles, además de lote y fecha de vencimiento. Podés buscar el RNPA en la [búsqueda pública de productos alimenticios autorizados de la ANMAT](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) [5].",
+          "**Controlá el precinto y el envase.** Si el sello de seguridad está roto, falta o el envase llegó abierto, no lo consumas y reclamá al vendedor.",
+          "**Compará la etiqueta con el anuncio.** Nombre, sabor y gramaje tienen que coincidir con lo que recibís y con las tiendas oficiales. Ojo con los packs de varias unidades, que a veces cambian el gramaje total del anuncio.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Qué mirar en la etiqueta antes de comprar",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+          "**Creatina:** gramos de creatina monohidrato por servicio. En la Creatina Premium, mirá qué parte del servicio es creatina y qué parte son taurina y glutamina.",
+          "**Proteína:** gramos de proteína por porción y tamaño de la porción, y lista de ingredientes (por ejemplo, si suma maltodextrina).",
+          "**Ganador de peso:** calorías, proteínas, carbohidratos y azúcares por servicio, y cuántas medidas forman un servicio.",
+          "**Pre-entreno:** miligramos de cafeína por porción y dosis de cada ingrediente.",
+          "**Aminoácidos:** gramos de cada aminoácido por porción o por cápsula.",
+          "**Multivitamínico:** cantidad de cada vitamina y mineral por dosis diaria.",
+          ],
+        },
+        { type: "p", text: "Para profundizar, mirá [Cómo analizamos los suplementos](/metodologia)." },
+      ],
+    },
+  ],
+  seoTitle: "Mervick Lab: productos, origen y cómo comprar original",
+  seoDescription: "Qué es Mervick Lab, qué productos tiene en creatina, proteína, ganador de peso, aminoácidos, pre-entreno y vitaminas, y cómo comprar original en Argentina.",
+  h1: "Mervick Lab: productos, origen y cómo comprar original",
+  answer: "Mervick Lab es una marca de suplementos deportivos de Buenos Aires, Argentina, con sitio oficial, tienda online propia y tienda oficial en Mercado Libre. Su catálogo incluye creatina monohidrato y Creatina Premium, varias proteínas whey, el ganador de peso Gainer Complex, BCAA y glutamina, pre-entreno y un multivitamínico, además de una línea para running y ciclismo.",
+  faqHeading: "Preguntas frecuentes sobre Mervick Lab",
+  faq: [
+    {
+      question: "¿Mervick Lab es una marca argentina?",
+      answer: "El portal la clasifica como marca nacional. El sitio oficial indica \"Mervick-Lab, Buenos Aires, Argentina\", y la marca tiene tienda online propia y tienda oficial en Mercado Libre. No publica año de fundación ni datos de planta.",
+    },
+    {
+      question: "¿Qué productos vende Mervick Lab?",
+      answer: "Su catálogo incluye Creatina y Creatina Premium, Whey Protein, Whey Protein Blend y Whey Pro Performance, el ganador de peso Gainer Complex, BCAA y Glutamina, Pre Workout, Óxido Nítrico y un Multivitamínico, además de geles y bebidas para running y ciclismo.",
+    },
+    {
+      question: "¿Cuál es la diferencia entre la Creatina y la Creatina Premium de Mervick Lab?",
+      answer: "Según la marca, la Creatina es monohidrato de creatina sin sabor, mientras que la Creatina Premium combina monohidrato de creatina con taurina y glutamina y viene saborizada. Conviene comparar los gramos de creatina por servicio de cada una.",
+    },
+    {
+      question: "¿Dónde comprar Mervick Lab original?",
+      answer: "En su tienda online oficial tiendamervick.com.ar o en su tienda oficial en Mercado Libre. Si comprás en otro lado, revisá la reputación del vendedor y que el envase tenga precinto, RNPA, RNE, lote y vencimiento legibles.",
+    },
+  ],
+  sources: [
+    "MervickLab — Inicio, sitio oficial. [https://mervicklab.com.ar/](https://mervicklab.com.ar/) (consultado el 17/12/2026)",
+    "MervickLab — Fichas de producto: [https://mervicklab.com.ar/?page_id=305](https://mervicklab.com.ar/?page_id=305) (Creatina) · [https://mervicklab.com.ar/?page_id=314](https://mervicklab.com.ar/?page_id=314) (Creatina Premium) · [https://mervicklab.com.ar/?page_id=161](https://mervicklab.com.ar/?page_id=161) (Whey Protein) · [https://mervicklab.com.ar/?page_id=912](https://mervicklab.com.ar/?page_id=912) (Whey Protein Blend) · [https://mervicklab.com.ar/?page_id=956](https://mervicklab.com.ar/?page_id=956) (Whey Pro Performance) · [https://mervicklab.com.ar/?page_id=270](https://mervicklab.com.ar/?page_id=270) (Gainer Complex) · [https://mervicklab.com.ar/?page_id=331](https://mervicklab.com.ar/?page_id=331) (BCAA) · [https://mervicklab.com.ar/?page_id=191](https://mervicklab.com.ar/?page_id=191) (Glutamina) · [https://mervicklab.com.ar/?page_id=672](https://mervicklab.com.ar/?page_id=672) (Pre Workout) · [https://mervicklab.com.ar/?page_id=282](https://mervicklab.com.ar/?page_id=282) (Óxido Nítrico) · [https://mervicklab.com.ar/?page_id=264](https://mervicklab.com.ar/?page_id=264) (Multivitamínico) · [https://mervicklab.com.ar/?page_id=617](https://mervicklab.com.ar/?page_id=617) (Whey low carb) (consultado el 17/12/2026)",
+    "Mervick-LAB — Tienda online oficial. [https://tiendamervick.com.ar/](https://tiendamervick.com.ar/) (consultado el 17/12/2026)",
+    "Mercado Libre — Mervick lab, Tienda Oficial. [https://www.mercadolibre.com.ar/tienda/mervick-lab](https://www.mercadolibre.com.ar/tienda/mervick-lab) (consultado el 17/12/2026)",
+    "ANMAT — Búsqueda pública de productos alimenticios autorizados (SIFeGA). [https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados](https://www.argentina.gob.ar/anmat/regulados/alimentos/sifega/busqueda-publica/productos-alimenticios-autorizados) (consultado el 17/12/2026)",
+  ],
+  related: [
+    { href: "/suplementos/creatinas", label: "Creatinas" },
+    { href: "/suplementos/proteinas", label: "Proteínas" },
+    { href: "/suplementos/ganador-de-peso", label: "Ganador de peso" },
+    { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
+    { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
+    { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
+    { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
+    { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
+    { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
+    { href: "/articulos/creatina-pureza-etiqueta", label: "Creatina en Argentina: la pureza de la etiqueta no alcanza" },
+    { href: "/articulos/whey-isolate-o-blend", label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más" },
+    { href: "/articulos/ganador-de-peso-cuando-sirve", label: "Ganador de peso: cuándo suma y cuándo es un batido caro" },
+    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar" },
+    { href: "/articulos/vitaminas-para-quien-entrena", label: "Vitaminas para quien entrena: lo que la comida cubre y lo que a veces no" },
+    { href: "/metodologia", label: "Cómo analizamos los suplementos" },
+    { href: "/marcas", label: "Ver todas las marcas de suplementos" },
+    { label: "Mejores marcas de suplementos en Argentina" },
+    { label: "Guía de vitaminas y minerales para deportistas" },
+  ],
+  officialUrl: "https://mervicklab.com.ar/",
+  sameAs: [
+    "https://mervicklab.com.ar/",
+    "https://tiendamervick.com.ar/",
+    "https://www.mercadolibre.com.ar/tienda/mervick-lab",
+    "https://www.facebook.com/mervicklab/",
+    "https://www.instagram.com/mervicklab",
+  ],
+  categories: ["creatinas", "proteinas", "ganador-de-peso", "aminoacidos", "pre-entrenos", "vitaminas"],
+  featured: false,
+  tone: "ink",
+};

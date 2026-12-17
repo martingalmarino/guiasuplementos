@@ -5,19 +5,30 @@ import Link from "next/link";
 
 const cardShadow = "shadow-[0_1px_2px_rgba(17,17,17,0.06)]";
 
-export function BrandMark({ brand, framed = false }: { brand: Brand; framed?: boolean }) {
+export function BrandMark({
+  brand,
+  framed = false,
+  alt = "",
+}: {
+  brand: Brand;
+  framed?: boolean;
+  /** Vacío en las tarjetas, donde el nombre ya está en el enlace. */
+  alt?: string;
+}) {
   if (brand.logo) {
     return (
       <span
-        className={`relative block bg-canvas ${framed ? "h-28 w-44 shrink-0 rounded-md border border-line" : "h-16 w-full sm:h-28"}`}
+        className={`relative block shrink-0 overflow-hidden bg-canvas ${framed ? "h-28 w-44 rounded-md border border-line" : "h-16 w-full sm:h-28"}`}
       >
         <Image
           src={brand.logo}
-          alt=""
-          fill
+          alt={alt}
+          width={brand.logoWidth}
+          height={brand.logoHeight}
           unoptimized
-          sizes={framed ? "176px" : "(min-width: 1024px) 240px, 45vw"}
-          className={framed ? "object-contain p-3.5" : "object-contain p-1 sm:p-3"}
+          priority={framed}
+          style={{ width: "100%", height: "100%" }}
+          className={`absolute inset-0 box-border object-contain ${framed ? "p-3.5" : "p-1 sm:p-3"}`}
         />
       </span>
     );
