@@ -22,7 +22,10 @@ type HeaderProps = {
 
 export function SiteHeader(props: HeaderProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const [searchPath, setSearchPath] = useState<string | null>(null);
+  const open = menuPath === pathname;
+  const searchOpen = searchPath === pathname;
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export function SiteHeader(props: HeaderProps) {
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setOpen(false);
+        setMenuPath(null);
         return;
       }
       if (event.key !== "Tab" || !panel) return;
@@ -69,16 +72,36 @@ export function SiteHeader(props: HeaderProps) {
       menu={
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink motion-safe:transition hover:border-forest"
+          className="grid size-11 place-items-center rounded-sm border border-line bg-canvas text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="site-drawer"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setSearchPath(null);
+            setMenuPath(pathname);
+          }}
         >
           <MenuIcon />
           <span className="sr-only">Abrir menú</span>
         </button>
       }
-      search={<SearchField items={props.items} />}
+      search={<SearchField items={props.items} id="busqueda" />}
+      mobileSearch={
+        searchOpen ? (
+          <SearchField items={props.items} id="busqueda-mobile" autoFocus />
+        ) : null
+      }
+      searchToggle={
+        <button
+          type="button"
+          className="grid size-11 place-items-center rounded-sm border border-line bg-canvas text-ink lg:hidden"
+          aria-expanded={searchOpen}
+          aria-controls="busqueda-mobile"
+          onClick={() => setSearchPath((current) => (current === pathname ? null : pathname))}
+        >
+          <SearchIcon />
+          <span className="sr-only">{searchOpen ? "Cerrar búsqueda" : "Abrir búsqueda"}</span>
+        </button>
+      }
       drawer={
         open ? (
           <div className="fixed inset-0 z-50">
@@ -86,7 +109,7 @@ export function SiteHeader(props: HeaderProps) {
               type="button"
               className="absolute inset-0 bg-ink/45"
               aria-label="Cerrar menú"
-              onClick={() => setOpen(false)}
+              onClick={() => setMenuPath(null)}
             />
             <div
               ref={panelRef}
@@ -94,11 +117,11 @@ export function SiteHeader(props: HeaderProps) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="drawer-title"
-              className="absolute top-0 right-0 flex h-full w-full max-w-md flex-col bg-paper shadow-2xl"
+              className="absolute top-0 left-0 flex h-full w-full max-w-md flex-col bg-canvas shadow-[0_0_32px_rgba(17,17,17,0.12)]"
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <div>
-                  <p id="drawer-title" className="font-serif text-2xl tracking-tight">
+                  <p id="drawer-title" className="text-2xl font-bold tracking-tight text-ink">
                     Explorar
                   </p>
                   <p className="text-sm text-muted">{site.name}</p>
@@ -106,8 +129,8 @@ export function SiteHeader(props: HeaderProps) {
                 <button
                   type="button"
                   data-drawer-close
-                  className="grid size-11 place-items-center rounded-full border border-line"
-                  onClick={() => setOpen(false)}
+                  className="grid size-11 place-items-center rounded-sm border border-line"
+                  onClick={() => setMenuPath(null)}
                 >
                   <span className="sr-only">Cerrar menú</span>
                   <CloseIcon />
@@ -117,12 +140,12 @@ export function SiteHeader(props: HeaderProps) {
                 className="flex-1 overflow-y-auto px-5 py-6"
                 onClick={(event) => {
                   const target = event.target;
-                  if (target instanceof Element && target.closest("a")) setOpen(false);
+                  if (target instanceof Element && target.closest("a")) setMenuPath(null);
                 }}
               >
                 <DrawerGroup title="Secciones">
                   {mainNav.map((item) => (
-                    <Link key={item.href} href={item.href} className="block py-2 text-lg">
+                    <Link key={item.href} href={item.href} className="flex min-h-11 items-center text-lg text-ink">
                       {item.label}
                     </Link>
                   ))}
@@ -136,7 +159,7 @@ export function SiteHeader(props: HeaderProps) {
                   {props.brands.map((item) => (
                     <DrawerItem key={item.href} item={item} />
                   ))}
-                  <Link href="/marcas" className="mt-2 inline-block text-sm font-medium text-forest">
+                  <Link href="/marcas" className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-link">
                     Ver todas
                   </Link>
                 </DrawerGroup>
@@ -146,10 +169,10 @@ export function SiteHeader(props: HeaderProps) {
                   ))}
                 </DrawerGroup>
                 <DrawerGroup title="El portal">
-                  <Link href="/metodologia" className="block py-2">
+                  <Link href="/metodologia" className="flex min-h-11 items-center text-ink">
                     Metodología de análisis
                   </Link>
-                  <Link href="/descargo" className="block py-2">
+                  <Link href="/descargo" className="flex min-h-11 items-center text-ink">
                     Descargo informativo
                   </Link>
                 </DrawerGroup>
@@ -167,14 +190,16 @@ export function HeaderFallback() {
     <HeaderChrome
       pathname=""
       menu={
-        <span
-          aria-hidden
-          className="grid size-11 place-items-center rounded-full border border-line bg-card"
-        >
+        <span aria-hidden className="grid size-11 place-items-center rounded-sm border border-line bg-canvas lg:hidden">
           <MenuIcon />
         </span>
       }
       search={<SearchShell />}
+      searchToggle={
+        <span aria-hidden className="grid size-11 place-items-center rounded-sm border border-line bg-canvas lg:hidden">
+          <SearchIcon />
+        </span>
+      }
     />
   );
 }
@@ -183,26 +208,30 @@ function HeaderChrome({
   pathname,
   menu,
   search,
+  mobileSearch,
+  searchToggle,
   drawer,
 }: {
   pathname: string;
   menu: ReactNode;
   search: ReactNode;
+  mobileSearch?: ReactNode;
+  searchToggle: ReactNode;
   drawer?: ReactNode;
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper">
-      <div className="h-1 bg-forest" />
-      <div className="mx-auto grid max-w-[1120px] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 px-5 py-3 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_16rem_auto] lg:gap-x-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
+      <div className="mx-auto flex max-w-[1120px] items-center gap-2 px-4 py-2 sm:px-8 lg:gap-8">
+        {menu}
         <Logo />
-        <nav className="hidden items-center gap-6 lg:col-start-2 lg:row-start-1 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-5 lg:flex lg:flex-1" aria-label="Principal">
           {mainNav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium tracking-tight ${active ? "text-forest" : "text-ink-soft hover:text-ink"}`}
+                className={`inline-flex min-h-11 items-center border-b-2 text-sm font-medium ${active ? "border-accent text-ink" : "border-transparent text-copy hover:text-ink"}`}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -210,9 +239,10 @@ function HeaderChrome({
             );
           })}
         </nav>
-        <div className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1">{search}</div>
-        <div className="col-start-2 row-start-1 justify-self-end lg:col-start-4">{menu}</div>
+        <div className="ml-auto hidden w-72 lg:block">{search}</div>
+        <div className="ml-auto lg:hidden">{searchToggle}</div>
       </div>
+      {mobileSearch ? <div className="border-t border-line px-4 py-3 lg:hidden">{mobileSearch}</div> : null}
       {drawer}
     </header>
   );
@@ -220,18 +250,26 @@ function HeaderChrome({
 
 function Logo() {
   return (
-    <Link href="/" className="col-start-1 row-start-1 flex items-center gap-2.5 rounded-full">
-      <span className="grid size-10 place-items-center rounded-xl bg-forest font-serif text-sm text-paper">
+    <Link href="/" className="flex min-h-11 items-center gap-2 rounded-sm">
+      <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-accent text-sm font-bold text-on-accent">
         {site.mark}
       </span>
-      <span className="font-serif text-[1.35rem] leading-none tracking-tight text-ink">
+      <span className="text-[15px] font-bold leading-none tracking-tight text-ink sm:text-lg">
         {site.name}
       </span>
     </Link>
   );
 }
 
-function SearchField({ items }: { items: SearchItem[] }) {
+function SearchField({
+  items,
+  id,
+  autoFocus = false,
+}: {
+  items: SearchItem[];
+  id: string;
+  autoFocus?: boolean;
+}) {
   const router = useRouter();
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -250,17 +288,18 @@ function SearchField({ items }: { items: SearchItem[] }) {
   return (
     <div className="relative">
       <form action="/buscar" method="get" role="search">
-        <label htmlFor="busqueda" className="sr-only">
+        <label htmlFor={id} className="sr-only">
           Buscar suplementos, marcas y guías
         </label>
         <input
-          id="busqueda"
+          id={id}
           name="q"
           value={query}
+          autoFocus={autoFocus}
           autoComplete="off"
           placeholder="Buscá creatina, marcas, guías…"
           role="combobox"
-          className="h-11 w-full rounded-full border border-line bg-card px-4 text-sm text-ink outline-none placeholder:text-muted focus:border-forest"
+          className="h-11 w-full rounded-sm border border-line bg-canvas px-4 text-sm text-ink placeholder:text-muted"
           aria-autocomplete="list"
           aria-controls={listId}
           aria-expanded={open && matches.length > 0}
@@ -291,18 +330,18 @@ function SearchField({ items }: { items: SearchItem[] }) {
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-card shadow-[0_18px_40px_-24px_rgba(22,24,21,0.45)]"
+          className="absolute z-20 mt-2 w-full overflow-hidden rounded-md border border-line bg-canvas shadow-[0_8px_24px_rgba(17,17,17,0.08)]"
         >
           {matches.map((item, index) => (
             <li key={item.href} role="option" aria-selected={index === active}>
               <Link
                 href={item.href}
-                className={`block px-4 py-3 ${index === active ? "bg-moss" : "hover:bg-paper"}`}
+                className={`block min-h-11 px-4 py-2 ${index === active ? "bg-surface" : "hover:bg-surface"}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => setOpen(false)}
               >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
+                <span className="text-label font-medium uppercase tracking-label text-link">
                   {item.type}
                 </span>
                 <span className="mt-0.5 block text-sm font-medium text-ink">{item.title}</span>
@@ -316,15 +355,13 @@ function SearchField({ items }: { items: SearchItem[] }) {
 }
 
 function SearchShell() {
-  return (
-    <div className="h-11 rounded-full border border-line bg-card" aria-hidden />
-  );
+  return <div className="h-11 rounded-sm border border-line bg-canvas" aria-hidden />;
 }
 
 function DrawerGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-7">
-      <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{title}</h2>
+      <h2 className="text-label font-medium uppercase tracking-label text-muted">{title}</h2>
       <div className="mt-2">{children}</div>
     </section>
   );
@@ -332,7 +369,7 @@ function DrawerGroup({ title, children }: { title: string; children: ReactNode }
 
 function DrawerItem({ item }: { item: DrawerLink }) {
   return (
-    <Link href={item.href} className="block border-b border-line/80 py-3 last:border-b-0">
+    <Link href={item.href} className="flex min-h-11 flex-col justify-center border-b border-line py-2 last:border-b-0">
       <span className="block text-[15px] font-medium text-ink">{item.label}</span>
       {item.detail ? <span className="mt-0.5 block text-sm text-muted">{item.detail}</span> : null}
     </Link>
@@ -343,6 +380,15 @@ function MenuIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
       <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16.5 20 20.5" strokeLinecap="round" />
     </svg>
   );
 }

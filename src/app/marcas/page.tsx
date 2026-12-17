@@ -13,9 +13,9 @@ export const metadata: Metadata = pageMetadata({
 export default function MarcasPage() {
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Directorio</p>
-      <h1 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Marcas de suplementos</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
+      <p className="text-label font-medium uppercase tracking-label text-link">Directorio</p>
+      <h1 className="mt-3 text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Marcas de suplementos</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-8 text-copy">
         Marcas locales e internacionales que se consiguen en Argentina. Cada ficha dice en qué categorías entra al análisis.
       </p>
       <div className="mt-10">

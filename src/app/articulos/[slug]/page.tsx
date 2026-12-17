@@ -1,5 +1,6 @@
 import { DocumentLayout, Pill, Prose, SideLinks } from "@/components/document";
 import { EditorialArt } from "@/components/editorial-art";
+import { AffiliateNotice, sectionToc, TableOfContents } from "@/components/story";
 import { JsonLd } from "@/components/json-ld";
 import { PageFallback } from "@/components/page-fallback";
 import { articles, getArticle } from "@/data/articles";
@@ -51,7 +52,7 @@ async function ArticleScreen({ params }: Props) {
       meta={
         <>
           <Pill>{article.category}</Pill>
-          <span className="text-sm text-muted">
+          <span className="text-sm text-copy">
             <time dateTime={article.date}>{formatDate(article.date)}</time>
             {" · "}
             {article.readingMinutes} min de lectura
@@ -84,10 +85,14 @@ async function ArticleScreen({ params }: Props) {
           date: article.date,
         })}
       />
-      <div className="relative mb-10 h-72 overflow-hidden rounded-3xl sm:h-96">
+      <div className="relative mb-8 h-72 overflow-hidden rounded-md sm:h-96">
         <EditorialArt variant={article.art} />
       </div>
-      <Prose sections={article.sections} />
+      <AffiliateNotice />
+      <TableOfContents items={sectionToc(article.sections)} />
+      <div className="mt-10">
+        <Prose sections={article.sections} />
+      </div>
     </DocumentLayout>
   );
 }

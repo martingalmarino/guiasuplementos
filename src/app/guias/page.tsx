@@ -13,9 +13,9 @@ export const metadata: Metadata = pageMetadata({
 export default function GuiasPage() {
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Mercado Libre</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">Guías de compra</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
+      <p className="text-label font-medium uppercase tracking-label text-link">Mercado Libre</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Guías de compra</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-8 text-copy">
         Comparativas para elegir en Argentina. Cada guía deja el criterio a la vista y reserva el ranking para cuando el corte de anuncios cierra.
       </p>
       <div className="mt-8">

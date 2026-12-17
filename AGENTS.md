@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Sistema visual
+
+Antes de tocar la UI (layout, estilos, componentes, tipografía o color), leé `DESIGN.md` en la raíz. Los tokens del front matter son los valores normativos; la prosa dice la intención, cómo se usa cada componente y qué no hacer. No agregues colores, radios ni sombras fuera de ese archivo.
+
+`src/styles/tokens.css` es el `@theme` de Tailwind v4 generado desde `DESIGN.md`. Regeneralo con `npm run design:export` y validá contraste y estructura con `npm run design:lint`.

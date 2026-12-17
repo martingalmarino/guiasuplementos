@@ -31,8 +31,8 @@ async function SearchScreen({ searchParams }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Buscador</p>
-      <h1 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Buscar</h1>
+      <p className="text-label font-medium uppercase tracking-label text-link">Buscador</p>
+      <h1 className="mt-3 text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Buscar</h1>
       <form action="/buscar" method="get" className="mt-6 max-w-xl" role="search">
         <label htmlFor="q" className="sr-only">
           Término de búsqueda
@@ -42,7 +42,7 @@ async function SearchScreen({ searchParams }: Props) {
           name="q"
           defaultValue={query}
           placeholder="Creatina, whey, Star Nutrition…"
-          className="h-12 w-full rounded-full border border-line bg-card px-5 text-base outline-none focus:border-forest"
+          className="h-12 w-full rounded-sm border border-line bg-canvas px-5 text-base text-ink placeholder:text-muted"
         />
       </form>
       {query ? (
@@ -55,8 +55,8 @@ async function SearchScreen({ searchParams }: Props) {
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {results.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block py-4 hover:text-forest">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">{item.type}</span>
+                <Link href={item.href} className="block py-4 hover:text-link">
+                  <span className="text-label font-medium uppercase tracking-label text-link">{item.type}</span>
                   <span className="mt-1 block font-medium text-ink">{item.title}</span>
                   <span className="mt-1 block text-sm text-muted">{item.kicker}</span>
                 </Link>
@@ -65,17 +65,17 @@ async function SearchScreen({ searchParams }: Props) {
           </ul>
         </div>
       ) : (
-        <p className="mt-8 max-w-xl text-ink-soft">
+        <p className="mt-8 max-w-xl text-copy">
           Escribí un suplemento, una marca o una guía. También podés entrar por{" "}
-          <Link href="/suplementos" className="font-medium text-forest">
+          <Link href="/suplementos" className="font-medium text-link hover:underline">
             tipos de suplementos
           </Link>
           ,{" "}
-          <Link href="/marcas" className="font-medium text-forest">
+          <Link href="/marcas" className="font-medium text-link hover:underline">
             marcas
           </Link>{" "}
           o{" "}
-          <Link href="/guias" className="font-medium text-forest">
+          <Link href="/guias" className="font-medium text-link hover:underline">
             guías de Mercado Libre
           </Link>
           .

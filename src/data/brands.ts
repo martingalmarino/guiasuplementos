@@ -1,10 +1,10 @@
 import type { Brand, BrandTone } from "@/data/types";
 
 export const brandToneClass: Record<BrandTone, string> = {
-  ink: "bg-ink text-paper",
-  forest: "bg-forest text-paper",
-  clay: "bg-clay text-paper",
-  olive: "bg-olive text-paper",
+  ink: "bg-ink text-on-footer",
+  forest: "bg-badge text-on-badge",
+  clay: "bg-link text-on-footer",
+  olive: "bg-footer text-on-footer",
 };
 
 export const brands: Brand[] = [

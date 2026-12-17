@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
+import { headingId } from "@/lib/format";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -31,9 +32,9 @@ export function DocumentLayout({
               <li key={crumb.path} className="flex items-center gap-2">
                 {index > 0 ? <span aria-hidden>/</span> : null}
                 {last ? (
-                  <span className="text-ink-soft">{crumb.name}</span>
+                  <span className="inline-flex min-h-11 items-center text-ink">{crumb.name}</span>
                 ) : (
-                  <Link href={crumb.path} className="hover:text-forest">
+                  <Link href={crumb.path} className="inline-flex min-h-11 items-center text-link hover:underline">
                     {crumb.name}
                   </Link>
                 )}
@@ -42,11 +43,11 @@ export function DocumentLayout({
           })}
         </ol>
       </nav>
-      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">{eyebrow}</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl">
+      <p className="mt-6 text-label font-medium uppercase tracking-label text-link">{eyebrow}</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">
         {title}
       </h1>
-      {lede ? <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">{lede}</p> : null}
+      {lede ? <p className="mt-5 max-w-2xl text-lg leading-8 text-copy">{lede}</p> : null}
       {meta ? <div className="mt-6 flex flex-wrap items-center gap-2">{meta}</div> : null}
       <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0">{children}</div>
@@ -65,9 +66,14 @@ export function Prose({
     <div>
       {sections.map((section) => (
         <section key={section.heading} className="mt-10 first:mt-0">
-          <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">{section.heading}</h2>
+          <h2
+            id={headingId(section.heading)}
+            className="scroll-mt-28 text-2xl font-bold tracking-tight text-ink sm:text-headline"
+          >
+            {section.heading}
+          </h2>
           {section.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-[17px] leading-8 text-ink-soft">
+            <p key={paragraph} className="mt-4 text-base leading-8 text-copy sm:text-[17px]">
               {paragraph}
             </p>
           ))}
@@ -77,14 +83,16 @@ export function Prose({
   );
 }
 
-export function CheckList({ title, items }: { title: string; items: string[] }) {
+export function CheckList({ id, title, items }: { id?: string; title: string; items: string[] }) {
   return (
     <section className="mt-10">
-      <h2 className="font-serif text-2xl tracking-tight">{title}</h2>
+      <h2 id={id ?? headingId(title)} className="scroll-mt-28 text-2xl font-bold tracking-tight text-ink">
+        {title}
+      </h2>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-[16px] leading-7 text-ink-soft">
-            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-forest" />
+          <li key={item} className="flex gap-3 text-base leading-7 text-copy">
+            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-badge" />
             <span>{item}</span>
           </li>
         ))}
@@ -101,14 +109,14 @@ export function SideLinks({
   links: { href: string; label: string; detail?: string }[];
 }) {
   return (
-    <div className="rounded-3xl border border-line bg-card p-5">
-      <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{title}</h2>
-      <ul className="mt-3">
+    <div className="rounded-md border border-line bg-canvas p-5 shadow-[0_1px_2px_rgba(17,17,17,0.06)]">
+      <h2 className="text-label font-medium uppercase tracking-label text-muted">{title}</h2>
+      <ul className="mt-2">
         {links.map((link) => (
-          <li key={link.href} className="border-b border-line/80 last:border-b-0">
-            <Link href={link.href} className="block py-3 hover:text-forest">
+          <li key={link.href} className="border-b border-line last:border-b-0">
+            <Link href={link.href} className="flex min-h-11 flex-col justify-center py-2 text-link hover:underline">
               <span className="block text-sm font-medium">{link.label}</span>
-              {link.detail ? <span className="mt-0.5 block text-xs text-muted">{link.detail}</span> : null}
+              {link.detail ? <span className="mt-0.5 block text-xs text-muted no-underline">{link.detail}</span> : null}
             </Link>
           </li>
         ))}
@@ -117,11 +125,15 @@ export function SideLinks({
   );
 }
 
-export function Pill({ children, tone = "forest" }: { children: ReactNode; tone?: "forest" | "clay" }) {
+export function Pill({ children, tone = "badge" }: { children: ReactNode; tone?: "badge" | "ml" | "neutral" }) {
   const styles =
-    tone === "clay" ? "bg-clay-soft text-clay" : "bg-moss text-forest";
+    tone === "ml"
+      ? "bg-ml text-ml-ink"
+      : tone === "neutral"
+        ? "bg-surface text-ink"
+        : "bg-badge text-on-badge";
   return (
-    <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${styles}`}>
+    <span className={`inline-flex items-center rounded-xs px-2.5 py-1 text-label font-medium uppercase tracking-label ${styles}`}>
       {children}
     </span>
   );

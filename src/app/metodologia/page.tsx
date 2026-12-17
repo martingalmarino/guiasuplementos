@@ -40,8 +40,8 @@ export default function MetodologiaPage() {
           "Anuncios donde el frasco y el texto no coinciden.",
         ]}
       />
-      <section className="mt-10 max-w-2xl space-y-4 text-[17px] leading-8 text-ink-soft">
-        <h2 className="font-serif text-2xl tracking-tight text-ink">Qué no es este análisis</h2>
+      <section className="mt-10 max-w-2xl space-y-4 text-[17px] leading-8 text-copy">
+        <h2 id="que-no-es" className="scroll-mt-28 text-2xl font-bold tracking-tight text-ink">Qué no es este análisis</h2>
         <p>
           No es un ensayo de laboratorio propio ni un consejo médico. Es una lectura de lo que el comprador puede ver en Mercado Libre Argentina más el criterio editorial de {site.name}.
         </p>

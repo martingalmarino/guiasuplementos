@@ -72,19 +72,19 @@ async function CategoryScreen({ params }: Props) {
         />
       }
     >
-      <p className="text-[17px] leading-8 text-ink-soft">{category.whoFor}</p>
+      <p className="text-[17px] leading-8 text-copy">{category.whoFor}</p>
       <CheckList title="Qué mirar" items={category.lookFor} />
       <CheckList title="Qué conviene evitar" items={category.avoid} />
       <Prose sections={category.sections} />
       {relatedBrands.length > 0 ? (
         <section className="mt-12">
-          <h2 className="font-serif text-2xl tracking-tight">Marcas en esta categoría</h2>
+          <h2 className="scroll-mt-28 text-2xl font-bold tracking-tight text-ink">Marcas en esta categoría</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {relatedBrands.map((brand) => (
               <li key={brand.slug}>
                 <Link
                   href={`/marcas/${brand.slug}`}
-                  className="block rounded-2xl border border-line bg-card px-4 py-3 hover:border-forest/40"
+                  className="block min-h-11 rounded-md border border-line bg-canvas px-4 py-3 hover:border-ink/15"
                 >
                   <span className="block font-medium">{brand.name}</span>
                   <span className="mt-1 block text-sm text-muted">{brand.focus}</span>

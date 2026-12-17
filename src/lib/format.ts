@@ -27,6 +27,13 @@ export function formatDateShort(isoDate: string) {
   return `${day} ${monthName} ${year}`;
 }
 
+export function headingId(value: string) {
+  const id = fold(value)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return id || "seccion";
+}
+
 export function fold(value: string) {
   return value
     .normalize("NFD")

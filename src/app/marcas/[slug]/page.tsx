@@ -74,20 +74,20 @@ async function BrandScreen({ params }: Props) {
       </div>
       <div className="mt-8 space-y-4">
         {brand.body.map((paragraph) => (
-          <p key={paragraph} className="text-[17px] leading-8 text-ink-soft">
+          <p key={paragraph} className="text-[17px] leading-8 text-copy">
             {paragraph}
           </p>
         ))}
       </div>
       <section className="mt-10">
-        <h2 className="font-serif text-2xl tracking-tight">Categorías</h2>
+        <h2 className="scroll-mt-28 text-2xl font-bold tracking-tight text-ink">Categorías</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {brand.categories.map((slug) => {
             const category = getCategory(slug);
             if (!category) return null;
             return (
               <li key={slug}>
-                <Link href={`/suplementos/${slug}`} className="rounded-full bg-moss px-3 py-1.5 text-sm font-medium text-forest">
+                <Link href={`/suplementos/${slug}`} className="inline-flex min-h-11 items-center rounded-sm bg-surface px-3 text-sm font-medium text-ink">
                   {category.name}
                 </Link>
               </li>

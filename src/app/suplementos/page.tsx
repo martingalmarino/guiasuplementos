@@ -14,9 +14,9 @@ export const metadata: Metadata = pageMetadata({
 export default function SuplementosPage() {
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 sm:py-16">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">Catálogo</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">Tipos de suplementos</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
+      <p className="text-label font-medium uppercase tracking-label text-link">Catálogo</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Tipos de suplementos</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-8 text-copy">
         Entrá por lo que estás por comprar. Cada ficha dice para quién tiene sentido, qué mirar en la etiqueta y qué dejar pasar en Mercado Libre.
       </p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -24,7 +24,7 @@ export default function SuplementosPage() {
           <li key={category.slug}>
             <Link
               href={`/suplementos/${category.slug}`}
-              className="group flex h-full gap-4 rounded-3xl border border-line bg-card p-5 motion-safe:transition hover:border-forest/40"
+              className="group flex h-full min-h-11 gap-4 rounded-tile border border-line bg-canvas p-5 shadow-[0_1px_2px_rgba(17,17,17,0.06)] hover:border-ink/15"
             >
               <span className="block size-[4.5rem] shrink-0 origin-center motion-safe:transition group-hover:scale-105">
                 <CategoryIcon name={category.slug} className="h-full w-full" />
