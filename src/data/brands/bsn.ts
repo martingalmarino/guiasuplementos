@@ -109,10 +109,10 @@ export const bsn: Brand = {
         {
           type: "ul",
           items: [
-          "**Proteínas:** gramos de proteína por servicio, tamaño del servicio, servicios por envase y qué fuentes de proteína declara (Syntha-6 se presenta como una mezcla de proteínas). Leé [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend).",
-          "**Pre-entrenos:** miligramos de cafeína por servicio y por medida, y tamaño real del servicio. Leé [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real).",
-          "**Creatina:** que diga creatina monohidrato y cuántos gramos aporta cada servicio. Leé [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta).",
-          "**Ganador de peso:** calorías, proteína y carbohidratos por servicio, y cuántas medidas forman un servicio. Leé [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve).",
+          "**Proteínas:** gramos de proteína por servicio, tamaño del servicio, servicios por envase y qué fuentes de proteína declara (Syntha-6 se presenta como una mezcla de proteínas). Leé [Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más](/articulos/whey-isolate-o-blend).",
+          "**Pre-entrenos:** miligramos de cafeína por servicio y por medida, y tamaño real del servicio. Leé [Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene](/articulos/pre-entreno-cafeina-real).",
+          "**Creatina:** que diga creatina monohidrato y cuántos gramos aporta cada servicio. Leé [Creatina «99% pura»: qué te dice la etiqueta y qué te oculta](/articulos/creatina-pureza-etiqueta).",
+          "**Ganador de peso:** calorías, proteína y carbohidratos por servicio, y cuántas medidas forman un servicio. Leé [Ganador de peso: cuándo te ayuda a subir y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve).",
           "**Aminoácidos:** qué aminoácidos trae y en qué cantidad por servicio.",
           "**En todos los casos:** RNPA, RNE, importador, lote y vencimiento legibles, y coincidencia entre la publicación y el producto que llega.",
           ],
@@ -166,7 +166,7 @@ export const bsn: Brand = {
     { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
     { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
-    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar" },
+    { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene" },
     { href: "/metodologia", label: "Cómo analizamos los suplementos" },
     { href: "/marcas", label: "Ver todas las marcas de suplementos" },
     { label: "Mejores marcas de suplementos en Argentina" },

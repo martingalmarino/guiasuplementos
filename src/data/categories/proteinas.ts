@@ -31,7 +31,7 @@ export const proteinas: Category = {
     },
     {
       href: "/articulos/whey-isolate-o-blend",
-      label: "Whey, isolate o blend: cómo elegir proteína sin pagar de más",
+      label: "Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más",
       detail: "Artículo",
     },
     {
@@ -168,7 +168,7 @@ export const proteinas: Category = {
         },
         {
           type: "p",
-          text: "**Si recién empezás:** una whey concentrada con buena etiqueta suele ser suficiente. Si te cae pesada o te hinchás, probá una isolate antes de descartar la proteína en polvo. Para profundizar, leé [Whey, isolate o blend: cómo elegir proteína sin pagar de más](/articulos/whey-isolate-o-blend). proteína aislada vs concentrada",
+          text: "**Si recién empezás:** una whey concentrada con buena etiqueta suele ser suficiente. Si te cae pesada o te hinchás, probá una isolate antes de descartar la proteína en polvo. Para profundizar, leé [Whey concentrado, isolate o blend: cuál conviene y cómo no pagar de más](/articulos/whey-isolate-o-blend). proteína aislada vs concentrada",
         },
       ],
     },

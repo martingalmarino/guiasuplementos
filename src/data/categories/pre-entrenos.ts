@@ -28,7 +28,7 @@ export const preEntrenos: Category = {
     },
     {
       href: "/articulos/pre-entreno-cafeina-real",
-      label: "Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar",
+      label: "Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene",
       detail: "Artículo",
     },
     {
@@ -225,7 +225,7 @@ export const preEntrenos: Category = {
         },
         {
           type: "p",
-          text: "Para profundizar, leé [Pre-entreno: cafeína real, pump de etiqueta y lo que conviene mirar](/articulos/pre-entreno-cafeina-real).",
+          text: "Para profundizar, leé [Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene](/articulos/pre-entreno-cafeina-real).",
         },
       ],
     },

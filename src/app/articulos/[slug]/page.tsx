@@ -1,12 +1,15 @@
-import { DocumentLayout, Pill, Prose, SideLinks } from "@/components/document";
+import { ArticleBody } from "@/components/article-body";
+import { ArticleHero } from "@/components/article-media";
+import { DocumentLayout, Pill, SideLinks } from "@/components/document";
 import { EditorialArt } from "@/components/editorial-art";
-import { AffiliateNotice, sectionToc, TableOfContents } from "@/components/story";
 import { JsonLd } from "@/components/json-ld";
 import { PageFallback } from "@/components/page-fallback";
-import { articles, getArticle } from "@/data/articles";
+import { AffiliateNotice } from "@/components/story";
+import { articles, getArticle, relatedArticles } from "@/data/articles";
+import { getCategory } from "@/data/categories";
 import { guides } from "@/data/guides";
 import { formatDate } from "@/lib/format";
-import { articleJsonLd, pageMetadata } from "@/lib/seo";
+import { articlePageMetadata, editorialArticleJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -21,11 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return { title: "Nota" };
-  return pageMetadata({
-    title: article.title,
-    description: article.excerpt,
-    path: `/articulos/${article.slug}`,
-  });
+  return articlePageMetadata(article);
 }
 
 export default function Page({ params }: Props) {
@@ -40,9 +39,9 @@ async function ArticleScreen({ params }: Props) {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();
-  const path = `/articulos/${article.slug}`;
+  const category = getCategory(article.categorySlug);
   const relatedGuide = guides.find((guide) => guide.categorySlug === article.categorySlug);
-  const more = articles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const related = relatedArticles(article);
 
   return (
     <DocumentLayout
@@ -52,8 +51,10 @@ async function ArticleScreen({ params }: Props) {
       meta={
         <>
           <Pill>{article.category}</Pill>
-          <span className="text-sm text-copy">
-            <time dateTime={article.date}>{formatDate(article.date)}</time>
+          <span className="text-sm leading-6 text-muted">
+            Publicado el <time dateTime={article.date}>{formatDate(article.date)}</time>
+            {" · "}
+            Actualizado el <time dateTime={article.updated}>{formatDate(article.updated)}</time>
             {" · "}
             {article.readingMinutes} min de lectura
           </span>
@@ -62,37 +63,34 @@ async function ArticleScreen({ params }: Props) {
       crumbs={[
         { name: "Inicio", path: "/" },
         { name: "Artículos", path: "/articulos" },
-        { name: article.category, path },
+        { name: article.category, path: `/articulos/${article.slug}` },
       ]}
       aside={
         <SideLinks
           title="También"
           links={[
+            {
+              href: `/suplementos/${article.categorySlug}`,
+              label: category?.h1 ?? article.category,
+              detail: "Página del suplemento",
+            },
             ...(relatedGuide
               ? [{ href: `/guias/${relatedGuide.slug}`, label: relatedGuide.title, detail: String(relatedGuide.year) }]
               : []),
-            { href: `/suplementos/${article.categorySlug}`, label: article.category, detail: "Ficha del suplemento" },
-            ...more.map((item) => ({ href: `/articulos/${item.slug}`, label: item.title })),
           ]}
         />
       }
     >
-      <JsonLd
-        data={articleJsonLd({
-          path,
-          title: article.title,
-          description: article.excerpt,
-          date: article.date,
-        })}
-      />
-      <div className="relative mb-8 h-72 overflow-hidden rounded-md sm:h-96">
-        <EditorialArt variant={article.art} />
-      </div>
+      <JsonLd data={editorialArticleJsonLd(article)} />
+      {article.image ? (
+        <ArticleHero image={article.image} />
+      ) : (
+        <div className="relative mb-8 h-72 overflow-hidden rounded-md sm:h-96">
+          <EditorialArt variant={article.art} />
+        </div>
+      )}
       <AffiliateNotice />
-      <TableOfContents items={sectionToc(article.sections)} />
-      <div className="mt-10">
-        <Prose sections={article.sections} />
-      </div>
+      <ArticleBody article={article} related={related} />
     </DocumentLayout>
   );
 }

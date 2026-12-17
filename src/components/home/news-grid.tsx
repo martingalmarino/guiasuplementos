@@ -1,7 +1,11 @@
+import { ArticleCover } from "@/components/article-media";
 import { EditorialArt } from "@/components/editorial-art";
 import type { Article } from "@/data/types";
 import { formatDate, formatDateShort } from "@/lib/format";
 import Link from "next/link";
+
+const featuredSizes = "(min-width: 1024px) 520px, calc(100vw - 2.5rem)";
+const secondarySizes = "(min-width: 1024px) 250px, calc(50vw - 1.5rem)";
 
 export function NewsGrid({ featured, articles }: { featured: Article; articles: Article[] }) {
   return (
@@ -32,30 +36,29 @@ export function NewsGrid({ featured, articles }: { featured: Article; articles: 
   );
 }
 
+function CardPhoto({ article, sizes }: { article: Article; sizes: string }) {
+  return (
+    <div className="relative aspect-video w-full shrink-0 bg-footer">
+      {article.image ? <ArticleCover image={article.image} sizes={sizes} /> : <EditorialArt variant={article.art} />}
+    </div>
+  );
+}
+
 function FeaturedCard({ article }: { article: Article }) {
   return (
     <article className="h-full">
-      <Link
-        href={`/articulos/${article.slug}`}
-        className="group relative flex h-full min-h-[32rem] flex-col overflow-hidden rounded-tile"
-      >
-        <div className="absolute inset-0">
-          <EditorialArt variant={article.art} />
-        </div>
-        <div className="relative mt-auto">
-          <div className="h-16 bg-gradient-to-t from-footer to-transparent" aria-hidden />
-          <div className="bg-footer px-5 pb-6 sm:px-6">
-            <Badge>{article.category}</Badge>
-            <h3 className="mt-3 text-2xl font-bold leading-snug text-on-footer sm:text-3xl">
-              {article.title}
-            </h3>
-            <p className="mt-3 text-base leading-7 text-footer-muted">{article.excerpt}</p>
-            <p className="mt-3 text-sm text-footer-muted">
-              <time dateTime={article.date}>{formatDate(article.date)}</time>
-              {" · "}
-              {article.readingMinutes} min de lectura
-            </p>
-          </div>
+      <Link href={`/articulos/${article.slug}`} className="flex h-full flex-col overflow-hidden rounded-tile bg-footer">
+        <CardPhoto article={article} sizes={featuredSizes} />
+        <div className="flex flex-1 flex-col px-5 pt-4 pb-6 sm:px-6">
+          <Badge>{article.category}</Badge>
+          <h3 className="mt-3 text-2xl font-bold leading-snug text-on-footer sm:text-3xl">{article.title}</h3>
+          <p className="mt-3 text-base leading-7 text-footer-muted">{article.excerpt}</p>
+          <p className="mt-3 text-sm text-footer-muted">
+            <time dateTime={article.updated}>{formatDate(article.updated)}</time>
+            {" · "}
+            {article.readingMinutes} min de lectura
+          </p>
+          {article.image ? <p className="mt-2 text-xs leading-4 text-footer-muted">{article.image.credit}</p> : null}
         </div>
       </Link>
     </article>
@@ -65,26 +68,17 @@ function FeaturedCard({ article }: { article: Article }) {
 function SecondaryCard({ article }: { article: Article }) {
   return (
     <article className="h-full">
-      <Link
-        href={`/articulos/${article.slug}`}
-        className="relative flex h-full min-h-72 flex-col overflow-hidden rounded-tile"
-      >
-        <div className="absolute inset-0">
-          <EditorialArt variant={article.art} />
-        </div>
-        <div className="relative mt-auto">
-          <div className="h-12 bg-gradient-to-t from-footer to-transparent" aria-hidden />
-          <div className="bg-footer px-3.5 pb-4 sm:px-4">
-            <Badge>{article.category}</Badge>
-            <h3 className="mt-2 text-base font-bold leading-snug text-on-footer sm:text-lg">
-              {article.title}
-            </h3>
-            <p className="mt-2 text-xs leading-4 text-footer-muted">
-              <time dateTime={article.date}>{formatDateShort(article.date)}</time>
-              {" · "}
-              {article.readingMinutes} min
-            </p>
-          </div>
+      <Link href={`/articulos/${article.slug}`} className="flex h-full flex-col overflow-hidden rounded-tile bg-footer">
+        <CardPhoto article={article} sizes={secondarySizes} />
+        <div className="flex flex-1 flex-col px-3.5 pt-3 pb-4 sm:px-4">
+          <Badge>{article.category}</Badge>
+          <h3 className="mt-2 text-base font-bold leading-snug text-on-footer sm:text-lg">{article.title}</h3>
+          <p className="mt-auto pt-2 text-xs leading-4 text-footer-muted">
+            <time dateTime={article.updated}>{formatDateShort(article.updated)}</time>
+            {" · "}
+            {article.readingMinutes} min
+          </p>
+          {article.image ? <p className="mt-1 text-xs leading-4 text-footer-muted">{article.image.credit}</p> : null}
         </div>
       </Link>
     </article>

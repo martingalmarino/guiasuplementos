@@ -28,7 +28,7 @@ export const creatinas: Category = {
     },
     {
       href: "/articulos/creatina-pureza-etiqueta",
-      label: "Creatina en Argentina: la pureza de la etiqueta no alcanza",
+      label: "Creatina «99% pura»: qué te dice la etiqueta y qué te oculta",
       detail: "Artículo",
     },
     {
@@ -177,7 +177,7 @@ export const creatinas: Category = {
         },
         {
           type: "p",
-          text: "Si un producto dice usar Creapure, lo esperable es que muestre el logo de la marca en el envase. Frases como \"importada de Alemania\" o \"99 % pura\" no son lo mismo. Para profundizar en esa diferencia, leé [Creatina en Argentina: la pureza de la etiqueta no alcanza](/articulos/creatina-pureza-etiqueta). qué es la creatina Creapure",
+          text: "Si un producto dice usar Creapure, lo esperable es que muestre el logo de la marca en el envase. Frases como \"importada de Alemania\" o \"99 % pura\" no son lo mismo. Para profundizar en esa diferencia, leé [Creatina «99% pura»: qué te dice la etiqueta y qué te oculta](/articulos/creatina-pureza-etiqueta). qué es la creatina Creapure",
         },
         { type: "h3", text: "Gomitas y cápsulas: qué cambia" },
         {

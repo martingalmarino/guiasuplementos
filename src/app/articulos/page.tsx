@@ -1,3 +1,4 @@
+import { ArticleThumb } from "@/components/article-media";
 import { site } from "@/config/site";
 import { articles } from "@/data/articles";
 import { formatDate } from "@/lib/format";
@@ -33,13 +34,24 @@ export default function ArticulosPage() {
       <ul className="mt-10 divide-y divide-line border-y border-line">
         {articles.map((article) => (
           <li key={article.slug}>
-            <Link href={`/articulos/${article.slug}`} className="group block py-6">
-              <p className="text-label font-medium uppercase tracking-label text-link">{article.category}</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink group-hover:text-link">{article.title}</h2>
-              <p className="mt-2 max-w-2xl text-copy">{article.excerpt}</p>
-              <p className="mt-3 text-sm text-muted">
-                {formatDate(article.date)} · {article.readingMinutes} min
-              </p>
+            <Link
+              href={`/articulos/${article.slug}`}
+              className="group grid gap-4 py-6 sm:grid-cols-[16rem_minmax(0,1fr)] sm:items-center"
+            >
+              {article.image ? (
+                <ArticleThumb image={article.image} sizes="(min-width: 640px) 16rem, calc(100vw - 2.5rem)" />
+              ) : null}
+              <span>
+                <span className="text-label font-medium uppercase tracking-label text-link">{article.category}</span>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink group-hover:text-link">{article.title}</h2>
+                <p className="mt-2 max-w-2xl text-copy">{article.excerpt}</p>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  <time dateTime={article.updated}>{formatDate(article.updated)}</time>
+                  {" · "}
+                  {article.readingMinutes} min
+                  {article.image ? <span className="mt-1 block">{article.image.credit}</span> : null}
+                </p>
+              </span>
             </Link>
           </li>
         ))}

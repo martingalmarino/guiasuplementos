@@ -28,7 +28,7 @@ export const ganadorDePeso: Category = {
     },
     {
       href: "/articulos/ganador-de-peso-cuando-sirve",
-      label: "Ganador de peso: cuándo suma y cuándo es un batido caro",
+      label: "Ganador de peso: cuándo te ayuda a subir y cuándo es un batido caro",
       detail: "Artículo",
     },
     {
@@ -186,7 +186,7 @@ export const ganadorDePeso: Category = {
         },
         {
           type: "p",
-          text: "Muchas personas que creen necesitar un ganador en realidad necesitan una proteína más algo de comida. Para entender las opciones, mirá [proteínas: tipos y cómo elegirlas](/suplementos/proteinas). Y si querés profundizar en cuándo el ganador vale la pena, leé [Ganador de peso: cuándo suma y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve). whey o ganador de peso",
+          text: "Muchas personas que creen necesitar un ganador en realidad necesitan una proteína más algo de comida. Para entender las opciones, mirá [proteínas: tipos y cómo elegirlas](/suplementos/proteinas). Y si querés profundizar en cuándo el ganador vale la pena, leé [Ganador de peso: cuándo te ayuda a subir y cuándo es un batido caro](/articulos/ganador-de-peso-cuando-sirve). whey o ganador de peso",
         },
       ],
     },
