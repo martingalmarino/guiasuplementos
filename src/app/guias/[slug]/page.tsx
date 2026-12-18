@@ -2,7 +2,6 @@ import { ArticleHero } from "@/components/article-media";
 import { CreatineGuideBody } from "@/components/creatine-guide";
 import { CheckList, DocumentLayout, Pill, Prose, SideLinks } from "@/components/document";
 import { JsonLd } from "@/components/json-ld";
-import { PageFallback } from "@/components/page-fallback";
 import { RichText } from "@/components/rich-text";
 import { AffiliateNotice, Ranking, sectionToc, TableOfContents } from "@/components/story";
 import { getGuide, guides } from "@/data/guides";
@@ -11,7 +10,6 @@ import { CREATINE_GUIDE_SLUG, creatineGuideDoc, creatineGuideJsonLd } from "@/li
 import { articleJsonLd, pageMetadata, publishedGuideMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,11 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default function Page({ params }: Props) {
-  return (
-    <Suspense fallback={<PageFallback />}>
-      <GuideScreen params={params} />
-    </Suspense>
-  );
+  return <GuideScreen params={params} />;
 }
 
 async function GuideScreen({ params }: Props) {

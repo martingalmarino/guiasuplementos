@@ -14,6 +14,7 @@ export function ArticleHero({ image }: { image: ArticleImage }) {
         priority
         fetchPriority="high"
         sizes="(min-width: 1024px) 728px, 100vw"
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
         className="h-auto w-full rounded-md"
       />
       <figcaption className="mt-3 text-sm leading-6 text-muted">

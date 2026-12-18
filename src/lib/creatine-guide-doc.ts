@@ -46,7 +46,7 @@ export const creatineRanking = [
   },
 ] as const;
 
-const LISTING_URLS = [
+export const creatineListingUrls = [
   "https://www.mercadolibre.com.ar/creatina-pulver-performance-en-polvo-sin-sabor-x-300g/p/MLA27308085",
   "https://www.mercadolibre.com.ar/creatina-monohidrato-hochsport-profesional-series-en-polvo-sin-sabor-x-300g/p/MLA21684537",
   "https://www.mercadolibre.com.ar/star-nutrition-creatina-monohidratada-100-pura-300-g-doypack-60-servicios/p/MLA36978779",
@@ -314,7 +314,7 @@ function validate(doc: CreatineGuideDoc) {
     const item = creatineRanking[index];
     const price = PRICES[index];
     const cost = COSTS[index];
-    const url = LISTING_URLS[index];
+    const url = creatineListingUrls[index];
     assertGuide(item && price && cost && url, "faltan datos de control de la fila");
     assertGuide(row[2]?.includes(price) === true, `precio distinto en la fila ${index + 1}`);
     assertGuide(row[3]?.includes(cost) === true, `costo por 5 g distinto en la fila ${index + 1}`);

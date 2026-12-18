@@ -1,6 +1,8 @@
 import { CostCalculator } from "@/components/cost-calculator";
+import { GuideComparisonTable } from "@/components/guide-comparison-table";
 import { RichText } from "@/components/rich-text";
 import { AffiliateNotice, TableOfContents } from "@/components/story";
+import { creatineComparison } from "@/lib/creatine-comparison";
 import { creatineRanking, type CreatineGuideDoc, type GuideBlock } from "@/lib/creatine-guide-doc";
 
 const h2Class =
@@ -79,101 +81,8 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
       </ol>
     );
   }
-  if (block.head[0] === "Orden por costo por 5 g") return <ComparisonTable head={block.head} rows={block.rows} />;
+  if (block.head[0] === "Orden por costo por 5 g") return <GuideComparisonTable {...creatineComparison} />;
   return <DetailTable head={block.head} rows={block.rows} />;
-}
-
-function ComparisonTable({ head, rows }: { head: string[]; rows: string[][] }) {
-  return (
-    <>
-      <ol className="space-y-3 md:hidden">
-        {rows.map((row) => (
-          <li key={row[6] ?? row.join("|")} className="rounded-md border border-line bg-canvas p-4">
-            <p className="text-label font-medium uppercase tracking-label text-muted">
-              Orden <RichText text={row[0] ?? ""} />
-            </p>
-            <div className="mt-2 flex items-start justify-between gap-3">
-              <p className="min-w-0 text-base font-medium leading-6 text-ink">
-                <RichText text={row[1] ?? ""} />
-              </p>
-              <p className="shrink-0 text-right">
-                <span className="block text-label font-medium uppercase tracking-label text-muted">Costo por 5 g</span>
-                <span className="mt-1 block text-base font-bold whitespace-nowrap text-ink">
-                  <RichText text={row[3] ?? ""} />
-                </span>
-              </p>
-            </div>
-            <details className="mt-2">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm font-medium text-link [&::-webkit-details-marker]:hidden">
-                Precio, vendedor y ficha
-              </summary>
-              <dl className="space-y-3 pb-2 text-sm">
-                <Field term={head[2] ?? "Precio del envase"} value={row[2] ?? ""} />
-                <Field term={head[4] ?? "Costo de 150 g"} value={row[4] ?? ""} />
-                <Field term={head[5] ?? "Vendedor"} value={row[5] ?? ""} />
-                <Field term={head[6] ?? "Ficha"} value={row[6] ?? ""} />
-              </dl>
-            </details>
-          </li>
-        ))}
-      </ol>
-      <div className="hidden max-w-full md:block">
-        <div
-          className="max-w-full overflow-x-auto rounded-md border border-line"
-          tabIndex={0}
-          role="region"
-          aria-label="Creatinas ordenadas por costo por 5 g"
-        >
-          <table className="w-full border-collapse text-left text-sm">
-            <caption className="sr-only">
-              Diez creatinas monohidrato de 300 g ordenadas por costo por 5 g. Precios en Mercado Libre Argentina al
-              18/12/2026.
-            </caption>
-            <thead>
-              <tr className="border-b border-line bg-surface text-ink">
-                {head.map((cell, index) => (
-                  <th
-                    key={cell}
-                    scope="col"
-                    className={`px-3 py-3 align-bottom font-bold ${index === 1 ? "sticky left-0 z-20 min-w-44 bg-surface" : ""}`}
-                  >
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, rowIndex) => {
-                const zebra = rowIndex % 2 === 1 ? "bg-surface" : "bg-canvas";
-                return (
-                  <tr key={row[6] ?? row.join("|")} className={`border-b border-line last:border-b-0 ${zebra}`}>
-                    {row.map((cell, cellIndex) =>
-                      cellIndex === 1 ? (
-                        <th
-                          key={cell}
-                          scope="row"
-                          className={`sticky left-0 z-10 min-w-44 px-3 py-3 align-top font-bold text-ink ${zebra}`}
-                        >
-                          <RichText text={cell} />
-                        </th>
-                      ) : (
-                        <td
-                          key={`${cell}-${cellIndex}`}
-                          className={`px-3 py-3 align-top text-copy ${cellIndex === 0 || cellIndex === 3 ? "whitespace-nowrap" : ""}`}
-                        >
-                          <RichText text={cell} />
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </>
-  );
 }
 
 function DetailTable({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -203,17 +112,6 @@ function DetailTable({ head, rows }: { head: string[]; rows: string[][] }) {
           ))}
         </tbody>
       </table>
-    </div>
-  );
-}
-
-function Field({ term, value }: { term: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-muted">{term}</dt>
-      <dd className="mt-1 font-medium text-ink [overflow-wrap:anywhere]">
-        <RichText text={value} />
-      </dd>
     </div>
   );
 }
