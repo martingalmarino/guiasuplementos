@@ -60,7 +60,7 @@ export const bsn: Brand = {
           type: "ul",
           items: [
           "**Creatine Powder** en el catálogo oficial [7]. En Argentina, EnergyZone lista creatina BSN de 309 g [5].",
-          "Ver [creatinas: qué son y cómo elegirlas](/suplementos/creatinas) y [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina), con ranking en relevamiento.",
+          "Ver [creatinas: qué son y cómo elegirlas](/suplementos/creatinas) y [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina).",
           ],
         },
         { type: "h3", text: "Ganador de peso" },
@@ -164,7 +164,7 @@ export const bsn: Brand = {
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
     { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
     { href: "/articulos/pre-entreno-cafeina-real", label: "Pre-entreno: cuánta cafeína trae de verdad y cuánta te conviene" },
     { href: "/metodologia", label: "Cómo analizamos los suplementos" },

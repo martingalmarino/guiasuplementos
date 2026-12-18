@@ -86,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             guides={guides.map((guide) => ({
               href: `/guias/${guide.slug}`,
               label: guide.title,
-              detail: `${guide.category} · ${guide.year}`,
+              detail: guide.showEditionYear === false ? guide.category : `${guide.category} · ${guide.year}`,
             }))}
           />
         </Suspense>

@@ -50,7 +50,7 @@ export const xtrenght: Brand = {
           "**Si buscás subir de peso:** Nitrogain es el producto de la marca orientado a ese objetivo; comparalo por calorías y proteínas por servicio con otros ganadores.",
           ],
         },
-        { type: "p", text: "La marca usa frases como \"la mejor y más completa del mercado nacional\" para describir Best Whey [4]. Son afirmaciones publicitarias de la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+        { type: "p", text: "La marca usa frases como \"la mejor y más completa del mercado nacional\" para describir Best Whey [4]. Son afirmaciones publicitarias de la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: los precios por 5 g están en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina). El ranking de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey) sigue en relevamiento." },
       ],
     },
     {
@@ -118,7 +118,7 @@ export const xtrenght: Brand = {
     { href: "/suplementos/proteinas", label: "Proteínas" },
     { href: "/suplementos/ganador-de-peso", label: "Ganador de peso" },
     { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
     { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },

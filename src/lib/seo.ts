@@ -1,4 +1,4 @@
-import type { Article } from "@/data/types";
+import type { Article, ArticleImage } from "@/data/types";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
@@ -61,6 +61,48 @@ export function pageMetadata({
       locale: site.locale,
       siteName: site.name,
       type: "article",
+    },
+  };
+}
+
+export function publishedGuideMetadata({
+  slug,
+  seoTitle,
+  seoDescription,
+  updated,
+  category,
+  image,
+}: {
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  updated: string;
+  category: string;
+  image: ArticleImage;
+}): Metadata {
+  const path = `/guias/${slug}`;
+  const images = [{ url: image.src, width: image.width, height: image.height, alt: image.alt }];
+  return {
+    title: { absolute: seoTitle },
+    description: seoDescription,
+    alternates: { canonical: path },
+    openGraph: {
+      title: seoTitle,
+      description: seoDescription,
+      url: path,
+      locale: site.locale,
+      siteName: site.name,
+      type: "article",
+      publishedTime: editorialDateTime(updated),
+      modifiedTime: editorialDateTime(updated),
+      section: category,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDescription,
+      images,
     },
   };
 }

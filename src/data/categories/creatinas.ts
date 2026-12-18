@@ -23,7 +23,7 @@ export const creatinas: Category = {
   aside: [
     {
       href: "/guias/mejores-creatinas-argentina",
-      label: "Las 10 mejores marcas de creatina en Argentina (2027)",
+      label: "Mejores creatinas en Argentina por precio",
       detail: "Guía de compra en Mercado Libre",
     },
     {
@@ -405,7 +405,7 @@ export const creatinas: Category = {
           type: "guideBox",
           lead: "¿Ya sabés qué buscar? Mirá los criterios de compra en la guía:",
           href: "/guias/mejores-creatinas-argentina",
-          label: "Las 10 mejores marcas de creatina en Argentina (2027)",
+          label: "Mejores creatinas en Argentina por precio",
         },
       ],
     },

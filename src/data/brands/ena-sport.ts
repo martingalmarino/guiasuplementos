@@ -53,7 +53,7 @@ export const enaSport: Brand = {
           "**Si buscás todo en un solo producto:** hay fórmulas combinadas (Whey X Pro, Creatina + Magnesio, Truemade Amino Full). Fijate cuánto aporta cada ingrediente por servicio.",
           ],
         },
-        { type: "p", text: "Como el catálogo es amplio, el nombre de la marca no alcanza para saber qué estás comprando: dos productos ENA pueden tener composiciones muy distintas. Esta ficha no ordena marcas: el ranking de [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+        { type: "p", text: "Como el catálogo es amplio, el nombre de la marca no alcanza para saber qué estás comprando: dos productos ENA pueden tener composiciones muy distintas. Esta ficha no ordena marcas: los precios por 5 g están en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina). El ranking de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey) sigue en relevamiento." },
       ],
     },
     {
@@ -133,7 +133,7 @@ export const enaSport: Brand = {
     { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
     { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
     { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },

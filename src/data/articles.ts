@@ -169,7 +169,7 @@ export const articles: Article[] = [
           },
           {
             type: "p",
-            text: "Con esa cuenta se ordenan rápido las publicaciones. Los formatos «cómodos» —gomitas, cápsulas, sticks individuales— suelen multiplicar el precio por gramo sin cambiar el efecto; además, en las gomitas conviene chequear que cada unidad declare cuánta creatina trae. Cuando el portal publique el ranking con anuncios reales de Mercado Libre, va a estar en la [guía de las mejores marcas de creatina en Argentina](/guias/mejores-creatinas-argentina), con los criterios explicados en [cómo analizamos los suplementos](/metodologia).",
+            text: "Con esa cuenta se ordenan rápido las publicaciones. Los formatos «cómodos» —gomitas, cápsulas, sticks individuales— suelen multiplicar el precio por gramo sin cambiar el efecto; además, en las gomitas conviene chequear que cada unidad declare cuánta creatina trae. La comparación con precios de Mercado Libre está en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina), con los criterios explicados en [cómo analizamos los suplementos](/metodologia).",
           },
         ],
       },

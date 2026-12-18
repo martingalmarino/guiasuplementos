@@ -52,7 +52,7 @@ export const starNutrition: Brand = {
           "**Si buscás practicidad:** hay formatos combinados (Nitro Whey, Creatine & Whey Protein). Fijate cuánto aporta cada ingrediente por servicio antes de compararlos con productos puros.",
           ],
         },
-        { type: "p", text: "La marca dice que busca ofrecer una calidad comparable a la de las grandes marcas internacionales \"contemplando el poder de compra\" de quienes consumen suplementos en Argentina [2]. Es un posicionamiento declarado por la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+        { type: "p", text: "La marca dice que busca ofrecer una calidad comparable a la de las grandes marcas internacionales \"contemplando el poder de compra\" de quienes consumen suplementos en Argentina [2]. Es un posicionamiento declarado por la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: los precios por 5 g están en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina). El ranking de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey) sigue en relevamiento." },
       ],
     },
     {
@@ -127,7 +127,7 @@ export const starNutrition: Brand = {
     { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
     { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
     { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },

@@ -184,6 +184,15 @@ export type Guide = {
   updated: string;
   /** Fecha ISO del corte. Sin valor, el chip dice que el ranking sigue pendiente. */
   surveyedAt?: string;
+  /** Título absoluto para `<title>` y redes. No lleva el sufijo del sitio. */
+  seoTitle?: string;
+  seoDescription?: string;
+  image?: ArticleImage;
+  /**
+   * Si es false, los listados no muestran la pastilla del año de edición.
+   * La guía publicada de creatinas no debe mostrar «2027».
+   */
+  showEditionYear?: boolean;
   readingMinutes: number;
   criteria: string[];
   watchouts: string[];
