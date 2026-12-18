@@ -185,7 +185,7 @@ function parseCreatineGuide(markdown: string): CreatineGuideDoc {
           trimmed.startsWith("*") &&
           trimmed.endsWith("*") &&
           !trimmed.startsWith("**") &&
-          trimmed.includes("Precios de Mercado Libre")
+          trimmed.includes("Precios actualizados")
         ) {
           byline = trimmed.slice(1, -1).trim();
           return;
@@ -285,8 +285,8 @@ function parseCreatineGuide(markdown: string): CreatineGuideDoc {
 function validate(doc: CreatineGuideDoc) {
   assertGuide(
     doc.byline ===
-      "Precios de Mercado Libre Argentina relevados el 18/12/2026 entre las 01:28 y las 13:09 ART · [Equipo editorial de Guía Suplementos](/metodologia)",
-    "la línea de fecha no coincide con la validación de SEO",
+      "Precios actualizados el 18/12/2026 · [Equipo editorial de Guía Suplementos](/metodologia)",
+    "la línea de fecha no coincide",
   );
   assertGuide(
     doc.affiliateNotice ===
@@ -344,9 +344,14 @@ function validate(doc: CreatineGuideDoc) {
   );
   const method = doc.sections.find((section) => section.heading === "¿Cómo armamos esta comparación?");
   const methodText = JSON.stringify(method ?? {});
-  assertGuide(methodText.includes("**Fecha y hora:**"), "falta la fecha y hora de la comparación");
-  assertGuide(methodText.includes("01:28 ART") && methodText.includes("13:09 ART"), "faltan los horarios del relevamiento");
-  assertGuide(methodText.includes("código postal 5000"), "falta el código postal del listado");
+  assertGuide(
+    methodText.includes(
+      "**Fecha:** 18 de diciembre de 2026. Precios de Mercado Libre Argentina, orden «Más relevantes». Actualizamos la comparación una vez por mes.",
+    ),
+    "falta la fecha mensual de la comparación",
+  );
+  assertGuide(!flat.includes(" ART"), "la guía no debe mencionar horarios ART");
+  assertGuide(!flat.includes("código postal"), "la guía no debe mencionar el código postal");
 }
 
 export const creatineGuideDoc = parseCreatineGuide(creatineGuideMarkdown);
