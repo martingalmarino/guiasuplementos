@@ -95,38 +95,37 @@ export function GuideComparisonTable({
         <span className="shrink-0 text-sm text-muted tabular-nums">{summary}</span>
       </figcaption>
 
-      <div className="hidden max-w-full md:block">
+      <div className="hidden max-w-full lg:block">
         <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
-              <th scope="col" className="w-10 bg-ink px-1.5 py-3 text-center align-bottom font-medium text-on-footer">
+              <th scope="col" className="w-9 bg-ink px-1 py-3 text-center align-bottom font-medium text-on-footer">
                 <span className="sr-only">Posición</span>
                 <span aria-hidden="true">#</span>
               </th>
               <th scope="col" className="bg-ink px-2 py-3 text-left align-bottom font-medium text-on-footer">
-                Producto y presentación
+                <HeaderLines title="Producto y presentación" align="left" />
               </th>
               {columns.map((column) => {
                 const highlighted = column.key === highlightMetricKey;
+                const heading = desktopHeading(column, highlighted, highlightSort);
                 return (
                   <th
                     key={column.key}
                     scope="col"
                     aria-sort={highlighted ? highlightSort : undefined}
-                    className={`bg-ink px-1.5 py-3 text-right align-bottom text-[13px] leading-tight font-medium text-on-footer ${
-                      highlighted ? "w-[7.25rem] border-b-[3px] border-accent" : columnWidth(column.key)
+                    className={`bg-ink px-1.5 py-3 text-right align-bottom font-medium text-on-footer ${metricWidth(column, highlighted)} ${
+                      highlighted ? "border-b-[3px] border-accent" : ""
                     }`}
                   >
-                    <HeaderLabel column={column} highlighted={highlighted} sort={highlightSort} />
+                    <HeaderLines title={heading.title} sub={heading.sub} align="right" />
+                    {highlighted && column.note ? <span className="sr-only">{column.note}</span> : null}
                   </th>
                 );
               })}
-              <th scope="col" className="w-[6.25rem] bg-ink px-1.5 py-3 text-left align-bottom text-[13px] font-medium text-on-footer">
-                Vendedor
-              </th>
-              <th scope="col" className="w-[6.5rem] bg-ink px-1.5 py-3 text-left align-bottom text-[13px] font-medium text-on-footer">
-                Dónde comprar
+              <th scope="col" className="w-[8.25rem] bg-ink px-1.5 py-3 text-center align-bottom font-medium text-on-footer">
+                <HeaderLines title="Dónde comprar" align="center" />
               </th>
             </tr>
           </thead>
@@ -145,7 +144,7 @@ export function GuideComparisonTable({
         </table>
       </div>
 
-      <ol className="mt-4 flex list-none flex-col gap-3 p-0 md:hidden">
+      <ol className="mt-4 flex list-none flex-col gap-3 p-0 lg:hidden">
         {rows.map((row) => (
           <MobileCard
             key={row.id}
@@ -186,30 +185,35 @@ export function GuideComparisonTable({
   );
 }
 
-function HeaderLabel({
-  column,
-  highlighted,
-  sort,
-}: {
-  column: ComparisonColumn;
-  highlighted: boolean;
-  sort: "ascending" | "descending";
-}) {
-  const lines = column.label.split("\n");
+function desktopHeading(
+  column: ComparisonColumn,
+  highlighted: boolean,
+  sort: "ascending" | "descending",
+) {
+  const phrase = sort === "ascending" ? "de menor a mayor" : "de mayor a menor";
+  if (highlighted) {
+    const sub = column.unit ? `${column.unit} · ${phrase}` : phrase;
+    return { title: column.label.replace(/\n/g, " "), sub };
+  }
+  const parts = column.label.split("\n");
+  if (column.unit) return { title: parts.join(" "), sub: column.unit };
+  if (parts.length > 1) return { title: parts[0] ?? column.label, sub: parts.slice(1).join(" ") };
+  return { title: column.label, sub: column.note ?? "" };
+}
+
+function metricWidth(column: ComparisonColumn, highlighted: boolean) {
+  if (highlighted) return "w-[9rem]";
+  if (column.unit) return "w-[9.25rem]";
+  return "w-[7.25rem]";
+}
+
+function HeaderLines({ title, sub = "", align }: { title: string; sub?: string; align: "left" | "right" | "center" }) {
+  const alignClass =
+    align === "right" ? "items-end text-right" : align === "center" ? "items-center text-center" : "items-start text-left";
   return (
-    <span className="block leading-snug">
-      {lines.map((line, index) => (
-        <span key={line} className="block">
-          {line}
-          {highlighted && index === 0 ? (
-            <span aria-hidden="true" className="ml-1 font-bold">
-              {sort === "ascending" ? "↑" : "↓"}
-            </span>
-          ) : null}
-        </span>
-      ))}
-      {column.unit ? <span className="mt-0.5 block text-label font-normal text-footer-muted">{column.unit}</span> : null}
-      {column.note ? <span className="mt-0.5 block text-label font-normal text-on-footer">{column.note}</span> : null}
+    <span className={`flex flex-col justify-end gap-0.5 leading-tight ${alignClass}`}>
+      <span className="text-[13px] font-medium whitespace-nowrap">{title}</span>
+      <span className="min-h-[1.05em] text-[11px] font-normal whitespace-nowrap text-footer-muted">{sub}</span>
     </span>
   );
 }
@@ -233,22 +237,29 @@ function DesktopRow({
     <tr>
       <th
         scope="row"
-        className={`relative px-1.5 py-3.5 text-center align-middle text-[15px] font-medium tabular-nums ${cell} ${
+        className={`relative px-1 py-3 text-center align-middle text-[15px] font-medium tabular-nums ${cell} ${
           best ? "font-bold text-ink" : "text-muted"
         }`}
       >
         {best ? <span className="absolute inset-y-0 left-0 w-1 bg-badge" aria-hidden="true" /> : null}
         {row.rank}
       </th>
-      <td className={`px-2 py-3.5 align-middle ${cell}`}>
+      <td className={`px-2 py-3 align-middle ${cell}`}>
         <div className="flex min-w-0 items-center gap-2.5">
           {row.logo ? <Logo logo={row.logo} compact /> : null}
           <div className="flex min-w-0 flex-col items-start gap-0.5">
-            <a href={row.fichaHref} className="text-[15px] leading-snug font-bold text-ink hover:underline">
+            <a href={row.fichaHref} className="text-[15px] leading-snug font-bold break-words text-ink hover:underline">
               {row.product}
             </a>
-            <span className="text-[13px] text-muted">{row.presentation}</span>
-            {badge ? <BestBadge>{badge}</BestBadge> : null}
+            <span className="text-[13px] leading-snug whitespace-nowrap text-muted">{row.presentation}</span>
+            {badge ? <BestBadge nowrap>{badge}</BestBadge> : null}
+            <span className="mt-1 flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="sr-only">Vendedor: </span>
+              <span className="min-w-0 text-[13px] leading-snug font-medium break-words text-ink">{row.seller}</span>
+              {row.sellerKind && row.sellerKindLabel ? (
+                <SellerChip kind={row.sellerKind} label={row.sellerKindLabel} />
+              ) : null}
+            </span>
           </div>
         </div>
       </td>
@@ -257,33 +268,30 @@ function DesktopRow({
         return (
           <td
             key={column.key}
-            className={`px-1.5 py-3.5 text-right align-middle text-[13px] tabular-nums ${
+            className={`px-1.5 py-3 text-right align-middle text-[13px] tabular-nums ${
               highlighted ? (best ? "border-b border-line bg-pill" : "border-b border-line bg-canvas") : `${cell} text-copy`
             }`}
           >
             {highlighted ? (
               <>
-                <span className="block text-lg leading-none font-bold whitespace-nowrap text-ink">{row.values[column.key]}</span>
+                <span className="block text-right text-lg leading-none font-bold whitespace-nowrap text-ink">
+                  {row.values[column.key]}
+                </span>
                 <MetricBar ratio={ratio} best={best} />
               </>
             ) : (
-              <span className="whitespace-nowrap">{row.values[column.key]}</span>
+              <span className="block text-right whitespace-nowrap">{row.values[column.key]}</span>
             )}
           </td>
         );
       })}
-      <td className={`px-2 py-3.5 align-middle ${cell}`}>
-        <span className="block text-sm leading-snug font-medium text-ink">{row.seller}</span>
-        {row.sellerKind && row.sellerKindLabel ? (
-          <span className="mt-1.5 block">
-            <SellerChip kind={row.sellerKind} label={row.sellerKindLabel} />
-          </span>
-        ) : null}
-      </td>
-      <td className={`px-2 py-3.5 align-middle ${cell}`}>
-        <div className="flex flex-col items-end gap-2">
+      <td className={`px-1.5 py-3 align-middle ${cell}`}>
+        <div className="flex flex-col items-center gap-1">
           <BuyLink href={row.mercadoLibreHref} label="Ver en ML" />
-          <a href={row.fichaHref} className="text-[13.5px] font-medium text-link underline underline-offset-[3px]">
+          <a
+            href={row.fichaHref}
+            className="inline-flex min-h-11 items-center text-[13px] font-medium whitespace-nowrap text-link underline underline-offset-[3px]"
+          >
             Ver ficha
           </a>
         </div>
@@ -308,7 +316,7 @@ function MobileCard({
   const secondary = columns.filter((column) => column.key !== highlightMetricKey);
   return (
     <li
-      className={`relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-3 rounded-md border p-3.5 ${
+      className={`relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-3 rounded-md border p-3.5 md:grid-cols-[minmax(0,1.2fr)_auto_auto] md:items-center md:gap-x-6 md:p-5 ${
         row.best ? "border-badge/50 bg-pill" : "border-line bg-canvas"
       }`}
     >
@@ -320,7 +328,7 @@ function MobileCard({
       >
         {row.rank}
       </span>
-      <div className="col-span-2 flex min-w-0 items-start gap-3 pl-6">
+      <div className="col-span-2 flex min-w-0 items-start gap-3 pl-6 md:col-span-1 md:col-start-1 md:row-start-1">
         {row.logo ? <Logo logo={row.logo} /> : null}
         <div className="flex min-w-0 flex-col items-start gap-0.5">
           {badge ? <BestBadge>{badge}</BestBadge> : null}
@@ -336,7 +344,7 @@ function MobileCard({
           </span>
         </div>
       </div>
-      <div className="border-t border-line pt-2.5">
+      <div className="border-t border-line pt-2.5 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0 md:text-right">
         <span className="mb-0.5 block text-label font-medium tracking-[0.05em] text-muted uppercase">
           {highlightLabel}
         </span>
@@ -344,7 +352,7 @@ function MobileCard({
           {row.values[highlightMetricKey]}
         </span>
       </div>
-      <dl className="flex flex-col items-end gap-1.5 border-t border-line pt-2.5 text-right tabular-nums">
+      <dl className="flex flex-col items-end gap-1.5 border-t border-line pt-2.5 text-right tabular-nums md:col-start-3 md:row-start-1 md:border-t-0 md:border-l md:pl-5 md:pt-0">
         {secondary.map((column) => (
           <div key={column.key}>
             <dt className="text-[11.5px] leading-tight text-muted">{columnLabel(column)}</dt>
@@ -352,7 +360,7 @@ function MobileCard({
           </div>
         ))}
       </dl>
-      <div className="col-span-2 flex items-center gap-3.5">
+      <div className="col-span-2 flex items-center gap-3.5 md:col-span-1 md:col-start-1 md:row-start-2">
         <BuyLink href={row.mercadoLibreHref} label="Ver en Mercado Libre" marked />
         <a
           href={row.fichaHref}
@@ -386,9 +394,13 @@ function Logo({ logo, compact = false }: { logo: ComparisonLogo; compact?: boole
   );
 }
 
-function BestBadge({ children }: { children: string }) {
+function BestBadge({ children, nowrap = false }: { children: string; nowrap?: boolean }) {
   return (
-    <span className="mt-0.5 inline-flex items-center rounded-xs bg-badge px-2 py-1 text-[11.5px] font-bold tracking-wide text-on-badge uppercase">
+    <span
+      className={`mt-0.5 inline-flex items-center rounded-xs bg-badge px-2 py-1 text-[11.5px] font-bold tracking-wide text-on-badge uppercase ${
+        nowrap ? "whitespace-nowrap px-1.5 py-0.5 text-[11px] tracking-[0.03em]" : ""
+      }`}
+    >
       {children}
     </span>
   );
@@ -397,12 +409,14 @@ function BestBadge({ children }: { children: string }) {
 function SellerChip({ kind, label }: { kind: SellerKind; label: string }) {
   const tone = {
     oficial: "border border-badge/40 bg-pill text-pill-ink",
-    "opcion-oficial": "border border-dashed border-badge bg-canvas text-pill-ink",
+    "opcion-oficial": "border border-dashed border-badge bg-canvas text-pill-ink md:border-solid md:bg-pill",
     revendedor: "border border-line bg-surface text-copy",
     "oficial-revendedor": "border border-line bg-surface text-copy",
   }[kind];
   return (
-    <span className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-1 text-label leading-none font-medium ${tone}`}>
+    <span
+      className={`inline-flex max-w-full items-center gap-1 rounded-full px-2 py-1 text-label leading-none font-medium md:shrink-0 md:whitespace-nowrap md:py-0.5 ${tone}`}
+    >
       {kind === "oficial" ? <StoreIcon /> : null}
       {label}
     </span>
@@ -414,11 +428,6 @@ function chipName(kind: SellerKind) {
   if (kind === "opcion-oficial") return "Opción tienda oficial";
   if (kind === "oficial-revendedor") return "Tienda oficial · revendedor";
   return "Revendedor";
-}
-
-function columnWidth(key: string) {
-  if (key === "price" || key === "per30") return "w-[6.7rem]";
-  return "w-[6.5rem]";
 }
 
 function columnLabel(column: ComparisonColumn) {
@@ -441,7 +450,7 @@ function BuyLink({ href, label, marked = false }: { href: string; label: string;
       href={href}
       target="_blank"
       rel={buyRel}
-      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-sm bg-primary px-2.5 text-sm font-medium whitespace-nowrap text-on-primary hover:bg-primary-hover"
+      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-sm bg-primary px-2.5 text-sm font-medium whitespace-nowrap text-on-primary hover:bg-primary-hover md:w-auto lg:w-full"
     >
       {marked ? (
         <span className="rounded-xs bg-ml px-1 py-0.5 text-[10px] font-bold text-ml-ink" aria-hidden="true">

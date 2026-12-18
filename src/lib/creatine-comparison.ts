@@ -114,7 +114,7 @@ function buildCreatineComparison(doc: CreatineGuideDoc): GuideComparisonTablePro
     caption: "Creatinas monohidrato de 300 g en Mercado Libre, ordenadas por costo por 5 g",
     summary: `${rows.length} productos · 1 referencia por marca`,
     columns: [
-      { key: "price", label: "Precio del\nenvase" },
+      { key: "price", label: "Precio\ndel envase" },
       { key: "per5", label: "Costo por 5 g", note: "Métrica principal" },
       { key: "per30", label: "Costo de 30\ndosis", unit: "de 5 g (150 g)" },
     ],

@@ -55,7 +55,13 @@ export function DocumentLayout({
       </h1>
       {lede ? <p className="mt-5 max-w-2xl text-lg leading-8 text-copy">{lede}</p> : null}
       {meta ? <div className="mt-6 flex flex-wrap items-center gap-2">{meta}</div> : null}
-      <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div
+        className={
+          aside
+            ? "mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px]"
+            : "mt-12 min-w-0"
+        }
+      >
         <div className="min-w-0">{children}</div>
         {aside ? <aside className="lg:sticky lg:top-28">{aside}</aside> : null}
       </div>

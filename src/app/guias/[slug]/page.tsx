@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { AffiliateNotice, Ranking, sectionToc, TableOfContents } from "@/components/story";
 import { getGuide, guides } from "@/data/guides";
+import type { Guide } from "@/data/types";
 import { formatDate } from "@/lib/format";
 import { CREATINE_GUIDE_SLUG, creatineGuideDoc, creatineGuideJsonLd } from "@/lib/creatine-guide-doc";
 import { articleJsonLd, pageMetadata, publishedGuideMetadata } from "@/lib/seo";
@@ -91,30 +92,16 @@ async function GuideScreen({ params }: Props) {
         )
       }
       crumbs={crumbs}
-      aside={
-        <div className="space-y-4">
-          <SideLinks
-            title="Otras guías"
-            links={guides
-              .filter((item) => item.slug !== guide.slug)
-              .map((item) => ({
-                href: `/guias/${item.slug}`,
-                label: item.title,
-                detail: item.showEditionYear === false ? item.category : String(item.year),
-              }))}
-          />
-          <SideLinks
-            title="Ficha del suplemento"
-            links={[{ href: `/suplementos/${guide.categorySlug}`, label: guide.category }]}
-          />
-        </div>
-      }
+      aside={published ? undefined : <GuideAside guide={guide} />}
     >
       {published && guide.image ? (
         <>
           <JsonLd data={creatineGuideJsonLd(guide, crumbs)} />
-          <ArticleHero image={guide.image} />
-          <CreatineGuideBody doc={creatineGuideDoc} />
+          <CreatineGuideBody
+            doc={creatineGuideDoc}
+            lead={<ArticleHero image={guide.image} />}
+            renderAside={() => <GuideAside guide={guide} />}
+          />
         </>
       ) : (
         <>
@@ -144,5 +131,26 @@ async function GuideScreen({ params }: Props) {
         </>
       )}
     </DocumentLayout>
+  );
+}
+
+function GuideAside({ guide }: { guide: Guide }) {
+  return (
+    <div className="space-y-4">
+      <SideLinks
+        title="Otras guías"
+        links={guides
+          .filter((item) => item.slug !== guide.slug)
+          .map((item) => ({
+            href: `/guias/${item.slug}`,
+            label: item.title,
+            detail: item.showEditionYear === false ? item.category : String(item.year),
+          }))}
+      />
+      <SideLinks
+        title="Ficha del suplemento"
+        links={[{ href: `/suplementos/${guide.categorySlug}`, label: guide.category }]}
+      />
+    </div>
   );
 }
