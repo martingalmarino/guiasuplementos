@@ -30,7 +30,7 @@ export const searchItems: SearchItem[] = [
   ...guides.map((guide) => ({
     type: "Guía" as const,
     title: guide.title,
-    kicker: `${guide.category} · ${guide.year}`,
+    kicker: guide.showEditionYear === false ? guide.category : `${guide.category} · ${guide.year}`,
     href: `/guias/${guide.slug}`,
     haystack: fold(`${guide.title} ${guide.excerpt} ${guide.category}`),
   })),

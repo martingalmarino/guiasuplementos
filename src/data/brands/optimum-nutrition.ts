@@ -44,7 +44,7 @@ export const optimumNutrition: Brand = {
           items: [
           "**Micronized Creatine Powder**, **Creatine [+] Powder**, **Micronized Creatine Capsules**, **Micronized Creatine Stick Packs** y **Creatine Monohydrate Gummies** [8].",
           "En Argentina, EnergyZone lista la creatina micronizada en polvo en varias presentaciones [6].",
-          "Más contexto: [creatinas: qué son y cómo elegirlas](/suplementos/creatinas) y [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina), con ranking en relevamiento.",
+          "Más contexto: [creatinas: qué son y cómo elegirlas](/suplementos/creatinas) y [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina).",
           ],
         },
         { type: "h3", text: "Ganador de peso" },
@@ -173,7 +173,7 @@ export const optimumNutrition: Brand = {
     { href: "/suplementos/pre-entrenos", label: "Pre-entrenos: cafeína y cómo elegirlos" },
     { href: "/suplementos/vitaminas", label: "Vitaminas y minerales para quien entrena" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
     { href: "/guias/aminoacidos-sin-comprar-de-mas", label: "Aminoácidos en Argentina: BCAA, EAA y glutamina sin comprar de más (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },

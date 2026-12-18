@@ -35,7 +35,7 @@ export const hochsport: Brand = {
           "**Creatine Cell S.3:** creatina monohidrato combinada con L-glutamina, beta-alanina, taurina y vitamina C; 5.000 mg de creatina por porción de 10 g [11].",
           ],
         },
-        { type: "p", text: "Al comparar creatinas, fijate cuántos gramos de creatina trae cada porción, no cuántos ingredientes suma la fórmula. Más en [creatinas: qué son y cómo elegirlas](/suplementos/creatinas); el ranking de [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento." },
+        { type: "p", text: "Al comparar creatinas, fijate cuántos gramos de creatina trae cada porción, no cuántos ingredientes suma la fórmula. Más en [creatinas: qué son y cómo elegirlas](/suplementos/creatinas) y en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina)." },
         { type: "h3", text: "Proteínas" },
         {
           type: "ul",
@@ -190,7 +190,7 @@ export const hochsport: Brand = {
   ],
   related: [
     { href: "/suplementos/creatinas", label: "Creatinas: qué son y cómo elegirlas" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/articulos/creatina-pureza-etiqueta", label: "Creatina «99% pura»: qué te dice la etiqueta y qué te oculta" },
     { href: "/suplementos/proteinas", label: "Proteínas: tipos y cómo elegirlas" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },

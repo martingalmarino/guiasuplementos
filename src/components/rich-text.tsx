@@ -1,3 +1,4 @@
+import { externalRel } from "@/lib/inline-text";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -41,8 +42,23 @@ export function RichText({ text }: { text: string }) {
 function InlineLink({ href, children }: { href: string; children: ReactNode }) {
   const className = "font-medium text-link underline underline-offset-2 [overflow-wrap:anywhere]";
   if (href.startsWith("http://") || href.startsWith("https://")) {
+    const rel = externalRel(href);
+    const label = typeof children === "string" ? children : "";
+    if (rel.includes("sponsored") && label.startsWith("Ver ")) {
+      return (
+        <a
+          href={href}
+          className="inline-flex min-h-11 max-w-full items-center justify-center whitespace-normal rounded-sm bg-primary px-4 py-2 text-center text-sm font-medium text-on-primary no-underline hover:bg-primary-hover"
+          target="_blank"
+          rel={rel}
+        >
+          {children}
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        </a>
+      );
+    }
     return (
-      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+      <a href={href} className={className} target="_blank" rel={rel}>
         {children}
         <span className="sr-only"> (se abre en una pestaña nueva)</span>
       </a>

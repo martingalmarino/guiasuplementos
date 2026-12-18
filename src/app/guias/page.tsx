@@ -16,7 +16,7 @@ export default function GuiasPage() {
       <p className="text-label font-medium uppercase tracking-label text-link">Mercado Libre</p>
       <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-display tracking-display text-accent sm:text-display">Guías de compra</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-copy">
-        Comparativas para elegir en Argentina. Cada guía deja el criterio a la vista y reserva el ranking para cuando el corte de anuncios cierra.
+        Comparativas para elegir en Argentina. Si el corte de anuncios de una categoría ya cerró, la guía publica los precios. El resto deja el criterio a la vista.
       </p>
       <div className="mt-8">
         <GuideList guides={guides} heading={false} />

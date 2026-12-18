@@ -9,11 +9,11 @@ const PENDING = [
   { position: 3 },
 ] as const;
 
-export function AffiliateNotice() {
+export function AffiliateNotice({ notice }: { notice?: string }) {
   return (
     <aside className="rounded-tile border border-ml bg-ml-soft px-4 py-4 text-ml-ink" aria-label="Aviso de afiliados">
       <p className="text-label font-medium uppercase tracking-label">Aviso de afiliados · Mercado Libre</p>
-      <p className="mt-2 text-sm leading-6">{site.affiliateNotice}</p>
+      <p className="mt-2 text-sm leading-6">{notice ?? site.affiliateNotice}</p>
     </aside>
   );
 }

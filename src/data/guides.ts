@@ -4,42 +4,41 @@ import { site } from "@/config/site";
 export const guides: Guide[] = [
   {
     slug: "mejores-creatinas-argentina",
-    title: `Las 10 mejores marcas de creatina en Argentina (${site.editionYear})`,
+    title: "Mejores creatinas monohidratadas en Argentina según precio y presentación",
+    seoTitle: "Mejores creatinas en Argentina | Precio por 5 g",
+    seoDescription:
+      "Compará creatinas monohidratadas de 300 g en Mercado Libre Argentina por precio, envase y costo por 5 g. Aprendé a revisar el rótulo y el vendedor.",
     excerpt:
-      "En Mercado Libre Argentina hay decenas de «marcas» de creatina. La mayoría promete «99% de pureza» en la etiqueta. El problema es que en Argentina esa frase no dice de qué laboratorio sale el polvo, ni si el precio por gramo cierra.",
+      "Qué creatina monohidrato de 300 g conviene en Mercado Libre Argentina según el precio por 5 g, cómo elegirla y cómo tomarla.",
     category: "Creatinas",
     categorySlug: "creatinas",
     year: site.editionYear,
-    updated: "2026-12-11",
-    readingMinutes: 9,
+    showEditionYear: false,
+    updated: "2026-12-18",
+    surveyedAt: "2026-12-18",
+    readingMinutes: 14,
+    image: {
+      src: "/images/guias/mejores-creatinas-argentina.jpg",
+      width: 1600,
+      height: 900,
+      alt: "Pote negro con etiqueta blanca que dice CREATINE junto a una cuchara dosificadora y polvo blanco desparramado sobre una mesada clara",
+      credit: "Foto: Alex Saks / Unsplash",
+      creditUrl: "https://unsplash.com/@alexsaks",
+      license: "Unsplash License",
+      licenseUrl: "https://unsplash.com/license",
+    },
     criteria: [
-      "Monohidrato declarado, sin blend que diluya la dosis",
-      "Precio por gramo de creatina, con el peso neto del anuncio",
-      "Coincidencia entre etiqueta, ficha y fotos del vendedor",
-      "Historial del vendedor: ventas, reclamos y si es tienda oficial o revendedor",
-      "Formato: el polvo simple contra cápsulas o versiones que multiplican el precio",
+      "Monohidrato puro, sin sabor, en envase de 300 g",
+      "Una referencia por marca: la publicación más económica",
+      "Orden por precio de 5 g de creatina, no por el precio del envase",
+      "Vendedor, reputación y fotos del rótulo antes de pagar",
     ],
     watchouts: [
-      "Pureza del 99% como único argumento",
-      "Servicios que no dicen cuántos gramos de creatina aportan",
-      "Anuncios con el mismo frasco y precios que no se explican",
+      "Comparar el precio del envase cuando la porción no es de 5 g de creatina",
+      "Saborizadas que parecen más baratas y rinden menos creatina por medida",
+      "Ofertas de la misma publicación con precios distintos",
     ],
-    sections: [
-      {
-        heading: "Por qué esta guía existe",
-        paragraphs: [
-          "La [creatina monohidrato](/suplementos/creatinas) es una compra simple que el mercado argentino complica. Hay decenas de publicaciones, muchas con la misma frase de pureza y muy pocas con una ficha que se pueda comparar en un minuto.",
-          "La edición 2027 va a ordenar marcas que realmente se consiguen en Mercado Libre Argentina. Esta página deja armados el criterio, las alertas y el lugar del ranking.",
-        ],
-      },
-      {
-        heading: "Qué va a mostrar el ranking",
-        paragraphs: [
-          "Un puesto por marca, con el producto que usamos de referencia, el precio por gramo en el momento del corte y una nota corta: para quién cierra y qué mirar del vendedor. No va a ser una lista de logos.",
-          "Hasta que ese corte cierre, no publicamos un 1 al 10 inventado. Preferimos una guía honesta a un ranking de adorno.",
-        ],
-      },
-    ],
+    sections: [],
   },
   {
     slug: "mejores-proteinas-whey",

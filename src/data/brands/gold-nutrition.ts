@@ -52,7 +52,7 @@ export const goldNutrition: Brand = {
           "**Si buscás practicidad o sabor:** hay creatina saborizada y formatos grandes (creatina de 1 kg, whey de 5 lb). En la saborizada, fijate los gramos de creatina por servicio.",
           ],
         },
-        { type: "p", text: "La marca se posiciona como una propuesta \"premium\" de la industria nacional y habla de materias primas importadas de grado premium [1][2]. Es un posicionamiento declarado por la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: el ranking de la guía [Las 10 mejores marcas de creatina en Argentina (2027)](/guias/mejores-creatinas-argentina) está en relevamiento, igual que el de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey)." },
+        { type: "p", text: "La marca se posiciona como una propuesta \"premium\" de la industria nacional y habla de materias primas importadas de grado premium [1][2]. Es un posicionamiento declarado por la empresa, no una evaluación nuestra. Esta ficha no ordena marcas: los precios por 5 g están en [Mejores creatinas en Argentina por precio](/guias/mejores-creatinas-argentina). El ranking de [Las mejores proteínas whey en Mercado Libre Argentina (2027)](/guias/mejores-proteinas-whey) sigue en relevamiento." },
       ],
     },
     {
@@ -125,7 +125,7 @@ export const goldNutrition: Brand = {
     { href: "/suplementos/aminoacidos", label: "Aminoácidos" },
     { href: "/suplementos/pre-entrenos", label: "Pre-entrenos" },
     { href: "/suplementos/vitaminas", label: "Vitaminas y minerales" },
-    { href: "/guias/mejores-creatinas-argentina", label: "Las 10 mejores marcas de creatina en Argentina (2027)" },
+    { href: "/guias/mejores-creatinas-argentina", label: "Mejores creatinas en Argentina por precio" },
     { href: "/guias/mejores-proteinas-whey", label: "Las mejores proteínas whey en Mercado Libre Argentina (2027)" },
     { href: "/guias/pre-entrenos-mercado-libre", label: "Pre-entrenos en Mercado Libre Argentina: cuáles rinden y cuáles evitar (2027)" },
     { href: "/guias/ganadores-de-peso-mercado-libre", label: "Ganadores de peso en Mercado Libre: cómo no pagar de más (2027)" },
